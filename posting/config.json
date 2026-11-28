@@ -5,7 +5,8 @@
   "series_order": [
     "bulkway",
     "nighttrain",
-    "lookout"
+    "lookout",
+    "overdue"
   ],
   "cloudinary_folder": "lnl-stories",
   "paused": [],
