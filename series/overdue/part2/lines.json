@@ -1,0 +1,211 @@
+{
+ "voice": "chatterbox",
+ "exaggeration": 0.5,
+ "cfg": 0.5,
+ "lead": 0.8,
+ "pause": 0.2,
+ "scenePause": 0.4,
+ "chunks": [
+  [
+   "l00"
+  ],
+  [
+   "l01"
+  ],
+  [
+   "l02"
+  ],
+  [
+   "l03"
+  ],
+  [
+   "l04"
+  ],
+  [
+   "l05"
+  ],
+  [
+   "l06"
+  ],
+  [
+   "l07"
+  ],
+  [
+   "l08"
+  ],
+  [
+   "l09"
+  ],
+  [
+   "l10"
+  ],
+  [
+   "l11"
+  ],
+  [
+   "l12"
+  ],
+  [
+   "l13"
+  ],
+  [
+   "l14"
+  ],
+  [
+   "l15"
+  ],
+  [
+   "l16"
+  ],
+  [
+   "l17"
+  ],
+  [
+   "l18"
+  ],
+  [
+   "l19"
+  ],
+  [
+   "l20"
+  ],
+  [
+   "l21"
+  ],
+  [
+   "l22"
+  ],
+  [
+   "l23"
+  ]
+ ],
+ "lines": [
+  {
+   "id": "l00",
+   "spoken": "You're locked in a library after closing, and a voice in the dark stacks just told you you're late.",
+   "caption": "You're locked in a library",
+   "scene": true,
+   "hold": 0.6
+  },
+  {
+   "id": "l01",
+   "spoken": "The voice came from aisle nine. Mara grabs your wrist. \"Don't go back there.\"",
+   "caption": "**Don't go back there**",
+   "scene": true
+  },
+  {
+   "id": "l02",
+   "spoken": "\"Who is that?\" you whisper. Mara doesn't answer. She's staring into the dark between the shelves.",
+   "caption": "**Who is that?**"
+  },
+  {
+   "id": "l03",
+   "spoken": "A flashlight clicks on deep in the stacks. A man steps into its beam, wearing the dark wool coat from Table Fourteen.",
+   "caption": "the **dark wool coat**",
+   "hold": 0.8
+  },
+  {
+   "id": "l04",
+   "spoken": "\"I'm Julian,\" he says. \"I closed this library in nineteen ninety-nine. My card was the third book.\"",
+   "caption": "**My card** was the third book"
+  },
+  {
+   "id": "l05",
+   "spoken": "You remember that card. Due November twenty-eighth, nineteen ninety-nine. J. Avery.",
+   "caption": "**J. Avery**"
+  },
+  {
+   "id": "l06",
+   "spoken": "\"That was twenty-seven years ago,\" you say. Julian nods. \"And I never left.\"",
+   "caption": "**I never left**"
+  },
+  {
+   "id": "l07",
+   "spoken": "Mara's keys jingle. \"He isn't real,\" she says. \"Come back to the desk. Now.\"",
+   "caption": "**Come back to the desk**"
+  },
+  {
+   "id": "l08",
+   "spoken": "Julian ignores her and points his flashlight at the shelf at the end of the aisle. \"Look at the spines.\"",
+   "caption": "**Look at the spines**"
+  },
+  {
+   "id": "l09",
+   "spoken": "Every book on that shelf has a name on the spine instead of a title, written by hand. There are dozens of them.",
+   "caption": "**a name** on the spine"
+  },
+  {
+   "id": "l10",
+   "spoken": "You find A. Moreau, L. Greer, and J. Avery. The names from the overdue cards.",
+   "caption": "the **overdue cards**"
+  },
+  {
+   "id": "l11",
+   "spoken": "At the very end of the row is a brand new book with blank pages. Your name is on the spine.",
+   "caption": "**Your name** is on the spine",
+   "hold": 1.2
+  },
+  {
+   "id": "l12",
+   "spoken": "\"Everyone who's overdue ends up on this shelf,\" Julian says. \"The library keeps what it's owed.\"",
+   "caption": "**keeps what it's owed**"
+  },
+  {
+   "id": "l13",
+   "spoken": "You back away from the shelf. \"Then why are you still walking around?\"",
+   "caption": "**still walking around**"
+  },
+  {
+   "id": "l14",
+   "spoken": "\"Because somebody keeps the ledger,\" Julian says, and he turns his light toward the front desk. Toward Mara.",
+   "caption": "**Toward Mara**"
+  },
+  {
+   "id": "l15",
+   "spoken": "Mara is bent over a thick leather ledger, writing. She doesn't look up.",
+   "caption": "a thick **leather ledger**"
+  },
+  {
+   "id": "l16",
+   "spoken": "You walk back to the desk and read over her shoulder. Forty years of names, every one crossed out in red.",
+   "caption": "**crossed out in red**"
+  },
+  {
+   "id": "l17",
+   "spoken": "The last line is your name, and it isn't crossed out yet.",
+   "caption": "**isn't crossed out yet**",
+   "hold": 1.0
+  },
+  {
+   "id": "l18",
+   "spoken": "\"Mara,\" you say. \"What is this?\" She closes the ledger. \"The rules,\" she says.",
+   "caption": "**The rules**"
+  },
+  {
+   "id": "l19",
+   "spoken": "Behind you, metal grinds. The iron gate to the stacks is sliding shut.",
+   "caption": "the **iron gate**"
+  },
+  {
+   "id": "l20",
+   "spoken": "Julian runs for it, but the gate slams between you. He grips the bars. \"She feeds it! Don't let her finish your line!\"",
+   "caption": "**She feeds it!**"
+  },
+  {
+   "id": "l21",
+   "spoken": "Mara uncaps a red pen. Her hands aren't shaking anymore.",
+   "caption": "Mara uncaps **a red pen**"
+  },
+  {
+   "id": "l22",
+   "spoken": "The clock above the desk ticks to nine thirty, and Mara smiles at you for the first time tonight.",
+   "caption": "Mara **smiles** at you"
+  },
+  {
+   "id": "l23",
+   "spoken": "\"Everyone returns something,\" she says.",
+   "caption": "**Everyone returns something**",
+   "hold": 1.5
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+{
+ "voice": "chatterbox",
+ "exaggeration": 0.5,
+ "cfg": 0.5,
+ "lead": 0.8,
+ "pause": 0.2,
+ "scenePause": 0.4,
+ "chunks": [
+  [
+   "l00"
+  ],
+  [
+   "l01"
+  ],
+  [
+   "l02"
+  ],
+  [
+   "l03"
+  ],
+  [
+   "l04"
+  ],
+  [
+   "l05"
+  ],
+  [
+   "l06"
+  ],
+  [
+   "l07"
+  ],
+  [
+   "l08"
+  ],
+  [
+   "l09"
+  ],
+  [
+   "l10"
+  ],
+  [
+   "l11"
+  ],
+  [
+   "l12"
+  ],
+  [
+   "l13"
+  ],
+  [
+   "l14"
+  ],
+  [
+   "l15"
+  ],
+  [
+   "l16"
+  ],
+  [
+   "l17"
+  ],
+  [
+   "l18"
+  ],
+  [
+   "l19"
+  ],
+  [
+   "l20"
+  ],
+  [
+   "l21"
+  ],
+  [
+   "l22"
+  ],
+  [
+   "l23"
+  ]
+ ],
+ "lines": [
+  {
+   "id": "l00",
+   "spoken": "Something that copies voices is circling your fire tower, and sunrise is nine hours away.",
+   "caption": "Something that copies voices is",
+   "scene": true,
+   "hold": 0.6
+  },
+  {
+   "id": "l01",
+   "spoken": "You spin around. There's nothing at the window except your own reflection and the lantern behind you.",
+   "caption": "your **own reflection**",
+   "scene": true
+  },
+  {
+   "id": "l02",
+   "spoken": "Then your reflection smiles. You aren't smiling.",
+   "caption": "You **aren't smiling**",
+   "hold": 1.2
+  },
+  {
+   "id": "l03",
+   "spoken": "You stumble back into the desk and grab the radio. \"Elias! It's at the window!\"",
+   "caption": "**It's at the window!**"
+  },
+  {
+   "id": "l04",
+   "spoken": "\"Don't look at it,\" Elias says. \"It wants you to open something. A window, a door, your mouth. Stay quiet.\"",
+   "caption": "**Stay quiet**"
+  },
+  {
+   "id": "l05",
+   "spoken": "The lantern sputters. The fuel is almost gone, you have one spare bottle, and sunrise is nine hours away.",
+   "caption": "**one spare bottle**"
+  },
+  {
+   "id": "l06",
+   "spoken": "You turn the flame down as low as it goes until the cabin shrinks to a small orange circle.",
+   "caption": "a small **orange circle**"
+  },
+  {
+   "id": "l07",
+   "spoken": "The tapping moves along the glass from window to window, all the way around the cabin, slow and patient.",
+   "caption": "**slow and patient**"
+  },
+  {
+   "id": "l08",
+   "spoken": "At midnight it starts talking, and the voice is yours. \"It's cold out here. Let me in.\"",
+   "caption": "**the voice is yours**"
+  },
+  {
+   "id": "l09",
+   "spoken": "You press your hands over your ears and count the knots in the floorboards. You don't answer.",
+   "caption": "**You don't answer**"
+  },
+  {
+   "id": "l10",
+   "spoken": "At two in the morning the lantern dies, and your hands find the spare bottle in the dark.",
+   "caption": "the **lantern dies**"
+  },
+  {
+   "id": "l11",
+   "spoken": "You pour it in by feel and strike a match. When the flame catches, the window in front of you is full of a face.",
+   "caption": "**full of a face**"
+  },
+  {
+   "id": "l12",
+   "spoken": "It's your face, pressed flat against the glass, eyes wide open, grinning.",
+   "caption": "It's **your face**",
+   "hold": 1.2
+  },
+  {
+   "id": "l13",
+   "spoken": "You don't scream. You stare at the floor until your eyes burn.",
+   "caption": "**You don't scream**"
+  },
+  {
+   "id": "l14",
+   "spoken": "Headlights sweep up the fire road. A truck stops at the bottom of the tower, and a door slams.",
+   "caption": "**Headlights**"
+  },
+  {
+   "id": "l15",
+   "spoken": "\"Kid! It's Hank!\" a voice yells from the stairs. \"I came to get you! Open the trapdoor!\"",
+   "caption": "**Open the trapdoor!**"
+  },
+  {
+   "id": "l16",
+   "spoken": "You grab the radio. \"Hank, where are you?\" Nobody answers.",
+   "caption": "**Hank, where are you?**"
+  },
+  {
+   "id": "l17",
+   "spoken": "Then Elias whispers over the radio. \"Don't open it. Hank's truck has one dead headlight. That truck has two.\"",
+   "caption": "**That truck has two**",
+   "hold": 1.0
+  },
+  {
+   "id": "l18",
+   "spoken": "The voice on the stairs calls your name over and over until the sky turns gray.",
+   "caption": "until the sky **turns gray**"
+  },
+  {
+   "id": "l19",
+   "spoken": "With the first line of sunlight, it stops. Footsteps pound down the stairs, and something crashes into the trees.",
+   "caption": "the **first line of sunlight**"
+  },
+  {
+   "id": "l20",
+   "spoken": "At six thirty, a truck with one headlight pulls up. Hank climbs the stairs with a thin, bearded man behind him.",
+   "caption": "**one headlight**",
+   "scene": true
+  },
+  {
+   "id": "l21",
+   "spoken": "You open the trapdoor. Hank hugs you so hard your ribs hurt, and the bearded man nods at you. \"I'm Elias. You didn't answer it. You're the first.\"",
+   "caption": "**You're the first**"
+  },
+  {
+   "id": "l22",
+   "spoken": "That night you open the logbook to write your last entry, and you only need one line.",
+   "caption": "your **last entry**"
+  },
+  {
+   "id": "l23",
+   "spoken": "\"Don't answer him.\"",
+   "caption": "**Don't answer him**",
+   "hold": 1.5
+  }
+ ]
+}
