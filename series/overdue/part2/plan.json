@@ -1,0 +1,835 @@
+{
+ "shots": [
+  {
+   "line": "l00",
+   "bg": "ov_stacks",
+   "cam": {
+    "z0": 1.25,
+    "z1": 1.1
+   },
+   "grade": "emergency",
+   "tense": true,
+   "chip": {
+    "time": "9:15",
+    "ampm": "PM",
+    "line": "PART 2 · THE STACKS"
+   }
+  },
+  {
+   "line": "l01",
+   "bg": "ov_lobby",
+   "cam": {
+    "z": 1.25,
+    "fy": 1100
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 290,
+     "expr": "scared",
+     "look": [
+      -0.4,
+      0
+     ]
+    },
+    {
+     "who": "mara",
+     "size": "medium",
+     "x": 790,
+     "talk": "quote",
+     "expr": "scared",
+     "look": [
+      -0.6,
+      0
+     ],
+     "pose": "reach"
+    }
+   ],
+   "chip": {
+    "time": "9:15",
+    "ampm": "PM",
+    "line": "PART 2 · THE STACKS"
+   }
+  },
+  {
+   "line": "l02",
+   "bg": "ov_lobby",
+   "cam": {
+    "z": 1.35,
+    "fy": 900
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "talk": "quote",
+     "expr": "scared",
+     "look": [
+      -0.5,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "line": "l02",
+   "at": "Mara",
+   "bg": "ov_stacks",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.3,
+    "fy": 1000
+   },
+   "grade": "emergency",
+   "tense": true
+  },
+  {
+   "line": "l03",
+   "bg": "ov_stacks",
+   "cam": {
+    "z0": 1.2,
+    "z1": 1.35,
+    "fy": 1000
+   },
+   "grade": "emergency",
+   "fx": [
+    {
+     "type": "glowAt",
+     "x": 540,
+     "y": 900,
+     "r": 420,
+     "c": "#FFF2C8",
+     "a": 0.3,
+     "at": "clicks"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "beep",
+     "at": "clicks",
+     "g": 0.4
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l03",
+   "at": "man",
+   "bg": "ov_stacks",
+   "cam": {
+    "z0": 1.15,
+    "z1": 1.25,
+    "fy": 1100
+   },
+   "grade": "emergency",
+   "fx": [
+    {
+     "type": "glowAt",
+     "x": 540,
+     "y": 900,
+     "r": 420,
+     "c": "#FFF2C8",
+     "a": 0.3
+    }
+   ],
+   "cast": [
+    {
+     "who": "julian",
+     "size": "wide",
+     "x": 540,
+     "y": 1650,
+     "s": 0.75,
+     "hold": "flashlight",
+     "expr": "neutral",
+     "look": [
+      0,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    "sting"
+   ],
+   "tintK": 0.35
+  },
+  {
+   "line": "l04",
+   "bg": "ov_stacks",
+   "cam": {
+    "z": 1.3,
+    "fy": 900
+   },
+   "grade": "emergency",
+   "fx": [
+    {
+     "type": "glowAt",
+     "x": 540,
+     "y": 900,
+     "r": 420,
+     "c": "#FFF2C8",
+     "a": 0.3
+    }
+   ],
+   "cast": [
+    {
+     "who": "julian",
+     "size": "close",
+     "talk": "quote",
+     "expr": "calm",
+     "hold": "flashlight"
+    }
+   ],
+   "tintK": 0.3
+  },
+  {
+   "line": "l04",
+   "at": "card",
+   "bg": "ov_lobby",
+   "grade": "emergency",
+   "cam": {
+    "z": 1.3
+   },
+   "card": {
+    "kind": "checkout",
+    "rows": [
+     [
+      "APR 2 1993",
+      "M. Santos"
+     ],
+     [
+      "NOV 28 1999",
+      "J. Avery"
+     ]
+    ],
+    "hi": true
+   }
+  },
+  {
+   "line": "l05",
+   "bg": "ov_lobby",
+   "grade": "emergency",
+   "cam": {
+    "z0": 1.3,
+    "z1": 1.45
+   },
+   "card": {
+    "kind": "checkout",
+    "rows": [
+     [
+      "NOV 28 1999",
+      "J. Avery"
+     ]
+    ],
+    "hi": true
+   }
+  },
+  {
+   "line": "l06",
+   "bg": "ov_stacks",
+   "cam": {
+    "z": 1.3,
+    "fy": 1000
+   },
+   "grade": "emergency",
+   "fx": [
+    {
+     "type": "glowAt",
+     "x": 540,
+     "y": 900,
+     "r": 420,
+     "c": "#FFF2C8",
+     "a": 0.3
+    }
+   ],
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 290,
+     "talk": "quote",
+     "expr": "shocked",
+     "look": [
+      0.6,
+      0
+     ]
+    },
+    {
+     "who": "julian",
+     "size": "medium",
+     "x": 790,
+     "talk": "quote",
+     "expr": "sad",
+     "look": [
+      -0.6,
+      0
+     ],
+     "hold": "flashlight"
+    }
+   ],
+   "tintK": 0.3
+  },
+  {
+   "line": "l07",
+   "bg": "ov_lobby",
+   "cam": {
+    "z0": 1.3,
+    "z1": 1.4,
+    "fy": 1000
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "mara",
+     "size": "close",
+     "talk": "quote",
+     "expr": "stern",
+     "look": [
+      0.5,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rustle",
+     "at": "jingle",
+     "g": 0.3
+    }
+   ]
+  },
+  {
+   "line": "l08",
+   "bg": "ov_stacks",
+   "cam": {
+    "z0": 1.2,
+    "z1": 1.3,
+    "fy": 1000
+   },
+   "grade": "emergency",
+   "fx": [
+    {
+     "type": "glowAt",
+     "x": 540,
+     "y": 900,
+     "r": 420,
+     "c": "#FFF2C8",
+     "a": 0.3
+    }
+   ],
+   "cast": [
+    {
+     "who": "julian",
+     "size": "medium",
+     "x": 540,
+     "pose": "point",
+     "talk": "quote",
+     "expr": "stern",
+     "look": [
+      0.6,
+      0
+     ],
+     "hold": "flashlight"
+    }
+   ],
+   "tintK": 0.3
+  },
+  {
+   "line": "l09",
+   "insert": "ov_shelf",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.2
+   },
+   "grade": "emergency",
+   "fx": [
+    {
+     "type": "glowAt",
+     "x": 540,
+     "y": 900,
+     "r": 420,
+     "c": "#FFF2C8",
+     "a": 0.3
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l10",
+   "insert": "ov_shelf",
+   "cam": {
+    "z0": 1.2,
+    "z1": 1.35,
+    "x0": 40,
+    "x1": -40
+   },
+   "grade": "emergency",
+   "fx": [
+    {
+     "type": "glowAt",
+     "x": 540,
+     "y": 900,
+     "r": 420,
+     "c": "#FFF2C8",
+     "a": 0.3
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l10",
+   "at": "names",
+   "bg": "ov_lobby",
+   "grade": "emergency",
+   "cam": {
+    "z": 1.3
+   },
+   "card": {
+    "kind": "checkout",
+    "rows": [
+     [
+      "JUN 12 1971",
+      "A. Moreau"
+     ],
+     [
+      "AUG 30 1984",
+      "L. Greer"
+     ],
+     [
+      "NOV 28 1999",
+      "J. Avery"
+     ]
+    ],
+    "hi": false
+   }
+  },
+  {
+   "line": "l11",
+   "insert": "ov_newbook",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.25
+   },
+   "grade": "emergency",
+   "fx": [
+    {
+     "type": "glowAt",
+     "x": 540,
+     "y": 900,
+     "r": 420,
+     "c": "#FFF2C8",
+     "a": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "type": "sting",
+     "at": "name"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l12",
+   "bg": "ov_stacks",
+   "cam": {
+    "z": 1.35,
+    "fy": 900
+   },
+   "grade": "emergency",
+   "fx": [
+    {
+     "type": "glowAt",
+     "x": 540,
+     "y": 900,
+     "r": 420,
+     "c": "#FFF2C8",
+     "a": 0.3
+    }
+   ],
+   "cast": [
+    {
+     "who": "julian",
+     "size": "close",
+     "talk": "quote",
+     "expr": "sad",
+     "hold": "flashlight"
+    }
+   ],
+   "tintK": 0.3
+  },
+  {
+   "line": "l13",
+   "bg": "ov_stacks",
+   "cam": {
+    "z": 1.35,
+    "fy": 900
+   },
+   "grade": "emergency",
+   "fx": [
+    {
+     "type": "glowAt",
+     "x": 540,
+     "y": 900,
+     "r": 420,
+     "c": "#FFF2C8",
+     "a": 0.3
+    }
+   ],
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "talk": "quote",
+     "expr": "scared",
+     "look": [
+      0.4,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "line": "l14",
+   "bg": "ov_stacks",
+   "cam": {
+    "z": 1.3,
+    "fy": 1000
+   },
+   "grade": "emergency",
+   "fx": [
+    {
+     "type": "glowAt",
+     "x": 540,
+     "y": 900,
+     "r": 420,
+     "c": "#FFF2C8",
+     "a": 0.3
+    }
+   ],
+   "cast": [
+    {
+     "who": "julian",
+     "size": "medium",
+     "x": 540,
+     "talk": "quote",
+     "expr": "stern",
+     "look": [
+      -0.7,
+      0
+     ],
+     "pose": "point",
+     "hold": "flashlight"
+    }
+   ],
+   "tintK": 0.3
+  },
+  {
+   "line": "l14",
+   "at": "Toward",
+   "bg": "ov_lobby",
+   "cam": {
+    "z0": 1.15,
+    "z1": 1.3,
+    "fy": 1100
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "mara",
+     "size": "wide",
+     "x": 560,
+     "y": 1720,
+     "s": 0.8,
+     "hold": "logbook",
+     "expr": "neutral",
+     "look": [
+      0,
+      0.7
+     ]
+    }
+   ],
+   "sfx": [
+    "sting"
+   ]
+  },
+  {
+   "line": "l15",
+   "insert": "ov_ledger",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.15
+   },
+   "grade": "emergency",
+   "sfx": [
+    {
+     "type": "rustle",
+     "at": "writing",
+     "g": 0.3
+    }
+   ]
+  },
+  {
+   "line": "l16",
+   "bg": "ov_lobby",
+   "cam": {
+    "z": 1.25,
+    "fy": 1100
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 290,
+     "expr": "worried",
+     "look": [
+      0.6,
+      0.4
+     ]
+    },
+    {
+     "who": "mara",
+     "size": "medium",
+     "x": 790,
+     "expr": "neutral",
+     "look": [
+      0,
+      0.8
+     ],
+     "hold": "logbook"
+    }
+   ]
+  },
+  {
+   "line": "l16",
+   "at": "Forty",
+   "insert": "ov_ledger",
+   "grade": "emergency",
+   "cam": {
+    "z": 1.2
+   },
+   "card": {
+    "kind": "page",
+    "head": "MERIDIAN · CLOSERS",
+    "lines": [
+     {
+      "text": "1987  ~~ H. Lindqvist ~~"
+     },
+     {
+      "text": "1993  ~~ M. Santos ~~"
+     },
+     {
+      "text": "1999  ~~ J. Avery ~~"
+     },
+     {
+      "text": "2011  ~~ R. Okafor ~~"
+     }
+    ]
+   }
+  },
+  {
+   "line": "l17",
+   "insert": "ov_ledger",
+   "grade": "emergency",
+   "cam": {
+    "z": 1.2
+   },
+   "card": {
+    "kind": "page",
+    "head": "MERIDIAN · CLOSERS",
+    "lines": [
+     {
+      "text": "1999  ~~ J. Avery ~~"
+     },
+     {
+      "text": "2011  ~~ R. Okafor ~~"
+     },
+     {
+      "text": "2019  ~~ T. Hale ~~"
+     },
+     {
+      "text": "2026  (your name)",
+      "hard": true
+     }
+    ]
+   },
+   "sfx": [
+    "sting"
+   ],
+   "tense": true
+  },
+  {
+   "line": "l18",
+   "bg": "ov_lobby",
+   "cam": {
+    "z": 1.35,
+    "fy": 900
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "talk": "quote",
+     "expr": "scared"
+    }
+   ]
+  },
+  {
+   "line": "l18",
+   "at": "She",
+   "bg": "ov_lobby",
+   "cam": {
+    "z0": 1.3,
+    "z1": 1.4,
+    "fy": 1000
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "mara",
+     "size": "close",
+     "talk": "quote",
+     "expr": "calm",
+     "look": [
+      0.3,
+      0.2
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "closes",
+     "g": 0.4
+    }
+   ]
+  },
+  {
+   "line": "l19",
+   "insert": "ov_gate",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.2
+   },
+   "grade": "emergency",
+   "sfx": [
+    {
+     "type": "scrape",
+     "at": "grinds"
+    },
+    {
+     "type": "scrape",
+     "at": "sliding",
+     "g": 0.8
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l20",
+   "insert": "ov_gate",
+   "cam": {
+    "z0": 1.2,
+    "z1": 1.3
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "julian",
+     "size": "medium",
+     "x": 540,
+     "talk": "quote",
+     "expr": "scared",
+     "hold": "flashlight"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "boom",
+     "at": "slams",
+     "g": 0.6
+    }
+   ],
+   "shake": {
+    "at": "slams"
+   },
+   "tense": true,
+   "tintK": 0.35
+  },
+  {
+   "line": "l21",
+   "insert": "ov_ledger",
+   "cam": {
+    "z0": 1.15,
+    "z1": 1.3
+   },
+   "grade": "emergency",
+   "sfx": [
+    {
+     "type": "beep",
+     "at": "uncaps",
+     "g": 0.2
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l22",
+   "bg": "ov_lobby",
+   "cam": {
+    "z0": 1.3,
+    "z1": 1.42,
+    "fy": 1000
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "mara",
+     "size": "close",
+     "expr": "smile",
+     "look": [
+      0,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "knock",
+     "at": "ticks",
+     "g": 0.25
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l23",
+   "bg": "ov_lobby",
+   "cam": {
+    "z0": 1.42,
+    "z1": 1.6,
+    "fy": 950
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "mara",
+     "size": "close",
+     "expr": "creep",
+     "talk": "quote",
+     "grin": 1
+    }
+   ],
+   "tense": true
+  }
+ ],
+ "end": {
+  "title": "FINAL PART",
+  "hook": "What do you have to return?"
+ },
+ "reveal": "l23"
+}

@@ -43,7 +43,11 @@
   "ov_doors": "view through tall library glass doors from inside at night, the glass coated in ice crystals, an empty icy sidewalk outside under a single streetlamp, freezing rain",
   "ov_coat": "an empty wooden library chair at a reading table, a long dark wool coat draped over the chair back, green banker's lamp glowing, night, ice on the window behind",
   "ov_bin": "close-up of old worn hardcover library books lying in a metal book return bin, warm lamplight, dust, night",
-  "ov_panel": "close-up of a small door access keypad panel on a dark wall beside frosted glass doors, one small red status light glowing, night"
+  "ov_panel": "close-up of a small door access keypad panel on a dark wall beside frosted glass doors, one small red status light glowing, night",
+  "ov_shelf": "a row of old cloth-bound books on a dark library shelf, lit by a flashlight beam, plain unmarked spines, dust",
+  "ov_newbook": "a single brand new white book standing at the end of a row of old worn books on a dark library shelf, lit by a flashlight beam",
+  "ov_ledger": "an old thick leather ledger book open on a wooden desk, a red pen beside it, lit by red emergency light",
+  "ov_gate": "a tall iron folding security gate pulled shut across the entrance to a dark library book stacks aisle, red emergency light"
  },
  "music": "piano"
 }

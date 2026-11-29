@@ -1,0 +1,651 @@
+{
+ "shots": [
+  {
+   "line": "l00",
+   "insert": "lk_glass",
+   "cam": {
+    "z0": 1.25,
+    "z1": 1.1
+   },
+   "grade": "night",
+   "tense": true,
+   "chip": {
+    "time": "9:41",
+    "ampm": "PM",
+    "line": "FINAL PART · LIGHTS OUT"
+   }
+  },
+  {
+   "line": "l01",
+   "bg": "lk_cab",
+   "cam": {
+    "z": 1.35,
+    "fy": 900
+   },
+   "grade": "lantern",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "expr": "shocked",
+     "look": [
+      0.6,
+      0
+     ],
+     "face": 0.4
+    }
+   ],
+   "chip": {
+    "time": "9:41",
+    "ampm": "PM",
+    "line": "FINAL PART · LIGHTS OUT"
+   }
+  },
+  {
+   "line": "l01",
+   "at": "own",
+   "insert": "lk_glass",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.2
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "expr": "scared",
+     "back": false,
+     "glow": 0.4
+    }
+   ],
+   "tintK": 0.55
+  },
+  {
+   "line": "l02",
+   "insert": "lk_glass",
+   "cam": {
+    "z0": 1.2,
+    "z1": 1.4
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "expr": "creep",
+     "grin": 0.6
+    }
+   ],
+   "tintK": 0.55,
+   "sfx": [
+    "sting"
+   ],
+   "tense": true
+  },
+  {
+   "line": "l03",
+   "bg": "lk_cab",
+   "cam": {
+    "z": 1.4,
+    "fy": 850
+   },
+   "grade": "lantern",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "pose": "radio",
+     "talk": "quote",
+     "expr": "scared"
+    }
+   ],
+   "card": {
+    "kind": "radio",
+    "channel": "CH 4 · TRANSMITTING",
+    "who": "YOU",
+    "color": "#F2C230"
+   },
+   "shake": {
+    "at": "stumble"
+   },
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "stumble",
+     "g": 0.5
+    }
+   ]
+  },
+  {
+   "line": "l04",
+   "insert": "lk_radio",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.2
+   },
+   "grade": "lantern",
+   "card": {
+    "kind": "radio",
+    "channel": "CH 4 · ???",
+    "who": "ELIAS",
+    "color": "#E8A24A"
+   }
+  },
+  {
+   "line": "l05",
+   "insert": "lk_desk",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.2
+   },
+   "grade": "lantern",
+   "fx": [
+    "flicker"
+   ]
+  },
+  {
+   "line": "l06",
+   "bg": "lk_cab",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.2
+   },
+   "grade": "lantern",
+   "fx": [
+    {
+     "type": "dark",
+     "k": 0.45
+    }
+   ],
+   "cast": [
+    {
+     "who": "you",
+     "size": "wide",
+     "x": 540,
+     "y": 1780,
+     "s": 0.9,
+     "legs": "sit",
+     "seatColor": "#5A4632",
+     "expr": "scared",
+     "look": [
+      0,
+      0.4
+     ]
+    }
+   ]
+  },
+  {
+   "line": "l07",
+   "bg": "lk_window",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.2,
+    "x0": 80,
+    "x1": -80
+   },
+   "grade": "night",
+   "sfx": [
+    {
+     "type": "knock",
+     "at": "tapping",
+     "g": 0.35
+    },
+    {
+     "type": "knock",
+     "at": "window",
+     "g": 0.35
+    },
+    {
+     "type": "knock",
+     "at": "around",
+     "g": 0.35
+    },
+    {
+     "type": "knock",
+     "at": "patient",
+     "g": 0.35
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l08",
+   "insert": "lk_glass",
+   "cam": {
+    "z0": 1.2,
+    "z1": 1.35
+   },
+   "grade": "night",
+   "card": {
+    "kind": "radio",
+    "channel": "OUTSIDE THE GLASS",
+    "who": "\"YOU\"",
+    "color": "#E0574A",
+    "at": "It's"
+   },
+   "sfx": [
+    "sting"
+   ],
+   "tense": true
+  },
+  {
+   "line": "l09",
+   "bg": "lk_cab",
+   "cam": {
+    "z": 1.4,
+    "fy": 850
+   },
+   "grade": "lantern",
+   "fx": [
+    {
+     "type": "dark",
+     "k": 0.4
+    }
+   ],
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "pose": "cover",
+     "expr": "crying",
+     "look": [
+      0,
+      0.8
+     ]
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l10",
+   "bg": "lk_cab",
+   "grade": "lantern",
+   "fx": [
+    {
+     "type": "blackout",
+     "at": "dies"
+    }
+   ],
+   "cam": {
+    "z": 1.2
+   },
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "expr": "scared",
+     "legs": "sit",
+     "seatColor": "#5A4632"
+    }
+   ],
+   "chip": {
+    "time": "2:00",
+    "ampm": "AM",
+    "line": "FINAL PART · LIGHTS OUT"
+   }
+  },
+  {
+   "line": "l11",
+   "insert": "lk_desk",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.25
+   },
+   "grade": "lantern",
+   "fx": [
+    {
+     "type": "blackout"
+    },
+    {
+     "type": "glowAt",
+     "x": 540,
+     "y": 1100,
+     "r": 380,
+     "c": "#FFB060",
+     "a": 0.5
+    }
+   ],
+   "sfx": [
+    {
+     "type": "scrape",
+     "at": "strike",
+     "g": 0.4
+    }
+   ]
+  },
+  {
+   "line": "l11",
+   "at": "window",
+   "insert": "lk_glass",
+   "cam": {
+    "z0": 1.3,
+    "z1": 1.45
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "expr": "creep",
+     "grin": 1
+    }
+   ],
+   "tintK": 0.5,
+   "sfx": [
+    "sting"
+   ],
+   "shake": {
+    "at": "face"
+   },
+   "tense": true
+  },
+  {
+   "line": "l12",
+   "insert": "lk_glass",
+   "cam": {
+    "z0": 1.45,
+    "z1": 1.6
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "expr": "creep",
+     "grin": 1
+    }
+   ],
+   "tintK": 0.5,
+   "tense": true
+  },
+  {
+   "line": "l13",
+   "bg": "lk_cab",
+   "cam": {
+    "z": 1.4,
+    "fy": 900
+   },
+   "grade": "lantern",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "expr": "scared",
+     "look": [
+      0,
+      0.9
+     ]
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l14",
+   "bg": "lk_tower",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.15
+   },
+   "grade": "night",
+   "fx": [
+    {
+     "type": "glowAt",
+     "x": 300,
+     "y": 1700,
+     "r": 500,
+     "c": "#FFF2C8",
+     "a": 0.4
+    },
+    {
+     "type": "glowAt",
+     "x": 420,
+     "y": 1700,
+     "r": 500,
+     "c": "#FFF2C8",
+     "a": 0.4
+    }
+   ],
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "slams",
+     "g": 0.6
+    }
+   ]
+  },
+  {
+   "line": "l15",
+   "insert": "lk_stairs",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.25
+   },
+   "grade": "night",
+   "card": {
+    "kind": "radio",
+    "channel": "ON THE STAIRS",
+    "who": "\"HANK\"",
+    "color": "#E0574A",
+    "at": "Kid"
+   },
+   "sfx": [
+    {
+     "type": "creak",
+     "at": "yells"
+    },
+    {
+     "type": "knock",
+     "at": "Open",
+     "g": 0.6
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l16",
+   "bg": "lk_cab",
+   "cam": {
+    "z": 1.4,
+    "fy": 850
+   },
+   "grade": "lantern",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "pose": "radio",
+     "talk": "quote",
+     "expr": "scared"
+    }
+   ],
+   "card": {
+    "kind": "radio",
+    "channel": "CH 4 · TRANSMITTING",
+    "who": "YOU",
+    "color": "#F2C230"
+   }
+  },
+  {
+   "line": "l16",
+   "at": "Nobody",
+   "insert": "lk_radio",
+   "cam": {
+    "z": 1.2
+   },
+   "grade": "lantern",
+   "card": {
+    "kind": "radio",
+    "channel": "CH 4 · DISPATCH",
+    "who": "HANK",
+    "color": "#7FD0A0",
+    "live": false
+   },
+   "sfx": [
+    {
+     "type": "static",
+     "at": "Nobody",
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "line": "l17",
+   "insert": "lk_radio",
+   "cam": {
+    "z0": 1.15,
+    "z1": 1.3
+   },
+   "grade": "lantern",
+   "card": {
+    "kind": "radio",
+    "channel": "CH 4 · ???",
+    "who": "ELIAS",
+    "color": "#E8A24A"
+   },
+   "sfx": [
+    "sting"
+   ]
+  },
+  {
+   "line": "l18",
+   "insert": "lk_stairs",
+   "cam": {
+    "z0": 1.25,
+    "z1": 1.0
+   },
+   "grade": "dawn",
+   "sfx": [
+    {
+     "type": "creak",
+     "at": "calls",
+     "g": 0.5
+    }
+   ]
+  },
+  {
+   "line": "l19",
+   "bg": "lk_tower",
+   "cam": {
+    "z0": 1.2,
+    "z1": 1.05
+   },
+   "grade": "dawn",
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "pound",
+     "g": 0.4
+    },
+    {
+     "type": "thud",
+     "at": "crashes",
+     "g": 0.6
+    }
+   ]
+  },
+  {
+   "line": "l20",
+   "bg": "lk_tower",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.15
+   },
+   "grade": "dawn",
+   "fx": [
+    {
+     "type": "glowAt",
+     "x": 360,
+     "y": 1720,
+     "r": 420,
+     "c": "#FFF2C8",
+     "a": 0.4
+    }
+   ],
+   "chip": {
+    "time": "6:30",
+    "ampm": "AM",
+    "line": "FINAL PART · MORNING"
+   }
+  },
+  {
+   "line": "l21",
+   "bg": "lk_cab",
+   "cam": {
+    "z": 1.25,
+    "fy": 1100
+   },
+   "grade": "dawn",
+   "cast": [
+    {
+     "who": "hank",
+     "size": "medium",
+     "x": 300,
+     "expr": "sad",
+     "look": [
+      0.6,
+      0
+     ]
+    },
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 560,
+     "expr": "crying",
+     "look": [
+      -0.4,
+      0
+     ]
+    },
+    {
+     "who": "elias",
+     "size": "medium",
+     "x": 840,
+     "talk": "quote",
+     "expr": "calm",
+     "look": [
+      -0.6,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "line": "l22",
+   "insert": "lk_desk",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.15
+   },
+   "grade": "lantern"
+  },
+  {
+   "line": "l23",
+   "insert": "lk_desk",
+   "grade": "lantern",
+   "cam": {
+    "z": 1.15
+   },
+   "card": {
+    "kind": "page",
+    "head": "PINE RIDGE LOOKOUT · LOG",
+    "lines": [
+     {
+      "text": "Nov 28  7:40 pm  First night."
+     },
+     {
+      "text": "Don't answer him.",
+      "hard": true
+     }
+    ]
+   }
+  }
+ ],
+ "end": {
+  "title": "THE END",
+  "hook": "The Pine Ridge Lookout",
+  "sub": "Thanks for listening."
+ },
+ "reveal": "l23"
+}

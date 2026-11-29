@@ -98,7 +98,59 @@ function creepFace(c, f, k = 1, grin = 1) {
 }
 let _cv = null;
 // one cast member. m: {who, x, y, size close|medium|wide|far, pose, expr, look:[x,y], face, hold, talk, back, walk:[x0,x1], tint}
+
+// ---------- sprite characters (story.json has drawn cast sheets: assets/cast/index.json) ----------
+let SPR = null;   // {who: {label: Image}}
+const FACE_FOR = { neutral: 'neutral', calm: 'neutral', smile: 'neutral', worried: 'sad', scared: 'scared', shocked: 'scared', sad: 'sad', crying: 'sad', angry: 'angry', stern: 'angry', suspicious: 'angry', creep: 'neutral' };
+async function loadSprites() {
+  try {
+    const idx = await fetch(new URL('./assets/cast/index.json', import.meta.url)).then(r => r.ok ? r.json() : null);
+    if (!idx) return;
+    SPR = {};
+    await Promise.all(Object.entries(idx).flatMap(([who, labs]) => Object.entries(labs).map(async ([lab, fn]) => {
+      const im = new Image(); im.src = new URL(`./assets/cast/${who}/${fn}`, import.meta.url).href;
+      try { await im.decode(); (SPR[who] = SPR[who] || {})[lab] = im; } catch (e) {}
+    })));
+  } catch (e) { SPR = null; }
+}
+function drawSprite(c, m, t, k, sh, tint) {
+  const set = SPR[m.who]; if (!set) return false;
+  const size = m.size || 'medium', seed = (m.who.length * 7 + m.who.charCodeAt(0)) % 17;
+  let x = m.x ?? 540; if (Array.isArray(m.walk)) x = lerp(m.walk[0], m.walk[1], k);
+  const walking = m.pose === 'walk' || m.walk;
+  let im, flip = false;
+  const faceShot = size === 'close' && (set.neutral || set.talking);
+  if (faceShot) {
+    let lab = FACE_FOR[m.expr || 'neutral'] || 'neutral';
+    const isTalk = m.talk === true || (m.talk === 'quote' && quoteOn(sh.line, t));
+    if (isTalk && set.talking && (lab === 'neutral' || Math.floor(t * 5) % 2 === 0)) lab = 'talking';
+    if (lab === 'neutral' && blinkAt(t, seed + 3) > 0.3 && set.eyes_closed) lab = 'eyes_closed';
+    im = set[lab] || set.neutral || set.front;
+  } else {
+    if (m.back) im = set.back; else if (walking) { im = set.side; if (Array.isArray(m.walk) && m.walk[1] < m.walk[0]) flip = true; }
+    else im = (m.look && Math.abs(m.look[0]) > 0.3 && set.three_quarter) ? set.three_quarter : set.front;
+    if (!walking && m.look && m.look[0] < -0.3 && im === set.three_quarter) flip = true;
+    im = im || set.front;
+  }
+  if (!im) return false;
+  // height on screen and where the feet (or the chest cut) sit
+  const Hs = faceShot ? (m.h ?? 1250) : size === 'close' ? (m.h ?? 4200) : size === 'medium' ? (m.h ?? 2900) : size === 'wide' ? (m.h ?? 1150 * (m.s ?? 0.95)) : (m.h ?? 640 * (m.s ?? 0.5) * 1.1);
+  const base = faceShot ? 2000 : size === 'close' ? 3900 : size === 'medium' ? 3150 : (m.y ?? (size === 'wide' ? 1760 : 1320));
+  const breathe = 1 + 0.006 * Math.sin(t * 1.9 + seed), bob = walking ? Math.abs(Math.sin(t * 6.2)) * 14 : 0, shiver = (m.expr === 'scared' || m.expr === 'shocked') ? Math.sin(t * 40) * 1.5 : 0;
+  const sc = Hs / im.height, w = im.width * sc, h = im.height * sc * breathe;
+  if (!_cv) _cv = new OffscreenCanvas(W, H);
+  const o = _cv.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, W, H); o.setTransform(c.getTransform());
+  o.save(); o.translate(x + shiver, base - bob); if (flip) o.scale(-1, 1);
+  if (size === 'wide' || size === 'far') { o.save(); o.scale(1, 0.18); o.beginPath(); o.ellipse(0, 0, w * 0.38, w * 0.38, 0, 0, 7); o.fillStyle = 'rgba(0,0,0,0.35)'; o.fill(); o.restore(); }
+  o.drawImage(im, -w / 2, -h, w, h); o.restore();
+  o.setTransform(1, 0, 0, 1, 0, 0);
+  if (tint) { o.globalCompositeOperation = 'source-atop'; o.globalAlpha = sh.tintK ?? 0.16; o.fillStyle = tint; o.fillRect(0, 0, W, H); o.globalAlpha = 1; o.globalCompositeOperation = 'source-over'; }
+  if (m.glow === 0) { o.globalCompositeOperation = 'source-atop'; o.globalAlpha = 0.85; o.fillStyle = '#050608'; o.fillRect(0, 0, W, H); o.globalAlpha = 1; o.globalCompositeOperation = 'source-over'; }   // a figure in the dark: a silhouette
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(_cv, 0, 0); c.restore();
+  return true;
+}
 function drawMember(c, m, t, k, sh, tint) {
+  if (SPR && SPR[m.who] && drawSprite(c, m, t, k, sh, tint)) return;
   const S = CAST[m.who]; if (!S) return;
   const e = EXPR[m.expr || 'neutral'] || EXPR.neutral, P = POSE[m.pose || 'stand'] || {};
   const seed = (m.who.length * 7 + m.who.charCodeAt(0)) % 17;
@@ -253,6 +305,7 @@ export async function init(ctx, q = new URLSearchParams()) {
   CAST = {}; for (const [id, d] of Object.entries(story.cast)) CAST[id] = SO.castFrom(id, d);
   const keys = new Set(); for (const sh of plan.shots) { if (sh.bg) keys.add(sh.bg); if (sh.insert) keys.add(sh.insert); }
   await Promise.all([...keys].map(loadImg));
+  await loadSprites();
   const endT = shots();
   TEXT.end = [plan.end?.title || `PART ${+part + 1}`, plan.end?.hook || '', plan.end?.sub || "Follow so you don't miss it"];
   window.DUR = Math.round((endT + 0.7 + 4.67) * 30) / 30;
@@ -281,7 +334,7 @@ export async function init(ctx, q = new URLSearchParams()) {
     drawShot(ctx, sh, t);
     ctx.restore();
     grade(ctx, sh.grade || STORY.grade || 'night', t, sh);
-    SO.faceGlow(ctx, [], sh.glowK ?? 0.6); glow(ctx, 0.35); SO.grain(ctx, 0.045); vignette(ctx, 0.4);
+    if (!SPR) SO.faceGlow(ctx, [], sh.glowK ?? 0.6); else SO.FACES.length = 0; glow(ctx, 0.35); SO.grain(ctx, 0.045); vignette(ctx, 0.4);
     if (sh.card) { const a = sh.card.at ? ww(sh.line, sh.card.at) - 0.1 : sh.t0; if (t >= a) drawCard(ctx, sh.card, t, (t - a) / 1.2); }
     if (i === 0) titleTop(ctx, STORY.title, partLabel, clamp(1 - seg(t, L1(IDS[0]) - 0.3, L1(IDS[0]) + 0.2)));
     if (sh.chip) timeChip(ctx, t, Object.assign({ y: i === 0 ? 360 : 330, k: i === 0 ? 1 : ss(seg(t, sh.t0, sh.t0 + 0.3)) }, sh.chip));

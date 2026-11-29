@@ -11,6 +11,31 @@
    "shoe": "#2A2622",
    "hair": "short",
    "hairColor": "#4A3426"
+  },
+  "hank": {
+   "skin": "#D9B69A",
+   "top": "#7A4A3A",
+   "legs": "#3A3A40",
+   "shoe": "#2A2622",
+   "hair": "short",
+   "hairColor": "#B8B4AE",
+   "acc": "cap",
+   "accColor": "#2E4A6A",
+   "tall": 1.02,
+   "wide": 1.12,
+   "name": "Hank"
+  },
+  "elias": {
+   "skin": "#E0C2A6",
+   "top": "#5A6E5A",
+   "legs": "#3A3630",
+   "shoe": "#2A2622",
+   "hair": "messy",
+   "hairColor": "#5A4030",
+   "acc": "none",
+   "tall": 1.08,
+   "wide": 0.92,
+   "name": "Elias"
   }
  },
  "backgrounds": {

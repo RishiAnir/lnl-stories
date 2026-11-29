@@ -1,0 +1,788 @@
+{
+ "part": 3,
+ "title": "Lights Out",
+ "days": "Night 1, 9:41 PM to the next night",
+ "recap": "Something that copies voices is circling your fire tower, and sunrise is nine hours away.",
+ "summary": "The thing smiles at you from your own reflection. Elias tells you to stay quiet; it wants you to open something. The lantern dies at two; when you relight it, your own grinning face is pressed to the glass. A truck arrives and Hank's voice begs you to open the trapdoor, but Elias notices the truck has two headlights; Hank's has one. At sunrise the thing flees. The real Hank arrives with Elias, alive. You didn't answer it. That night you write your last log entry: Don't answer him.",
+ "lines": [
+  {
+   "id": "l01",
+   "spoken": "You spin around. There's nothing at the window except your own reflection and the lantern behind you.",
+   "caption": "your **own reflection**",
+   "scene": true
+  },
+  {
+   "id": "l02",
+   "spoken": "Then your reflection smiles. You aren't smiling.",
+   "caption": "You **aren't smiling**",
+   "hold": 1.2
+  },
+  {
+   "id": "l03",
+   "spoken": "You stumble back into the desk and grab the radio. \"Elias! It's at the window!\"",
+   "caption": "**It's at the window!**"
+  },
+  {
+   "id": "l04",
+   "spoken": "\"Don't look at it,\" Elias says. \"It wants you to open something. A window, a door, your mouth. Stay quiet.\"",
+   "caption": "**Stay quiet**"
+  },
+  {
+   "id": "l05",
+   "spoken": "The lantern sputters. The fuel is almost gone, you have one spare bottle, and sunrise is nine hours away.",
+   "caption": "**one spare bottle**"
+  },
+  {
+   "id": "l06",
+   "spoken": "You turn the flame down as low as it goes until the cabin shrinks to a small orange circle.",
+   "caption": "a small **orange circle**"
+  },
+  {
+   "id": "l07",
+   "spoken": "The tapping moves along the glass from window to window, all the way around the cabin, slow and patient.",
+   "caption": "**slow and patient**"
+  },
+  {
+   "id": "l08",
+   "spoken": "At midnight it starts talking, and the voice is yours. \"It's cold out here. Let me in.\"",
+   "caption": "**the voice is yours**"
+  },
+  {
+   "id": "l09",
+   "spoken": "You press your hands over your ears and count the knots in the floorboards. You don't answer.",
+   "caption": "**You don't answer**"
+  },
+  {
+   "id": "l10",
+   "spoken": "At two in the morning the lantern dies, and your hands find the spare bottle in the dark.",
+   "caption": "the **lantern dies**"
+  },
+  {
+   "id": "l11",
+   "spoken": "You pour it in by feel and strike a match. When the flame catches, the window in front of you is full of a face.",
+   "caption": "**full of a face**"
+  },
+  {
+   "id": "l12",
+   "spoken": "It's your face, pressed flat against the glass, eyes wide open, grinning.",
+   "caption": "It's **your face**",
+   "hold": 1.2
+  },
+  {
+   "id": "l13",
+   "spoken": "You don't scream. You stare at the floor until your eyes burn.",
+   "caption": "**You don't scream**"
+  },
+  {
+   "id": "l14",
+   "spoken": "Headlights sweep up the fire road. A truck stops at the bottom of the tower, and a door slams.",
+   "caption": "**Headlights**"
+  },
+  {
+   "id": "l15",
+   "spoken": "\"Kid! It's Hank!\" a voice yells from the stairs. \"I came to get you! Open the trapdoor!\"",
+   "caption": "**Open the trapdoor!**"
+  },
+  {
+   "id": "l16",
+   "spoken": "You grab the radio. \"Hank, where are you?\" Nobody answers.",
+   "caption": "**Hank, where are you?**"
+  },
+  {
+   "id": "l17",
+   "spoken": "Then Elias whispers over the radio. \"Don't open it. Hank's truck has one dead headlight. That truck has two.\"",
+   "caption": "**That truck has two**",
+   "hold": 1.0
+  },
+  {
+   "id": "l18",
+   "spoken": "The voice on the stairs calls your name over and over until the sky turns gray.",
+   "caption": "until the sky **turns gray**"
+  },
+  {
+   "id": "l19",
+   "spoken": "With the first line of sunlight, it stops. Footsteps pound down the stairs, and something crashes into the trees.",
+   "caption": "the **first line of sunlight**"
+  },
+  {
+   "id": "l20",
+   "spoken": "At six thirty, a truck with one headlight pulls up. Hank climbs the stairs with a thin, bearded man behind him.",
+   "caption": "**one headlight**",
+   "scene": true
+  },
+  {
+   "id": "l21",
+   "spoken": "You open the trapdoor. Hank hugs you so hard your ribs hurt, and the bearded man nods at you. \"I'm Elias. You didn't answer it. You're the first.\"",
+   "caption": "**You're the first**"
+  },
+  {
+   "id": "l22",
+   "spoken": "That night you open the logbook to write your last entry, and you only need one line.",
+   "caption": "your **last entry**"
+  },
+  {
+   "id": "l23",
+   "spoken": "\"Don't answer him.\"",
+   "caption": "**Don't answer him**",
+   "hold": 1.5
+  }
+ ],
+ "end_card": {
+  "title": "THE END",
+  "hook": "The Pine Ridge Lookout",
+  "sub": "Thanks for listening."
+ },
+ "continuity_out": "The end.",
+ "new_backgrounds": {},
+ "plan": {
+  "shots": [
+   {
+    "line": "l00",
+    "insert": "lk_glass",
+    "cam": {
+     "z0": 1.25,
+     "z1": 1.1
+    },
+    "grade": "night",
+    "tense": true,
+    "chip": {
+     "time": "9:41",
+     "ampm": "PM",
+     "line": "FINAL PART · LIGHTS OUT"
+    }
+   },
+   {
+    "line": "l01",
+    "bg": "lk_cab",
+    "cam": {
+     "z": 1.35,
+     "fy": 900
+    },
+    "grade": "lantern",
+    "cast": [
+     {
+      "who": "you",
+      "size": "close",
+      "expr": "shocked",
+      "look": [
+       0.6,
+       0
+      ],
+      "face": 0.4
+     }
+    ],
+    "chip": {
+     "time": "9:41",
+     "ampm": "PM",
+     "line": "FINAL PART · LIGHTS OUT"
+    }
+   },
+   {
+    "line": "l01",
+    "at": "own",
+    "insert": "lk_glass",
+    "cam": {
+     "z0": 1.1,
+     "z1": 1.2
+    },
+    "grade": "night",
+    "cast": [
+     {
+      "who": "you",
+      "size": "close",
+      "expr": "scared",
+      "back": false,
+      "glow": 0.4
+     }
+    ],
+    "tintK": 0.55
+   },
+   {
+    "line": "l02",
+    "insert": "lk_glass",
+    "cam": {
+     "z0": 1.2,
+     "z1": 1.4
+    },
+    "grade": "night",
+    "cast": [
+     {
+      "who": "you",
+      "size": "close",
+      "expr": "creep",
+      "grin": 0.6
+     }
+    ],
+    "tintK": 0.55,
+    "sfx": [
+     "sting"
+    ],
+    "tense": true
+   },
+   {
+    "line": "l03",
+    "bg": "lk_cab",
+    "cam": {
+     "z": 1.4,
+     "fy": 850
+    },
+    "grade": "lantern",
+    "cast": [
+     {
+      "who": "you",
+      "size": "close",
+      "pose": "radio",
+      "talk": "quote",
+      "expr": "scared"
+     }
+    ],
+    "card": {
+     "kind": "radio",
+     "channel": "CH 4 · TRANSMITTING",
+     "who": "YOU",
+     "color": "#F2C230"
+    },
+    "shake": {
+     "at": "stumble"
+    },
+    "sfx": [
+     {
+      "type": "thud",
+      "at": "stumble",
+      "g": 0.5
+     }
+    ]
+   },
+   {
+    "line": "l04",
+    "insert": "lk_radio",
+    "cam": {
+     "z0": 1.05,
+     "z1": 1.2
+    },
+    "grade": "lantern",
+    "card": {
+     "kind": "radio",
+     "channel": "CH 4 · ???",
+     "who": "ELIAS",
+     "color": "#E8A24A"
+    }
+   },
+   {
+    "line": "l05",
+    "insert": "lk_desk",
+    "cam": {
+     "z0": 1.05,
+     "z1": 1.2
+    },
+    "grade": "lantern",
+    "fx": [
+     "flicker"
+    ]
+   },
+   {
+    "line": "l06",
+    "bg": "lk_cab",
+    "cam": {
+     "z0": 1.1,
+     "z1": 1.2
+    },
+    "grade": "lantern",
+    "fx": [
+     {
+      "type": "dark",
+      "k": 0.45
+     }
+    ],
+    "cast": [
+     {
+      "who": "you",
+      "size": "wide",
+      "x": 540,
+      "y": 1780,
+      "s": 0.9,
+      "legs": "sit",
+      "seatColor": "#5A4632",
+      "expr": "scared",
+      "look": [
+       0,
+       0.4
+      ]
+     }
+    ]
+   },
+   {
+    "line": "l07",
+    "bg": "lk_window",
+    "cam": {
+     "z0": 1.1,
+     "z1": 1.2,
+     "x0": 80,
+     "x1": -80
+    },
+    "grade": "night",
+    "sfx": [
+     {
+      "type": "knock",
+      "at": "tapping",
+      "g": 0.35
+     },
+     {
+      "type": "knock",
+      "at": "window",
+      "g": 0.35
+     },
+     {
+      "type": "knock",
+      "at": "around",
+      "g": 0.35
+     },
+     {
+      "type": "knock",
+      "at": "patient",
+      "g": 0.35
+     }
+    ],
+    "tense": true
+   },
+   {
+    "line": "l08",
+    "insert": "lk_glass",
+    "cam": {
+     "z0": 1.2,
+     "z1": 1.35
+    },
+    "grade": "night",
+    "card": {
+     "kind": "radio",
+     "channel": "OUTSIDE THE GLASS",
+     "who": "\"YOU\"",
+     "color": "#E0574A",
+     "at": "It's"
+    },
+    "sfx": [
+     "sting"
+    ],
+    "tense": true
+   },
+   {
+    "line": "l09",
+    "bg": "lk_cab",
+    "cam": {
+     "z": 1.4,
+     "fy": 850
+    },
+    "grade": "lantern",
+    "fx": [
+     {
+      "type": "dark",
+      "k": 0.4
+     }
+    ],
+    "cast": [
+     {
+      "who": "you",
+      "size": "close",
+      "pose": "cover",
+      "expr": "crying",
+      "look": [
+       0,
+       0.8
+      ]
+     }
+    ],
+    "tense": true
+   },
+   {
+    "line": "l10",
+    "bg": "lk_cab",
+    "grade": "lantern",
+    "fx": [
+     {
+      "type": "blackout",
+      "at": "dies"
+     }
+    ],
+    "cam": {
+     "z": 1.2
+    },
+    "cast": [
+     {
+      "who": "you",
+      "size": "medium",
+      "x": 540,
+      "expr": "scared",
+      "legs": "sit",
+      "seatColor": "#5A4632"
+     }
+    ],
+    "chip": {
+     "time": "2:00",
+     "ampm": "AM",
+     "line": "FINAL PART · LIGHTS OUT"
+    }
+   },
+   {
+    "line": "l11",
+    "insert": "lk_desk",
+    "cam": {
+     "z0": 1.1,
+     "z1": 1.25
+    },
+    "grade": "lantern",
+    "fx": [
+     {
+      "type": "blackout"
+     },
+     {
+      "type": "glowAt",
+      "x": 540,
+      "y": 1100,
+      "r": 380,
+      "c": "#FFB060",
+      "a": 0.5
+     }
+    ],
+    "sfx": [
+     {
+      "type": "scrape",
+      "at": "strike",
+      "g": 0.4
+     }
+    ]
+   },
+   {
+    "line": "l11",
+    "at": "window",
+    "insert": "lk_glass",
+    "cam": {
+     "z0": 1.3,
+     "z1": 1.45
+    },
+    "grade": "night",
+    "cast": [
+     {
+      "who": "you",
+      "size": "close",
+      "expr": "creep",
+      "grin": 1
+     }
+    ],
+    "tintK": 0.5,
+    "sfx": [
+     "sting"
+    ],
+    "shake": {
+     "at": "face"
+    },
+    "tense": true
+   },
+   {
+    "line": "l12",
+    "insert": "lk_glass",
+    "cam": {
+     "z0": 1.45,
+     "z1": 1.6
+    },
+    "grade": "night",
+    "cast": [
+     {
+      "who": "you",
+      "size": "close",
+      "expr": "creep",
+      "grin": 1
+     }
+    ],
+    "tintK": 0.5,
+    "tense": true
+   },
+   {
+    "line": "l13",
+    "bg": "lk_cab",
+    "cam": {
+     "z": 1.4,
+     "fy": 900
+    },
+    "grade": "lantern",
+    "cast": [
+     {
+      "who": "you",
+      "size": "close",
+      "expr": "scared",
+      "look": [
+       0,
+       0.9
+      ]
+     }
+    ],
+    "tense": true
+   },
+   {
+    "line": "l14",
+    "bg": "lk_tower",
+    "cam": {
+     "z0": 1.05,
+     "z1": 1.15
+    },
+    "grade": "night",
+    "fx": [
+     {
+      "type": "glowAt",
+      "x": 300,
+      "y": 1700,
+      "r": 500,
+      "c": "#FFF2C8",
+      "a": 0.4
+     },
+     {
+      "type": "glowAt",
+      "x": 420,
+      "y": 1700,
+      "r": 500,
+      "c": "#FFF2C8",
+      "a": 0.4
+     }
+    ],
+    "sfx": [
+     {
+      "type": "thud",
+      "at": "slams",
+      "g": 0.6
+     }
+    ]
+   },
+   {
+    "line": "l15",
+    "insert": "lk_stairs",
+    "cam": {
+     "z0": 1.1,
+     "z1": 1.25
+    },
+    "grade": "night",
+    "card": {
+     "kind": "radio",
+     "channel": "ON THE STAIRS",
+     "who": "\"HANK\"",
+     "color": "#E0574A",
+     "at": "Kid"
+    },
+    "sfx": [
+     {
+      "type": "creak",
+      "at": "yells"
+     },
+     {
+      "type": "knock",
+      "at": "Open",
+      "g": 0.6
+     }
+    ],
+    "tense": true
+   },
+   {
+    "line": "l16",
+    "bg": "lk_cab",
+    "cam": {
+     "z": 1.4,
+     "fy": 850
+    },
+    "grade": "lantern",
+    "cast": [
+     {
+      "who": "you",
+      "size": "close",
+      "pose": "radio",
+      "talk": "quote",
+      "expr": "scared"
+     }
+    ],
+    "card": {
+     "kind": "radio",
+     "channel": "CH 4 · TRANSMITTING",
+     "who": "YOU",
+     "color": "#F2C230"
+    }
+   },
+   {
+    "line": "l16",
+    "at": "Nobody",
+    "insert": "lk_radio",
+    "cam": {
+     "z": 1.2
+    },
+    "grade": "lantern",
+    "card": {
+     "kind": "radio",
+     "channel": "CH 4 · DISPATCH",
+     "who": "HANK",
+     "color": "#7FD0A0",
+     "live": false
+    },
+    "sfx": [
+     {
+      "type": "static",
+      "at": "Nobody",
+      "dur": 1.0
+     }
+    ]
+   },
+   {
+    "line": "l17",
+    "insert": "lk_radio",
+    "cam": {
+     "z0": 1.15,
+     "z1": 1.3
+    },
+    "grade": "lantern",
+    "card": {
+     "kind": "radio",
+     "channel": "CH 4 · ???",
+     "who": "ELIAS",
+     "color": "#E8A24A"
+    },
+    "sfx": [
+     "sting"
+    ]
+   },
+   {
+    "line": "l18",
+    "insert": "lk_stairs",
+    "cam": {
+     "z0": 1.25,
+     "z1": 1.0
+    },
+    "grade": "dawn",
+    "sfx": [
+     {
+      "type": "creak",
+      "at": "calls",
+      "g": 0.5
+     }
+    ]
+   },
+   {
+    "line": "l19",
+    "bg": "lk_tower",
+    "cam": {
+     "z0": 1.2,
+     "z1": 1.05
+    },
+    "grade": "dawn",
+    "sfx": [
+     {
+      "type": "thud",
+      "at": "pound",
+      "g": 0.4
+     },
+     {
+      "type": "thud",
+      "at": "crashes",
+      "g": 0.6
+     }
+    ]
+   },
+   {
+    "line": "l20",
+    "bg": "lk_tower",
+    "cam": {
+     "z0": 1.05,
+     "z1": 1.15
+    },
+    "grade": "dawn",
+    "fx": [
+     {
+      "type": "glowAt",
+      "x": 360,
+      "y": 1720,
+      "r": 420,
+      "c": "#FFF2C8",
+      "a": 0.4
+     }
+    ],
+    "chip": {
+     "time": "6:30",
+     "ampm": "AM",
+     "line": "FINAL PART · MORNING"
+    }
+   },
+   {
+    "line": "l21",
+    "bg": "lk_cab",
+    "cam": {
+     "z": 1.25,
+     "fy": 1100
+    },
+    "grade": "dawn",
+    "cast": [
+     {
+      "who": "hank",
+      "size": "medium",
+      "x": 300,
+      "expr": "sad",
+      "look": [
+       0.6,
+       0
+      ]
+     },
+     {
+      "who": "you",
+      "size": "medium",
+      "x": 560,
+      "expr": "crying",
+      "look": [
+       -0.4,
+       0
+      ]
+     },
+     {
+      "who": "elias",
+      "size": "medium",
+      "x": 840,
+      "talk": "quote",
+      "expr": "calm",
+      "look": [
+       -0.6,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "line": "l22",
+    "insert": "lk_desk",
+    "cam": {
+     "z0": 1.05,
+     "z1": 1.15
+    },
+    "grade": "lantern"
+   },
+   {
+    "line": "l23",
+    "insert": "lk_desk",
+    "grade": "lantern",
+    "cam": {
+     "z": 1.15
+    },
+    "card": {
+     "kind": "page",
+     "head": "PINE RIDGE LOOKOUT · LOG",
+     "lines": [
+      {
+       "text": "Nov 28  7:40 pm  First night."
+      },
+      {
+       "text": "Don't answer him.",
+       "hard": true
+      }
+     ]
+    }
+   }
+  ],
+  "end": {
+   "title": "THE END",
+   "hook": "The Pine Ridge Lookout",
+   "sub": "Thanks for listening."
+  },
+  "reveal": "l23"
+ }
+}
