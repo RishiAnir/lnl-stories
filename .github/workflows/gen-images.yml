@@ -23,8 +23,12 @@ jobs:
           jobs = json.loads(os.environ['JOBS'])
           for j in jobs:
               model = j.get('model', 'flux.1-schnell')
-              body = {k: j[k] for k in ('prompt', 'width', 'height', 'steps', 'seed', 'cfg_scale', 'mode') if k in j}
-              body.setdefault('width', 768); body.setdefault('height', 1344); body.setdefault('steps', 4 if 'schnell' in model else 30)
+              body = {k: j[k] for k in ('prompt', 'width', 'height', 'steps', 'seed', 'cfg_scale', 'mode', 'aspect_ratio') if k in j}
+              if j.get('image'):   # image editing (flux.1-kontext-dev): the reference picture from the repo, as a data URI
+                  body['image'] = 'data:image/jpeg;base64,' + base64.b64encode(open(j['image'], 'rb').read()).decode()
+              else:
+                  body.setdefault('width', 768); body.setdefault('height', 1344)
+              body.setdefault('steps', 4 if 'schnell' in model else 30)
               req = urllib.request.Request(f'https://ai.api.nvidia.com/v1/genai/black-forest-labs/{model}', data=json.dumps(body).encode(),
                     headers={'Authorization': 'Bearer ' + os.environ['NVIDIA_API_KEY'], 'Accept': 'application/json', 'Content-Type': 'application/json'})
               hdr = {'Authorization': 'Bearer ' + os.environ['NVIDIA_API_KEY'], 'Accept': 'application/json'}
