@@ -101,15 +101,24 @@ let _cv = null;
 
 // ---------- sprite characters (story.json has drawn cast sheets: assets/cast/index.json) ----------
 let SPR = null;   // {who: {label: Image}}
+let SPTS = {};    // {who: {label: {eyes:[[x0,y0,x1,y1],..], mouth:[..], skin:'#hex'}}}
 const FACE_FOR = { neutral: 'neutral', calm: 'neutral', smile: 'neutral', worried: 'sad', scared: 'scared', shocked: 'scared', sad: 'sad', crying: 'sad', angry: 'angry', stern: 'angry', suspicious: 'angry', creep: 'neutral' };
 async function loadSprites() {
   try {
     const idx = await fetch(new URL('./assets/cast/index.json', import.meta.url)).then(r => r.ok ? r.json() : null);
     if (!idx) return;
     SPR = {};
-    await Promise.all(Object.entries(idx).flatMap(([who, labs]) => Object.entries(labs).map(async ([lab, fn]) => {
+    for (const [who, labs] of Object.entries(idx)) if (labs._points) SPTS[who] = labs._points;
+    await Promise.all(Object.entries(idx).flatMap(([who, labs]) => Object.entries(labs).filter(([lab]) => !lab.startsWith('_')).map(async ([lab, fn]) => {
       const im = new Image(); im.src = new URL(`./assets/cast/${who}/${fn}`, import.meta.url).href;
-      try { await im.decode(); (SPR[who] = SPR[who] || {})[lab] = im; } catch (e) {}
+      try { await im.decode(); (SPR[who] = SPR[who] || {})[lab] = im;
+        const P = SPTS[who] && SPTS[who][lab];
+        if (P) {   // the skin colour just under the eyes, for painting eyelids over them
+          const o = new OffscreenCanvas(im.width, im.height).getContext('2d'); o.drawImage(im, 0, 0);
+          const e = P.eyes[0], d = o.getImageData(Math.round((e[0] + e[2]) / 2 * im.width), Math.round(Math.min(0.98, e[3] + (e[3] - e[1]) * 0.9) * im.height), 1, 1).data;
+          P.skin = `rgb(${d[0]},${d[1]},${d[2]})`;
+        }
+      } catch (e) {}
     })));
   } catch (e) { SPR = null; }
 }
@@ -119,13 +128,16 @@ function drawSprite(c, m, t, k, sh, tint) {
   let x = m.x ?? 540; if (Array.isArray(m.walk)) x = lerp(m.walk[0], m.walk[1], k);
   const walking = m.pose === 'walk' || m.walk;
   let im, flip = false;
-  const faceShot = size === 'close' && (set.neutral || set.talking);
+  const FACE_LABS = ['neutral', 'talking', 'scared', 'sad', 'angry', 'eyes_closed'], faceShot = size === 'close' && FACE_LABS.some(l => set[l]);
   if (faceShot) {
     let lab = FACE_FOR[m.expr || 'neutral'] || 'neutral';
     const isTalk = m.talk === true || (m.talk === 'quote' && quoteOn(sh.line, t));
-    if (isTalk && set.talking && (lab === 'neutral' || Math.floor(t * 5) % 2 === 0)) lab = 'talking';
-    if (lab === 'neutral' && blinkAt(t, seed + 3) > 0.3 && set.eyes_closed) lab = 'eyes_closed';
+    const pts = SPTS[m.who] || {};
+    if (!set[lab]) lab = set.neutral ? 'neutral' : (FACE_LABS.find(k => set[k] && pts[k]) || FACE_LABS.find(k => set[k]) || lab);
+    if (isTalk && set.talking && !pts[lab] && (lab === 'neutral' || Math.floor(t * 5) % 2 === 0)) lab = 'talking';
+    if (lab === 'neutral' && blinkAt(t, seed + 3) > 0.3 && set.eyes_closed && !pts[lab]) lab = 'eyes_closed';
     im = set[lab] || set.neutral || set.front;
+    var FP = pts[lab] ? { P: pts[lab], blink: blinkAt(t, seed + 3), talk: isTalk && lab !== 'scared' && lab !== 'talking' ? 0.35 + 0.65 * Math.abs(Math.sin(t * 15 + Math.sin(t * 7))) : 0 } : null;
   } else {
     if (m.back) im = set.back; else if (walking) { im = set.side; if (Array.isArray(m.walk) && m.walk[1] < m.walk[0]) flip = true; }
     else im = (m.look && Math.abs(m.look[0]) > 0.3 && set.three_quarter) ? set.three_quarter : set.front;
@@ -134,15 +146,43 @@ function drawSprite(c, m, t, k, sh, tint) {
   }
   if (!im) return false;
   // height on screen and where the feet (or the chest cut) sit
-  const Hs = faceShot ? (m.h ?? 1250) : size === 'close' ? (m.h ?? 4200) : size === 'medium' ? (m.h ?? 2900) : size === 'wide' ? (m.h ?? 1150 * (m.s ?? 0.95)) : (m.h ?? 640 * (m.s ?? 0.5) * 1.1);
-  const base = faceShot ? 2000 : size === 'close' ? 3900 : size === 'medium' ? 3150 : (m.y ?? (size === 'wide' ? 1760 : 1320));
+  const Hs = faceShot ? (m.h ?? 1250) : size === 'close' ? (m.h ?? 4200) : size === 'medium' ? (m.h ?? 2300) : size === 'wide' ? (m.h ?? 1150 * (m.s ?? 0.95)) : (m.h ?? 640 * (m.s ?? 0.5) * 1.1);
+  const base = faceShot ? 2000 : size === 'close' ? 3900 : size === 'medium' ? 2560 : (m.y ?? (size === 'wide' ? 1760 : 1320));
   const breathe = 1 + 0.006 * Math.sin(t * 1.9 + seed), bob = walking ? Math.abs(Math.sin(t * 6.2)) * 14 : 0, shiver = (m.expr === 'scared' || m.expr === 'shocked') ? Math.sin(t * 40) * 1.5 : 0;
-  const sc = Hs / im.height, w = im.width * sc, h = im.height * sc * breathe;
+  // close-ups with known eye positions: scale by the distance between the eyes and put them at the same spot every time
+  const FPp = (typeof FP !== 'undefined' && FP) ? FP.P : null;
+  let ax = 0.5, ay = 1, ty = base - bob, sc = Hs / im.height;
+  if (FPp) { const e = FPp.eyes, ex = ((e[0][0] + e[0][2]) - (e[1][0] + e[1][2])) / 2; sc = (m.eyes ?? 175) / Math.max(0.02, Math.abs(ex) * im.width); ax = (e[0][0] + e[0][2] + e[1][0] + e[1][2]) / 4; ay = (e[0][1] + e[0][3] + e[1][1] + e[1][3]) / 4; ty = (m.y ?? 720) - bob * 0.3; }
+  const w = im.width * sc, h = im.height * sc * breathe;
   if (!_cv) _cv = new OffscreenCanvas(W, H);
   const o = _cv.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, W, H); o.setTransform(c.getTransform());
-  o.save(); o.translate(x + shiver, base - bob); if (flip) o.scale(-1, 1);
+  o.save(); o.translate(x + shiver, ty); if (flip) o.scale(-1, 1);
   if (size === 'wide' || size === 'far') { o.save(); o.scale(1, 0.18); o.beginPath(); o.ellipse(0, 0, w * 0.38, w * 0.38, 0, 0, 7); o.fillStyle = 'rgba(0,0,0,0.35)'; o.fill(); o.restore(); }
-  o.drawImage(im, -w / 2, -h, w, h); o.restore();
+  o.drawImage(im, -ax * w, -ay * h, w, h);
+  if (FPp && ty + (1 - ay) * h < H + 40) {   // a bust that ends above the bottom of the frame: fade its cut edge out
+    const y1 = (1 - ay) * h, y0 = y1 - h * 0.22, g = o.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,1)');
+    o.save(); o.globalCompositeOperation = 'destination-out'; o.fillStyle = g; o.fillRect(-ax * w - 10, y0, w + 20, y1 - y0 + 2); o.restore();
+  }
+  if (typeof FP !== 'undefined' && FP) {   // blinks and lip flaps painted over the drawn face
+    const X = v => (v - ax) * w, Y = v => (v - ay) * h;
+    if (FP.blink > 0.3) for (const e of FP.P.eyes) {
+      const cx = X((e[0] + e[2]) / 2), cy = Y((e[1] + e[3]) / 2), rx = (e[2] - e[0]) * w * 0.62, ry = (e[3] - e[1]) * h * 0.75;
+      o.beginPath(); o.ellipse(cx, cy, rx, ry, 0, 0, 7); o.fillStyle = FP.P.skin || '#E8C4A6'; o.fill();
+      o.beginPath(); o.moveTo(cx - rx * 0.95, cy); o.quadraticCurveTo(cx, cy + ry * 0.55, cx + rx * 0.95, cy); o.lineWidth = Math.max(3, ry * 0.22); o.strokeStyle = '#1E1418'; o.lineCap = 'round'; o.stroke();
+    }
+    if (FP.talk > 0) {
+      const mth = FP.P.mouth, cx = X((mth[0] + mth[2]) / 2), cy = Y((mth[1] + mth[3]) / 2), rx = (mth[2] - mth[0]) * w * 0.36, ry = (mth[3] - mth[1]) * h * 0.65 * FP.talk;
+      o.beginPath(); o.ellipse(cx, cy + ry * 0.2, rx, Math.max(2, ry), 0, 0, 7); o.fillStyle = '#3A1418'; o.fill(); o.lineWidth = Math.max(2, rx * 0.08); o.strokeStyle = '#1E1014'; o.stroke();
+      o.beginPath(); o.ellipse(cx, cy + ry * 0.2 + ry * 0.55, rx * 0.55, ry * 0.3, 0, 0, 7); o.fillStyle = '#A04050'; o.fill();
+    }
+  }
+  o.restore();
+  o.restore(); o.save();
+  { // light from above: the lower part of the figure falls into shadow, like the inked backgrounds
+    const top = ty - ay * h, bot = ty + (1 - ay) * h, g = o.createLinearGradient(0, top, 0, bot); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.45, 'rgba(0,0,0,0.05)'); g.addColorStop(1, `rgba(0,0,0,${STORY.shade ?? 0.42})`);
+    o.globalCompositeOperation = 'source-atop'; o.fillStyle = g; o.fillRect(-2000, top, 5000, bot - top + 50); o.globalCompositeOperation = 'source-over';
+  }
+  o.restore();
   o.setTransform(1, 0, 0, 1, 0, 0);
   if (tint) { o.globalCompositeOperation = 'source-atop'; o.globalAlpha = sh.tintK ?? 0.16; o.fillStyle = tint; o.fillRect(0, 0, W, H); o.globalAlpha = 1; o.globalCompositeOperation = 'source-over'; }
   if (m.glow === 0) { o.globalCompositeOperation = 'source-atop'; o.globalAlpha = 0.85; o.fillStyle = '#050608'; o.fillRect(0, 0, W, H); o.globalAlpha = 1; o.globalCompositeOperation = 'source-over'; }   // a figure in the dark: a silhouette
