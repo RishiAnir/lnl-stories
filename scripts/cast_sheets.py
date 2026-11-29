@@ -17,6 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FACES = ['neutral', 'talking', 'scared', 'sad', 'angry', 'eyes_closed']
 BODY = ['front', 'three_quarter', 'side', 'back']
 VISION = []
+WORKING = None
 def vision_models():
     if VISION: return VISION
     try:
@@ -24,7 +25,8 @@ def vision_models():
         ids = [m['id'] for m in json.load(urllib.request.urlopen(req, timeout=60))['data']]
     except Exception as e:
         print('model list failed', e); ids = []
-    pref = ['qwen2.5-vl', 'qwen3-vl', 'nemotron-nano-vl', 'nemotron-nano-12b-v2-vl', 'llama-4-maverick', 'llama-4-scout', 'gemma-3', 'phi-4-multimodal', 'mistral-medium-3', 'vila', 'llama-3.2-90b-vision', 'llama-3.2-11b-vision']
+    print('all models:', ids)
+    pref = ['vl', 'vision', 'multimodal', 'llama-4', 'gemma-3', 'pixtral', 'mistral-medium', 'mistral-small-3', 'kimi', 'phi-4', 'omni', 'cosmos']
     for p_ in pref: VISION.extend(i for i in ids if p_ in i and i not in VISION)
     print('vision models:', VISION[:6])
     return VISION
@@ -34,14 +36,17 @@ def ask(img, question):
     im = img.convert('RGBA'); bgd = Image.new('RGB', im.size, (235, 235, 235)); bgd.paste(im, mask=im.split()[3])
     bgd.thumbnail((320, 320)); buf = io.BytesIO(); bgd.save(buf, 'JPEG', quality=80)
     b64 = base64.b64encode(buf.getvalue()).decode()
-    for model in vision_models()[:4]:
+    global WORKING
+    for model in ([WORKING] if WORKING else vision_models()[:14]):
         try:
             body = {'model': model, 'max_tokens': 20, 'temperature': 0.0,
                     'messages': [{'role': 'user', 'content': [{'type': 'text', 'text': question}, {'type': 'image_url', 'image_url': {'url': f'data:image/jpeg;base64,{b64}'}}]}]}
             req = urllib.request.Request('https://integrate.api.nvidia.com/v1/chat/completions', data=json.dumps(body).encode(),
                                          headers={'Authorization': 'Bearer ' + os.environ['NVIDIA_API_KEY'], 'Content-Type': 'application/json', 'Accept': 'application/json'})
             with urllib.request.urlopen(req, timeout=120) as r:
-                return json.load(r)['choices'][0]['message']['content'].strip().lower()
+                a = json.load(r)['choices'][0]['message']['content'].strip().lower()
+                if not WORKING: print('   using vision model', model)
+                WORKING = model; return a
         except Exception as e:
             print('   vision', model, 'failed:', str(e)[:160]); time.sleep(3)
     return ''
