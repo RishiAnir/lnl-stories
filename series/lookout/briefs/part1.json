@@ -1,0 +1,872 @@
+{
+ "part": 1,
+ "title": "First Night",
+ "days": "Night 1, 7:40 PM to 9 PM",
+ "recap": "You're alone in a fire lookout on your first night, and someone on the radio can see you.",
+ "summary": "First night alone in the Pine Ridge lookout. Hank checks in by radio. The last lookout's logbook ends with 'Don't answer him' every night for two weeks. A light blinks on the east ridge, and a calm voice on the radio describes your green jacket and the radio in your left hand. You answer it. The light goes out, the stairs creak, Hank says don't answer him. Three knocks under the trapdoor: 'Thanks for answering.'",
+ "lines": [
+  {
+   "id": "l01",
+   "spoken": "The sun drops behind the ridge at seven forty. It's your first night alone in the Pine Ridge fire tower.",
+   "caption": "**first night alone**",
+   "scene": true,
+   "hold": 0.6
+  },
+  {
+   "id": "l02",
+   "spoken": "Sixty feet up, glass on every side, and nothing but forest for thirty miles.",
+   "caption": "**nothing but forest**",
+   "hold": 1.5
+  },
+  {
+   "id": "l03",
+   "spoken": "The radio crackles. \"Pine Ridge, this is Hank at dispatch. You settling in, kid?\"",
+   "caption": "**You settling in**"
+  },
+  {
+   "id": "l04",
+   "spoken": "You press the button. \"All quiet up here.\" \"Good,\" Hank says. \"Log anything that moves.\"",
+   "caption": "**Log anything** that moves",
+   "hold": 0.6
+  },
+  {
+   "id": "l05",
+   "spoken": "You light the lantern and open the logbook. The page before yours belongs to the last lookout.",
+   "caption": "the **last lookout**",
+   "hold": 0.4
+  },
+  {
+   "id": "l06",
+   "spoken": "His final entry is three words, pressed so hard they tore the paper. \"Don't answer him.\"",
+   "caption": "**Don't answer him**",
+   "hold": 2
+  },
+  {
+   "id": "l07",
+   "spoken": "You flip back. The same line, every night, for two weeks. Then nothing.",
+   "caption": "**every night**",
+   "hold": 1
+  },
+  {
+   "id": "l08",
+   "spoken": "\"Hank,\" you radio. \"What happened to the guy before me?\" Static. Then, \"He quit. Why?\"",
+   "caption": "**He quit**",
+   "hold": 0.6
+  },
+  {
+   "id": "l09",
+   "spoken": "Before you can answer, a light blinks on the ridge across the valley. On, off. On, off.",
+   "caption": "a light **blinks**",
+   "hold": 1.5
+  },
+  {
+   "id": "l10",
+   "spoken": "\"Dispatch, there's a light on the east ridge,\" you say. \"Somebody's out there.\"",
+   "caption": "**Somebody's out there**"
+  },
+  {
+   "id": "l11",
+   "spoken": "Hank doesn't answer. The radio hisses. Then a different voice comes through. Calm. Close.",
+   "caption": "a **different voice**",
+   "hold": 0.6
+  },
+  {
+   "id": "l12",
+   "spoken": "\"Pine Ridge. You're wearing a green jacket.\"",
+   "caption": "**green jacket**",
+   "hold": 2
+  },
+  {
+   "id": "l13",
+   "spoken": "You look down. You're wearing a green jacket.",
+   "caption": "You're **wearing** a green jacket",
+   "hold": 1
+  },
+  {
+   "id": "l14",
+   "spoken": "\"Who is this?\" you say. \"This channel is for dispatch only.\"",
+   "caption": "**Who is this?**"
+  },
+  {
+   "id": "l15",
+   "spoken": "\"You just put down the logbook,\" the voice says. \"Now you're holding the radio in your left hand.\"",
+   "caption": "your **left hand**",
+   "hold": 1
+  },
+  {
+   "id": "l16",
+   "spoken": "You drop the radio on the desk. Through the glass there's nothing but black trees.",
+   "caption": "**black trees**",
+   "hold": 0.6
+  },
+  {
+   "id": "l17",
+   "spoken": "The light on the ridge goes out.",
+   "caption": "**goes out**",
+   "hold": 1.5
+  },
+  {
+   "id": "l18",
+   "spoken": "Then the stairs under the tower start to creak. One step. Then another.",
+   "caption": "the stairs **creak**",
+   "hold": 1
+  },
+  {
+   "id": "l19",
+   "spoken": "You grab the radio. \"Hank! Someone's climbing the tower!\"",
+   "caption": "**climbing the tower**",
+   "hold": 0.4
+  },
+  {
+   "id": "l20",
+   "spoken": "Static. Then Hank's voice, finally. \"Kid, listen to me. Whatever you do, don't answer him.\"",
+   "caption": "**don't answer him**",
+   "hold": 0.6
+  },
+  {
+   "id": "l21",
+   "spoken": "\"I already did,\" you whisper.",
+   "caption": "**I already did**",
+   "hold": 1.5
+  },
+  {
+   "id": "l22",
+   "spoken": "The creaking stops right under the trapdoor in the floor.",
+   "caption": "the **trapdoor**",
+   "hold": 2
+  },
+  {
+   "id": "l23",
+   "spoken": "Something knocks. Three slow knocks.",
+   "caption": "Three **slow knocks**",
+   "hold": 1.5
+  },
+  {
+   "id": "l24",
+   "spoken": "And from the other side of the trapdoor, the calm voice says, \"Thanks for answering.\"",
+   "caption": "**Thanks for answering**",
+   "hold": 1.5
+  }
+ ],
+ "end_card": {
+  "title": "PART 2",
+  "hook": "What's under the trapdoor?"
+ },
+ "continuity_out": "About 9 PM. You're alone in the cab with the lantern lit and the radio. You answered the voice. Something is right under the trapdoor and knocked three times. Hank told you not to answer him.",
+ "plan": {
+  "shots": [
+   {
+    "line": "l00",
+    "bg": "lk_tower",
+    "cam": {
+     "z0": 1.2,
+     "z1": 1.05
+    },
+    "grade": "dusk",
+    "chip": {
+     "time": "7:40",
+     "ampm": "PM",
+     "line": "PART 1 · FIRST NIGHT"
+    }
+   },
+   {
+    "line": "l01",
+    "bg": "lk_tower",
+    "cam": {
+     "z0": 1.05,
+     "z1": 1.25,
+     "fy": 700
+    },
+    "grade": "dusk",
+    "chip": {
+     "time": "7:40",
+     "ampm": "PM",
+     "line": "PART 1 · FIRST NIGHT"
+    }
+   },
+   {
+    "line": "l01",
+    "at": "first",
+    "bg": "lk_cab",
+    "cam": {
+     "z0": 1.05,
+     "z1": 1.1
+    },
+    "grade": "lantern",
+    "cast": [
+     {
+      "who": "you",
+      "size": "wide",
+      "walk": [
+       260,
+       540
+      ],
+      "y": 1780,
+      "s": 0.9,
+      "look": [
+       0.3,
+       -0.2
+      ]
+     }
+    ]
+   },
+   {
+    "line": "l02",
+    "bg": "lk_window",
+    "cam": {
+     "z": 1.15,
+     "x0": 60,
+     "x1": -60
+    },
+    "grade": "night"
+   },
+   {
+    "line": "l03",
+    "insert": "lk_radio",
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.15
+    },
+    "grade": "lantern",
+    "sfx": [
+     {
+      "type": "static",
+      "at": "crackles",
+      "dur": 0.8
+     }
+    ],
+    "card": {
+     "kind": "radio",
+     "channel": "CH 4 · DISPATCH",
+     "who": "HANK",
+     "at": "Pine"
+    }
+   },
+   {
+    "line": "l04",
+    "bg": "lk_cab",
+    "cam": {
+     "z": 1.3,
+     "fy": 900
+    },
+    "grade": "lantern",
+    "cast": [
+     {
+      "who": "you",
+      "size": "medium",
+      "x": 540,
+      "pose": "radio",
+      "talk": "quote",
+      "look": [
+       0,
+       0.1
+      ]
+     }
+    ],
+    "card": {
+     "kind": "radio",
+     "channel": "CH 4 · TRANSMITTING",
+     "who": "YOU",
+     "color": "#F2C230"
+    }
+   },
+   {
+    "line": "l04",
+    "at": "Good",
+    "insert": "lk_radio",
+    "cam": {
+     "z": 1.15
+    },
+    "grade": "lantern",
+    "card": {
+     "kind": "radio",
+     "channel": "CH 4 · DISPATCH",
+     "who": "HANK"
+    }
+   },
+   {
+    "line": "l05",
+    "insert": "lk_desk",
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.15
+    },
+    "grade": "lantern",
+    "sfx": [
+     {
+      "type": "rustle",
+      "at": "open",
+      "g": 0.4
+     }
+    ]
+   },
+   {
+    "line": "l05",
+    "at": "page",
+    "insert": "lk_desk",
+    "grade": "lantern",
+    "cam": {
+     "z": 1.15
+    },
+    "card": {
+     "kind": "page",
+     "head": "PINE RIDGE LOOKOUT · LOG",
+     "lines": [
+      {
+       "text": "Oct 26  7:52 pm  Clear. Wind SW."
+      },
+      {
+       "text": "Oct 27  8:05 pm  Clear. No smoke."
+      },
+      {
+       "text": "Oct 28  8:10 pm  Quiet."
+      }
+     ]
+    }
+   },
+   {
+    "line": "l06",
+    "insert": "lk_desk",
+    "grade": "lantern",
+    "cam": {
+     "z": 1.15
+    },
+    "card": {
+     "kind": "page",
+     "head": "PINE RIDGE LOOKOUT · LOG",
+     "lines": [
+      {
+       "text": "Oct 27  8:05 pm  Clear. No smoke."
+      },
+      {
+       "text": "Oct 28  8:10 pm  Quiet."
+      },
+      {
+       "text": "Don't answer him.",
+       "hard": true,
+       "at": 1
+      }
+     ]
+    },
+    "sfx": [
+     {
+      "type": "sting",
+      "at": "answer"
+     }
+    ],
+    "tense": true
+   },
+   {
+    "line": "l07",
+    "insert": "lk_desk",
+    "grade": "lantern",
+    "cam": {
+     "z": 1.15
+    },
+    "card": {
+     "kind": "page",
+     "head": "OCT 15 - OCT 28",
+     "lines": [
+      {
+       "text": "Oct 15  Don't answer him."
+      },
+      {
+       "text": "Oct 16  Don't answer him."
+      },
+      {
+       "text": "Oct 19  Don't answer him."
+      },
+      {
+       "text": "Oct 22  Don't answer him."
+      },
+      {
+       "text": "Oct 25  Don't answer him."
+      },
+      {
+       "text": "Oct 28  Don't answer him.",
+       "hard": true
+      }
+     ]
+    },
+    "sfx": [
+     {
+      "type": "rustle",
+      "at": "flip",
+      "g": 0.5
+     }
+    ]
+   },
+   {
+    "line": "l08",
+    "bg": "lk_cab",
+    "cam": {
+     "z": 1.35,
+     "fy": 850
+    },
+    "grade": "lantern",
+    "cast": [
+     {
+      "who": "you",
+      "size": "close",
+      "pose": "radio",
+      "talk": "quote",
+      "expr": "worried"
+     }
+    ],
+    "card": {
+     "kind": "radio",
+     "channel": "CH 4 · TRANSMITTING",
+     "who": "YOU",
+     "color": "#F2C230"
+    }
+   },
+   {
+    "line": "l08",
+    "at": "Static",
+    "insert": "lk_radio",
+    "cam": {
+     "z": 1.2
+    },
+    "grade": "lantern",
+    "card": {
+     "kind": "radio",
+     "channel": "CH 4 · DISPATCH",
+     "who": "HANK",
+     "at": "He"
+    },
+    "sfx": [
+     {
+      "type": "static",
+      "at": "Static",
+      "dur": 0.8
+     }
+    ]
+   },
+   {
+    "line": "l09",
+    "bg": "lk_window",
+    "cam": {
+     "z0": 1.15,
+     "z1": 1.35,
+     "fx": 790,
+     "fy": 860
+    },
+    "grade": "night",
+    "fx": [
+     {
+      "type": "blink",
+      "x": 790,
+      "y": 860,
+      "r": 26,
+      "at": "light"
+     }
+    ],
+    "tense": true
+   },
+   {
+    "line": "l10",
+    "bg": "lk_cab",
+    "cam": {
+     "z": 1.35,
+     "fy": 850
+    },
+    "grade": "lantern",
+    "cast": [
+     {
+      "who": "you",
+      "size": "close",
+      "pose": "radio",
+      "talk": "quote",
+      "expr": "worried",
+      "look": [
+       0.5,
+       0
+      ]
+     }
+    ],
+    "card": {
+     "kind": "radio",
+     "channel": "CH 4 · TRANSMITTING",
+     "who": "YOU",
+     "color": "#F2C230"
+    }
+   },
+   {
+    "line": "l11",
+    "insert": "lk_radio",
+    "cam": {
+     "z0": 1.1,
+     "z1": 1.3
+    },
+    "grade": "lantern",
+    "sfx": [
+     {
+      "type": "static",
+      "at": "hisses",
+      "dur": 1.6
+     }
+    ],
+    "card": {
+     "kind": "radio",
+     "channel": "CH 4 · ???",
+     "who": "UNKNOWN",
+     "color": "#E0574A",
+     "at": "different"
+    },
+    "tense": true
+   },
+   {
+    "line": "l12",
+    "bg": "lk_window",
+    "cam": {
+     "z0": 1.2,
+     "z1": 1.3,
+     "fx": 790,
+     "fy": 860
+    },
+    "grade": "night",
+    "fx": [
+     {
+      "type": "blink",
+      "x": 790,
+      "y": 860,
+      "r": 26
+     }
+    ],
+    "card": {
+     "kind": "radio",
+     "channel": "CH 4 · ???",
+     "who": "UNKNOWN",
+     "color": "#E0574A"
+    },
+    "sfx": [
+     "sting"
+    ],
+    "tense": true
+   },
+   {
+    "line": "l13",
+    "bg": "lk_cab",
+    "cam": {
+     "z": 1.3,
+     "fy": 900
+    },
+    "grade": "lantern",
+    "cast": [
+     {
+      "who": "you",
+      "size": "close",
+      "expr": "scared",
+      "look": [
+       0,
+       0.9
+      ],
+      "pose": "radio"
+     }
+    ],
+    "tense": true
+   },
+   {
+    "line": "l14",
+    "bg": "lk_cab",
+    "cam": {
+     "z": 1.35,
+     "fy": 850
+    },
+    "grade": "lantern",
+    "cast": [
+     {
+      "who": "you",
+      "size": "close",
+      "pose": "radio",
+      "talk": "quote",
+      "expr": "angry",
+      "look": [
+       0,
+       0.1
+      ]
+     }
+    ],
+    "card": {
+     "kind": "radio",
+     "channel": "CH 4 · TRANSMITTING",
+     "who": "YOU",
+     "color": "#F2C230"
+    }
+   },
+   {
+    "line": "l15",
+    "bg": "lk_cab",
+    "cam": {
+     "z0": 1.05,
+     "z1": 1.2
+    },
+    "grade": "lantern",
+    "cast": [
+     {
+      "who": "you",
+      "size": "wide",
+      "x": 540,
+      "y": 1780,
+      "s": 0.9,
+      "pose": "radio",
+      "expr": "scared",
+      "look": [
+       0.5,
+       -0.1
+      ]
+     }
+    ],
+    "card": {
+     "kind": "radio",
+     "channel": "CH 4 · ???",
+     "who": "UNKNOWN",
+     "color": "#E0574A"
+    },
+    "tense": true
+   },
+   {
+    "line": "l16",
+    "bg": "lk_cab",
+    "cam": {
+     "z": 1.3,
+     "fy": 900
+    },
+    "grade": "lantern",
+    "cast": [
+     {
+      "who": "you",
+      "size": "medium",
+      "x": 540,
+      "expr": "scared",
+      "look": [
+       -0.6,
+       0.1
+      ],
+      "face": -0.4
+     }
+    ],
+    "sfx": [
+     {
+      "type": "thud",
+      "at": "drop",
+      "g": 0.5
+     }
+    ],
+    "tense": true
+   },
+   {
+    "line": "l16",
+    "at": "Through",
+    "bg": "lk_window",
+    "cam": {
+     "z0": 1.1,
+     "z1": 1.2
+    },
+    "grade": "night",
+    "fx": [
+     {
+      "type": "blink",
+      "x": 790,
+      "y": 860,
+      "r": 26
+     }
+    ],
+    "tense": true
+   },
+   {
+    "line": "l17",
+    "bg": "lk_window",
+    "cam": {
+     "z0": 1.25,
+     "z1": 1.35,
+     "fx": 790,
+     "fy": 860
+    },
+    "grade": "night",
+    "fx": [
+     {
+      "type": "blink",
+      "x": 790,
+      "y": 860,
+      "r": 26,
+      "off": "out"
+     }
+    ],
+    "tense": true
+   },
+   {
+    "line": "l18",
+    "insert": "lk_stairs",
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.2
+    },
+    "grade": "night",
+    "sfx": [
+     {
+      "type": "creak",
+      "at": "creak"
+     },
+     {
+      "type": "creak",
+      "at": "One",
+      "g": 1.1
+     },
+     {
+      "type": "creak",
+      "at": "another",
+      "g": 1.2
+     }
+    ],
+    "tense": true
+   },
+   {
+    "line": "l19",
+    "bg": "lk_cab",
+    "cam": {
+     "z": 1.4,
+     "fy": 850
+    },
+    "grade": "lantern",
+    "cast": [
+     {
+      "who": "you",
+      "size": "close",
+      "pose": "radio",
+      "talk": "quote",
+      "expr": "scared"
+     }
+    ],
+    "card": {
+     "kind": "radio",
+     "channel": "CH 4 · TRANSMITTING",
+     "who": "YOU",
+     "color": "#F2C230"
+    },
+    "shake": {
+     "at": "Hank"
+    },
+    "tense": true
+   },
+   {
+    "line": "l20",
+    "insert": "lk_radio",
+    "cam": {
+     "z0": 1.1,
+     "z1": 1.25
+    },
+    "grade": "lantern",
+    "sfx": [
+     {
+      "type": "static",
+      "at": "Static",
+      "dur": 0.8
+     }
+    ],
+    "card": {
+     "kind": "radio",
+     "channel": "CH 4 · DISPATCH",
+     "who": "HANK",
+     "at": "Kid"
+    },
+    "tense": true
+   },
+   {
+    "line": "l21",
+    "bg": "lk_cab",
+    "cam": {
+     "z0": 1.4,
+     "z1": 1.5,
+     "fy": 850
+    },
+    "grade": "lantern",
+    "cast": [
+     {
+      "who": "you",
+      "size": "close",
+      "pose": "radio",
+      "talk": "quote",
+      "expr": "sad",
+      "look": [
+       0,
+       0.4
+      ]
+     }
+    ]
+   },
+   {
+    "line": "l22",
+    "insert": "lk_trapdoor",
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.15
+    },
+    "grade": "lantern",
+    "sfx": [
+     {
+      "type": "creak",
+      "at": "creaking",
+      "g": 0.8
+     }
+    ],
+    "tense": true
+   },
+   {
+    "line": "l23",
+    "insert": "lk_trapdoor",
+    "cam": {
+     "z0": 1.15,
+     "z1": 1.25
+    },
+    "grade": "lantern",
+    "sfx": [
+     {
+      "type": "knock",
+      "at": "knocks"
+     },
+     {
+      "type": "knock",
+      "at": "Three",
+      "dt": 0.3
+     },
+     {
+      "type": "knock",
+      "at": "slow",
+      "dt": 0.4
+     },
+     {
+      "type": "knock",
+      "at": "knocks",
+      "dt": 1.2
+     }
+    ],
+    "shake": {
+     "at": "knocks"
+    },
+    "tense": true
+   },
+   {
+    "line": "l24",
+    "insert": "lk_trapdoor",
+    "cam": {
+     "z0": 1.25,
+     "z1": 1.45
+    },
+    "grade": "lantern",
+    "fx": [
+     {
+      "type": "dark",
+      "k": 0.25
+     }
+    ],
+    "tense": true
+   }
+  ],
+  "end": {
+   "title": "PART 2",
+   "hook": "What's under the trapdoor?"
+  },
+  "reveal": "l24"
+ }
+}

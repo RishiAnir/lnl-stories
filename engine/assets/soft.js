@@ -159,6 +159,12 @@ export function painterly(ctx, a = 0.16) {
 
 // ---------- props ----------
 export const PROPS = {
+  radio(ctx, x, y, p) { ctx.save(); ctx.translate(x, y); ctx.rotate(p.radioRot ?? -0.12); blob(ctx, -22, -96, 44, 100, 10, '#2A2E36', 0.5); ctx.beginPath(); ctx.roundRect(4, -136, 8, 44, 4); flat(ctx, '#1A1C22'); ctx.beginPath(); ctx.roundRect(-14, -84, 28, 22, 4); flat(ctx, '#7FD0A0'); for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.roundRect(-14, -52 + i * 9, 28, 3, 1.5); flat(ctx, '#15171C'); } ctx.restore(); },
+  book(ctx, x, y, p) { ctx.save(); ctx.translate(x, y); ctx.rotate(p.bookRot ?? -0.2); blob(ctx, -40, -100, 80, 106, 6, p.bookColor || '#6E3B3B', 0.6); ctx.beginPath(); ctx.roundRect(-34, -96, 6, 98, 2); flat(ctx, 'rgba(255,240,210,0.35)'); ctx.restore(); },
+  card(ctx, x, y, p) { ctx.save(); ctx.translate(x, y); ctx.rotate(p.cardRot ?? -0.15); blob(ctx, -34, -96, 68, 100, 4, '#EDE3C8', 0.5); for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.roundRect(-26, -80 + i * 16, 52, 2, 1); flat(ctx, 'rgba(60,70,110,0.5)'); } ctx.restore(); },
+  lantern(ctx, x, y, p) { ctx.save(); ctx.translate(x, y); blob(ctx, -22, -70, 44, 64, 10, '#3A3428', 0.5); ctx.beginPath(); ctx.roundRect(-16, -62, 32, 46, 8); flat(ctx, '#FFD58A'); ctx.restore(); },
+  flashlight(ctx, x, y, p) { ctx.save(); ctx.translate(x, y); ctx.rotate(p.flashRot ?? -1.2); blob(ctx, -12, -90, 24, 96, 8, '#2A2E36', 0.5); ctx.beginPath(); ctx.ellipse(0, -92, 16, 8, 0, 0, 7); flat(ctx, '#FFF4D0'); ctx.restore(); },
+  logbook(ctx, x, y, p) { ctx.save(); ctx.translate(x, y); ctx.rotate(p.bookRot ?? -0.1); blob(ctx, -60, -90, 120, 90, 6, '#3E5038', 0.6); ctx.beginPath(); ctx.roundRect(-54, -84, 108, 78, 3); flat(ctx, '#EEE8D6'); ctx.beginPath(); ctx.roundRect(-1, -84, 2, 78, 1); flat(ctx, 'rgba(0,0,0,0.25)'); ctx.restore(); },
   knit(ctx, x, y, p) {
     const k = Math.sin((p.t || 0) * 6) * 0.12;
     blob(ctx, x - 34, y - 6, 68, 70, 16, '#B8434A'); for (let r = 0; r < 5; r++) { ctx.beginPath(); ctx.roundRect(x - 32, y + 4 + r * 13, 64, 4, 2); flat(ctx, rgba('#7A2A30', 0.6)); }
@@ -256,7 +262,7 @@ export function passenger(i) {
       if (acc === 'beanie') { ctx.beginPath(); ctx.ellipse(cx, cy - hr * 0.42, hr * 1.06, hr * 0.8, 0, Math.PI, 0); soft(ctx, ac, cx - hr, cy - hr * 1.2, cx + hr, cy - hr * 0.4); blob(ctx, cx - hr * 1.08, cy - hr * 0.56, hr * 2.16, hr * 0.3, 14, mix(ac, '#000000', 0.2)); }
       if (acc === 'cap') { ctx.beginPath(); ctx.ellipse(cx, cy - hr * 0.4, hr * 1.04, hr * 0.72, 0, Math.PI, 0); soft(ctx, ac, cx - hr, cy - hr, cx + hr, cy - hr * 0.4); ctx.beginPath(); ctx.ellipse(cx + hr * 0.4, cy - hr * 0.4, hr * 0.8, 16, 0, 0, Math.PI); flat(ctx, mix(ac, '#000000', 0.3)); }
     },
-    front(ctx, B) { if (acc === 'scarf') { blob(ctx, -46, B.shoulder - 12, 92, 34, 16, ac); blob(ctx, 12, B.shoulder + 12, 26, 96, 10, mix(ac, '#000000', 0.15)); } },
+    front(ctx, B) { if (acc === 'headphones') { ctx.beginPath(); ctx.ellipse(0, B.shoulder - 4, 60, 26, 0, 0.1, Math.PI - 0.1); ctx.lineWidth = 10; ctx.strokeStyle = mix(ac, '#000000', 0.2); ctx.stroke(); for (const s of [-1, 1]) oval(ctx, s * 58, B.shoulder - 2, 22, 28, ac); } if (acc === 'scarf') { blob(ctx, -46, B.shoulder - 12, 92, 34, 16, ac); blob(ctx, 12, B.shoulder + 12, 26, 96, 10, mix(ac, '#000000', 0.15)); } },
   });
 }
 export const { YOU, JUNE, CONDUCTOR, RED } = CAST;
@@ -333,6 +339,6 @@ export function castFrom(id, d = {}) {
       if (acc === 'cap') { ctx.beginPath(); ctx.ellipse(cx, cy - hr * 0.4, hr * 1.04, hr * 0.72, 0, Math.PI, 0); soft(ctx, ac, cx - hr, cy - hr, cx + hr, cy - hr * 0.4); ctx.beginPath(); ctx.ellipse(cx + hr * 0.4, cy - hr * 0.4, hr * 0.8, 16, 0, 0, Math.PI); flat(ctx, mix(ac, '#000000', 0.3)); }
       if (acc === 'hood') { ctx.beginPath(); ctx.ellipse(cx, cy - hr * 0.3, hr * 1.25, hr * 1.0, 0, Math.PI * 1.02, Math.PI * 1.98); ctx.lineWidth = hr * 0.22; ctx.strokeStyle = mix(ac, '#000000', 0.15); ctx.stroke(); }
     },
-    front(ctx, B) { if (acc === 'scarf') { blob(ctx, -46, B.shoulder - 12, 92, 34, 16, ac); blob(ctx, 12, B.shoulder + 12, 26, 96, 10, mix(ac, '#000000', 0.15)); } },
+    front(ctx, B) { if (acc === 'headphones') { ctx.beginPath(); ctx.ellipse(0, B.shoulder - 4, 60, 26, 0, 0.1, Math.PI - 0.1); ctx.lineWidth = 10; ctx.strokeStyle = mix(ac, '#000000', 0.2); ctx.stroke(); for (const s of [-1, 1]) oval(ctx, s * 58, B.shoulder - 2, 22, 28, ac); } if (acc === 'scarf') { blob(ctx, -46, B.shoulder - 12, 92, 34, 16, ac); blob(ctx, 12, B.shoulder + 12, 26, 96, 10, mix(ac, '#000000', 0.15)); } },
   };
 }

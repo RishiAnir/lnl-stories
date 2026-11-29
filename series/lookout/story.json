@@ -1,0 +1,25 @@
+{
+ "title": "The Pine Ridge Lookout",
+ "ambience": "wind",
+ "grade": "lantern",
+ "style_suffix": ", moody cinematic digital painting, painterly illustration, soft volumetric light, rich detailed environment, vertical composition, empty scene, no people, no text, no lettering, no signs",
+ "cast": {
+  "you": {
+   "skin": "#E2C4A8",
+   "top": "#4E6B48",
+   "legs": "#3A3A34",
+   "shoe": "#2A2622",
+   "hair": "short",
+   "hairColor": "#4A3426"
+  }
+ },
+ "backgrounds": {
+  "lk_tower": "a wooden fire lookout tower on top of a forested mountain ridge at dusk, glass cabin on tall timber legs, a staircase zigzagging up the legs, endless pine forest valley below, orange and purple sky",
+  "lk_cab": "interior of a mountain fire lookout cabin at night, windows on every wall, a wooden desk with an old two-way radio and a lit kerosene lantern, a round fire finder instrument on a stand in the center, dark pine forest and mountains outside the windows, cozy lantern glow",
+  "lk_window": "view out of a fire lookout window at night, a dark forested valley, a black mountain ridge across the valley under a starry sky, faint moonlight",
+  "lk_desk": "close-up of an old logbook open on a wooden desk beside a kerosene lantern and a two-way radio, night, warm light",
+  "lk_stairs": "looking down the steep wooden staircase of a fire lookout tower at night, dark pine trees below, faint lantern light from above, mist",
+  "lk_trapdoor": "a wooden trapdoor with an iron ring handle set into the floorboards of a cabin at night, lantern light, deep shadows",
+  "lk_radio": "close-up of an old two-way radio on a wooden desk at night, glowing green display, coiled cord, lantern light"
+ }
+}

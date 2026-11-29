@@ -156,6 +156,25 @@ for c_ in ats('boom'): place(fx, boom(), c_, 0.7)
 def thud():   # a dull low thump (a kick, a footstep from a whole car at once)
     d = 0.5; tt_ = t_(d); return (np.sin(2 * np.pi * 70 * tt_) * np.exp(-tt_ / 0.08) + lp(noise(d), 300) * np.exp(-tt_ / 0.05) * 0.6) * 0.9
 for c_ in ats('thud'): place(fx, thud(), c_, 0.6)
+def knock():   # a knuckle on wood: a sharp tap and a hollow body
+    d = 0.35; tt_ = t_(d); return (bp(noise(d), 300, 2500) * np.exp(-tt_ / 0.012) * 1.2 + np.sin(2 * np.pi * 140 * tt_) * np.exp(-tt_ / 0.05) * 0.8) * 0.8
+def creak(d=0.9):   # an old board or step taking weight
+    tt_ = t_(d); f = 180 + 60 * np.sin(2 * np.pi * 1.3 * tt_); ph = np.cumsum(f) / SR
+    return (np.sign(np.sin(2 * np.pi * ph)) * 0.5 + np.sin(2 * np.pi * ph)) * np.sin(np.pi * np.clip(tt_ / d, 0, 1)) * (0.6 + 0.4 * (np.sin(2 * np.pi * 23 * tt_) > 0)) * 0.12
+def clank():   # a metal flap swinging shut
+    d = 0.8; tt_ = t_(d); return sum(np.sin(2 * np.pi * f * tt_) * a for f, a in ((620, 0.5), (1430, 0.3), (2710, 0.2))) * np.exp(-tt_ / 0.12) + bp(noise(d), 1000, 6000) * np.exp(-tt_ / 0.01) * 0.6
+def beep():
+    d = 0.16; tt_ = t_(d); return np.sin(2 * np.pi * 1900 * tt_) * np.clip((d - tt_) / 0.02, 0, 1) * 0.35
+def static(d=1.2):   # radio hiss with a squelch tail
+    tt_ = t_(d); return bp(noise(d), 800, 6000) * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 3.1 * tt_))) * np.exp(-tt_ / (d * 0.6)) * 0.35
+def scrape():   # a chair leg dragged on stone
+    d = 0.7; tt_ = t_(d); return bp(noise(d), 300, 1800) * (0.5 + 0.5 * np.sin(2 * np.pi * 40 * tt_)) * np.sin(np.pi * tt_ / d) * 0.5
+for e_ in [e for e in EV if e['type'] == 'knock']: place(fx, knock(), e_['t'], 0.7 * e_.get('g', 1), e_.get('pan', 0))
+for e_ in [e for e in EV if e['type'] == 'creak']: place(fx, creak(), e_['t'], 0.8 * e_.get('g', 1), e_.get('pan', 0))
+for e_ in [e for e in EV if e['type'] == 'clank']: place(fx, clank(), e_['t'], 0.5 * e_.get('g', 1), e_.get('pan', 0))
+for e_ in [e for e in EV if e['type'] == 'beep']: place(fx, beep(), e_['t'], 0.4 * e_.get('g', 1))
+for e_ in [e for e in EV if e['type'] == 'static']: place(fx, static(e_.get('t1', e_['t'] + 1.2) - e_['t']), e_['t'], 0.4 * e_.get('g', 1))
+for e_ in [e for e in EV if e['type'] == 'scrape']: place(fx, scrape(), e_['t'], 0.5 * e_.get('g', 1), e_.get('pan', 0))
 place(fx, hit(), hitT, 0.32)
 gate = envelope([(0, 1), (silT - 0.02, 1), (silT, 0), (hitT - 0.01, 0), (hitT, 1)])
 
