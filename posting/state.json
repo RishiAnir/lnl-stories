@@ -64,6 +64,13 @@
       "buffer_post_id": "6b0b932c5e276ead9ff3d39a",
       "video_url": "https://res.cloudinary.com/rbigcy03/video/upload/v1795920682/lnl-stories/overdue__part1.mp4",
       "posted_at": "2026-11-29T02:51:25+00:00"
+    },
+    {
+      "series": "lookout",
+      "part": 1,
+      "buffer_post_id": "6b0b991c5d4376bde3fcc6bf",
+      "video_url": "https://res.cloudinary.com/rbigcy03/video/upload/v1795922202/lnl-stories/lookout__part1.mp4",
+      "posted_at": "2026-11-29T03:16:45+00:00"
     }
   ]
 }
