@@ -1,0 +1,87 @@
+{
+ "title": "Last Train to Vale",
+ "ambience": "train",
+ "grade": "night",
+ "music": "drone",
+ "cast": {
+  "you": {
+   "skin": "#e8b48a",
+   "top": "#ff7a1a",
+   "legs": "#33383e",
+   "shoe": "#23211f",
+   "hair": "short",
+   "hairColor": "#4a3524",
+   "acc": "hood",
+   "accColor": "#3a3f44",
+   "tall": 1,
+   "wide": 1
+  },
+  "mac": {
+   "skin": "#d9a077",
+   "top": "#1f3a6e",
+   "legs": "#16294d",
+   "shoe": "#141414",
+   "hair": "bald",
+   "hairColor": "#c9c9c9",
+   "acc": "headphones",
+   "accColor": "#b8bcc2",
+   "tall": 0.95,
+   "wide": 1.15,
+   "name": "Operator McAllister"
+  },
+  "priya": {
+   "skin": "#8a5a3b",
+   "top": "#1fb6a6",
+   "legs": "#173a3f",
+   "shoe": "#e8e8e8",
+   "hair": "bun",
+   "hairColor": "#241a14",
+   "acc": "none",
+   "accColor": "#1fb6a6",
+   "tall": 0.9,
+   "wide": 0.9,
+   "name": "Priya"
+  },
+  "ellis": {
+   "skin": "#c98e63",
+   "top": "#6e7f2e",
+   "legs": "#4a4438",
+   "shoe": "#3a332a",
+   "hair": "messy",
+   "hairColor": "#5a4632",
+   "acc": "beanie",
+   "accColor": "#3f4a3a",
+   "tall": 1.05,
+   "wide": 1,
+   "name": "Ellis"
+  },
+  "crew": {
+   "skin": "#b08060",
+   "top": "#33302b",
+   "legs": "#262420",
+   "shoe": "#1a1917",
+   "hair": "bald",
+   "hairColor": "#1c1c1c",
+   "acc": "cap",
+   "accColor": "#2e2b26",
+   "tall": 1.1,
+   "wide": 1.2,
+   "name": "The Breach Crew"
+  }
+ },
+ "backgrounds": {
+  "lt_train_car": "Wide eye-level of the tail car interior: empty bench rows and chrome stanchions receding into darkness, red emergency floor strips glowing low, ceiling LED strips flickering, end-door window opening onto a black tunnel mouth. Cold, stale, held-breath mood.",
+  "lt_cab": "The dead driver's cab at eye level: dark console with dead screens, a radio handset resting in its cradle, a thermos on the sill, windshield a slab of pure black. One dim gauge light. Claustrophobic, waiting mood.",
+  "lt_tunnel_walk": "Eye-level down the deep-bore tunnel walk: grey ballast stones, wooden third-rail cover boards, a cable trough running into the dark, one niche glowing blue from an emergency phone. Pitch black beyond a hard headlamp cone. Grit and dread.",
+  "lt_maint_niche": "A refuge niche cut into the tunnel wall: concrete bench, metal tool locker, vent grate overhead, a faded painted system map, cool blue light from the emergency phone. Small, temporary shelter mood.",
+  "lt_abandoned_platform": "Wide of the abandoned platform: cracked white tile floor, grimy mosaic tilework on the far wall, a bricked-up exit, rusted turnstiles, warm stale air, orange glow bleeding through mortar cracks from the other side. Trapped and watched mood.",
+  "lt_vent_shaft": "Looking straight up a vertical concrete vent shaft: iron ladder rungs, stopped rusted fan blades, a single pinprick of daylight far above, dust motes drifting in the white shaft of light. A long way up, fragile hope.",
+  "lt_track_crossing": "The crossover at track level: diamond frog rails gleaming wet, a throw lever, a signal relay box, standing water mirroring a red glow. Industrial, slick, tense mood.",
+  "lt_breach_hole": "Close-up of a jagged hole blown through brick: a white-hot jet of flame licking in from the thermal lance, glowing orange cracks spreading through the mortar, soot-blackened edges. Inferno at the wall, immediate danger.",
+  "lt_radio_mic": "Close-up of a shoulder radio mic clipped to a vest: tiny speaker grille, red LED blinking, static in the air, dark fabric behind. A voice that should not be listening.",
+  "lt_chalk_arrows": "Close-up of tunnel wall in headlamp light: white chalk arrows, hazard X marks, bearing notations scrawled along the damp concrete. A trail someone left in the dark.",
+  "lt_battery_gauge": "Close-up of the emergency battery meter on the car wall: needle deep in the red, a dying LED strip, reflections on cracked glass. Time running out, cold panic.",
+  "lt_phone_screen": "Close-up of a phone lying in the dark: lit screen glowing on cracked glass, no signal bars, the only clock in the tunnel. One small cold light in the black."
+ },
+ "style_suffix": ", moody cinematic digital painting, painterly illustration, soft volumetric light, rich detailed environment, vertical composition, empty scene, no people, no text, no lettering, no signs"
+}
