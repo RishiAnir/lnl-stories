@@ -15,5 +15,9 @@
       "nighttrain",
       1
     ]
-  }
+  },
+  "hold": [
+    "overdue",
+    "lookout"
+  ]
 }

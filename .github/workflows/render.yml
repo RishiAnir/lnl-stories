@@ -59,11 +59,14 @@ jobs:
           echo "$PWD/vendor/bin" >> $GITHUB_PATH
       - name: render
         if: steps.todo.outputs.list != ''
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
         run: |
           set +e; ok=""
           for sp in ${{ steps.todo.outputs.list }}; do
             s=${sp%/*}; n=${sp#*/}
             echo "::group::$s part $n"
+            if [ -f series/$s/story.json ]; then python scripts/scaffold.py $s $n >/dev/null; python scripts/gen_bg.py $s; fi
             sh series/$s/part$n/build.sh > build.log 2>&1; code=$?
             tail -25 build.log
             echo "::endgroup::"
@@ -79,7 +82,7 @@ jobs:
         run: |
           git config user.name "lnl-stories bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A renders previews series/*/part*/events.json series/*/part*/subtitles_en.srt
+          git add -A renders previews series/*/part*/events.json series/*/part*/subtitles_en.srt series/*/assets/bg
           git commit -m "Rendered:$OK" || exit 0
           git pull --rebase -q origin main && git push
       - name: send to Buffer

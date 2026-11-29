@@ -274,7 +274,7 @@ export async function init(ctx, q = new URLSearchParams()) {
     const sh = S[i];
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
     SO.FACES.length = 0;
-    if (sh.end) { endCard(ctx, seg(t - sh.t0, 0.7, 1.3)); return; }
+    if (sh.end) { endCard(ctx, seg(t - sh.t0, 0.7, 1.3), t - sh.t0); return; }
     ctx.save();
     if (sh.shake) { const a = sh.shake.at ? ww(sh.line, sh.shake.at) : sh.t0, e = t > a ? Math.exp(-(t - a) * 5) : 0; ctx.translate(Math.sin(t * 70) * 14 * e, Math.cos(t * 53) * 8 * e); }
     drawShot(ctx, sh, t);

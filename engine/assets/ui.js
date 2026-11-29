@@ -168,18 +168,63 @@ export function camFull(ctx, t, feed, label, stampSecs = 0) {
 }
 
 // ---------- end card ----------
-export function endCard(ctx, k) {
+// ---- the channel's profile picture, redrawn as pixel art: a black book with a glowing "LNL" on the cover, in a starry circle ----
+let _pfp = null;
+function pfpBook(t) {
+  const N = 72; if (!_pfp) _pfp = new OffscreenCanvas(N, N);
+  const o = _pfp.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, N, N); o.imageSmoothingEnabled = false;
+  o.translate(36, 38); o.rotate(-0.02);
+  const q = (pts, c) => { o.beginPath(); pts.forEach(([x, y], i) => i ? o.lineTo(x, y) : o.moveTo(x, y)); o.closePath(); o.fillStyle = c; o.fill(); };
+  const A = [-28, -2], B = [3, -19], C = [29, -5], D = [-2, 12], h = 10;
+  q([[A[0], A[1] + h + 2], [D[0], D[1] + h + 2], [C[0], C[1] + h + 2], [C[0], C[1] + h + 4], [D[0], D[1] + h + 4], [A[0], A[1] + h + 4]], '#0C0D12');   // back cover
+  q([A, D, [D[0], D[1] + h], [A[0], A[1] + h]], '#E9ECF2');                                                                             // page edges, left
+  q([D, C, [C[0], C[1] + h], [D[0], D[1] + h]], '#C9CED8');                                                                             // page edges, right
+  o.fillStyle = 'rgba(120,128,145,0.8)'; for (let i = 2; i < h; i += 2) { o.fillRect(-26, A[1] + i + 1 + 0, 1, 1); o.beginPath(); o.moveTo(A[0] + 1, A[1] + i); o.lineTo(D[0], D[1] + i); o.lineTo(C[0] - 1, C[1] + i); o.lineWidth = 0.6; o.strokeStyle = 'rgba(120,128,145,0.7)'; o.stroke(); }
+  q([[A[0] - 2, A[1]], B, [C[0] + 2, C[1]], [D[0], D[1] + 1]], '#15171E');                                                            // front cover
+  q([[A[0] - 2, A[1]], B, [B[0], B[1] + 2], [A[0] - 1, A[1] + 1]], '#3A3E4C');                                                          // lit edge
+  o.save(); o.transform(1, 0.44, -0.62, 0.52, 3, -5); o.font = '700 13px Georgia'; o.textAlign = 'center'; o.textBaseline = 'middle';
+  o.fillStyle = '#FFF2C8'; o.shadowColor = 'rgba(255,230,160,0.9)'; o.shadowBlur = 4; o.fillText('LNL', 0, 0); o.restore();
+  const g = (t * 0.45) % 1; if (g < 0.35) { o.save(); o.globalCompositeOperation = 'source-atop'; o.fillStyle = 'rgba(255,255,255,0.35)'; const x = -40 + g / 0.35 * 80; o.beginPath(); o.moveTo(x, -30); o.lineTo(x + 6, -30); o.lineTo(x - 10, 20); o.lineTo(x - 16, 20); o.fill(); o.restore(); }
+  return _pfp;
+}
+export function profileBadge(ctx, t, k, { x = 540, y = 1330, r = 130, follow = 1 } = {}) {
+  if (k <= 0) return;
+  ctx.save(); ctx.globalAlpha = clamp(k * 2);
+  const pop = back(clamp(k * 1.6), 1.8); ctx.translate(x, y); ctx.scale(pop, pop);
+  ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); const g = ctx.createRadialGradient(-r * 0.3, -r * 0.3, 10, 0, 0, r); g.addColorStop(0, '#1C2030'); g.addColorStop(1, '#05060A'); ctx.fillStyle = g; ctx.fill();
+  ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.stroke();
+  ctx.save(); ctx.clip(); for (let i = 0; i < 18; i++) { const a = hash(i) * 6.28, d = hash(i + 7) * r * 0.95, tw = 0.4 + 0.6 * Math.abs(Math.sin(t * 2 + i)); ctx.fillStyle = `rgba(230,236,255,${0.6 * tw})`; ctx.fillRect(Math.cos(a) * d, Math.sin(a) * d, 4, 4); } ctx.restore();
+  const bob = Math.sin(t * 2.2) * 6, im = pfpBook(t); ctx.imageSmoothingEnabled = false; ctx.drawImage(im, -r * 0.95, -r * 0.95 + bob, r * 1.9, r * 1.9); ctx.imageSmoothingEnabled = true;
+  ctx.restore();
+  // handle + follow button; a cursor taps it and it turns to Following
+  const hk = clamp((k - 0.35) * 3); if (hk <= 0) return;
+  ctx.save(); ctx.globalAlpha = hk;
+  txt(ctx, '@latenightlibrary__', x, y + r + 70, '700 44px Inter', P.white, 'center', 'middle');
+  const tap = clamp((t - 2.4) / 0.25), done = t > 2.55 && follow;
+  const bw = done ? 300 : 260, bx = x - bw / 2, by = y + r + 112, sc = 1 - 0.08 * Math.sin(Math.PI * tap);
+  ctx.save(); ctx.translate(x, by + 40); ctx.scale(sc, sc); ctx.translate(-x, -(by + 40));
+  fillRR(ctx, bx, by, bw, 80, 18, done ? '#3A3D48' : '#FE2C55'); txt(ctx, done ? 'Following' : 'Follow', x, by + 41, '700 40px Inter', P.white, 'center', 'middle'); ctx.restore();
+  if (follow && t > 1.5 && t < 3.4) {   // the cursor slides in, taps, slides off
+    const m = clamp((t - 1.5) / 0.8), out = clamp((t - 3.0) / 0.4), cx = lerp(x + 300, x + 40, eo(m)) + out * 200, cy = lerp(by + 260, by + 50, eo(m)) + out * 120;
+    ctx.globalAlpha = hk * (1 - out); ctx.save(); ctx.translate(cx, cy); ctx.scale(1 - 0.15 * Math.sin(Math.PI * tap), 1 - 0.15 * Math.sin(Math.PI * tap));
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 56); ctx.lineTo(14, 44); ctx.lineTo(26, 68); ctx.lineTo(36, 63); ctx.lineTo(24, 40); ctx.lineTo(42, 40); ctx.closePath(); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#111'; ctx.stroke(); ctx.restore();
+  }
+  ctx.restore();
+}
+export function endCard(ctx, k, t = 0) {
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
   if (k <= 0) return [];
   ctx.save(); ctx.globalAlpha = clamp(k);
   const sc = 0.96 + 0.04 * eo(k);
-  ctx.translate(540, 900); ctx.scale(sc, sc); ctx.translate(-540, -900);
+  ctx.translate(540, 760); ctx.scale(sc, sc); ctx.translate(-540, -760);
   ctx.font = '400 196px "Archivo Black"'; const fs0 = Math.floor(196 * Math.min(1, 940 / ctx.measureText(TEXT.end[0]).width));   // "FINAL PART" is wider than "PART 3": shrink to fit
-  txt(ctx, TEXT.end[0], 540, 760, `400 ${fs0}px "Archivo Black"`, P.white, 'center', 'middle');
-  txt(ctx, TEXT.end[1], 540, 940, '400 58px "Archivo Black"', P.orange, 'center', 'middle');
-  txt(ctx, TEXT.end[2], 540, 1050, '600 40px Inter', 'rgba(233,237,241,0.75)', 'center', 'middle');
+  txt(ctx, TEXT.end[0], 540, 620, `400 ${fs0}px "Archivo Black"`, P.white, 'center', 'middle');
+  ctx.font = '400 58px "Archivo Black"'; const fs1 = Math.floor(58 * Math.min(1, 940 / ctx.measureText(TEXT.end[1]).width));
+  txt(ctx, TEXT.end[1], 540, 800, `400 ${fs1}px "Archivo Black"`, P.orange, 'center', 'middle');
+  txt(ctx, TEXT.end[2], 540, 900, '600 40px Inter', 'rgba(233,237,241,0.75)', 'center', 'middle');
   ctx.restore();
-  return [{ id: 'end', text: TEXT.end.join(' '), x0: 150, y0: 640, x1: 930, y1: 1090 }];
+  profileBadge(ctx, t, clamp((t - 0.9) / 0.8), { y: 1250, r: 155 });
+  return [{ id: 'end', text: TEXT.end.join(' '), x0: 150, y0: 500, x1: 930, y1: 1600 }];
 }
 
 // ---------- word captions ----------

@@ -800,7 +800,9 @@
     "insert": "lk_trapdoor",
     "cam": {
      "z0": 1.0,
-     "z1": 1.15
+     "z1": 1.15,
+     "fx": 640,
+     "fy": 1150
     },
     "grade": "lantern",
     "sfx": [
@@ -817,7 +819,9 @@
     "insert": "lk_trapdoor",
     "cam": {
      "z0": 1.15,
-     "z1": 1.25
+     "z1": 1.25,
+     "fx": 640,
+     "fy": 1150
     },
     "grade": "lantern",
     "sfx": [
@@ -851,7 +855,9 @@
     "insert": "lk_trapdoor",
     "cam": {
      "z0": 1.25,
-     "z1": 1.45
+     "z1": 1.45,
+     "fx": 640,
+     "fy": 1150
     },
     "grade": "lantern",
     "fx": [
