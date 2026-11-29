@@ -3,11 +3,15 @@
   "front": "front.png",
   "side": "side.png",
   "three_quarter": "three_quarter.png",
-  "back": "back.png"
+  "back": "back.png",
+  "scared": "scared.png",
+  "neutral": "neutral.png"
  },
  "mara": {
   "front": "front.png",
   "three_quarter": "three_quarter.png",
-  "side": "side.png"
+  "side": "side.png",
+  "back": "back.png",
+  "scared": "scared.png"
  }
 }
