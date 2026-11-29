@@ -115,7 +115,7 @@ function drawMember(c, m, t, k, sh, tint) {
   let pose;
   const size = m.size || 'medium';
   if (size === 'close') pose = framed(S, x, m.y ?? 760, m.r ?? 235, base);
-  else if (size === 'medium') pose = framed(S, x, m.y ?? 860, m.r ?? 145, base);
+  else if (size === 'medium') pose = framed(S, x, m.y ?? 900, m.r ?? 118, base);
   else if (size === 'wide') pose = Object.assign(base, { x, y: m.y ?? 1700, s: m.s ?? 0.95 });
   else pose = Object.assign(base, { x, y: m.y ?? 1320, s: m.s ?? 0.5 });
   // draw onto a layer, tint it toward the painting's colour, then lay it down
