@@ -99,7 +99,7 @@ def main(series, only=None):
                         print(f'   cutout {k}: touches the edge, skipped'); continue
                     if name == 'body' and bh < 1.7 * bw:
                         print(f'   cutout {k}: too wide for one standing figure, skipped'); continue
-                    if name == 'faces' and not (0.7 * bw < bh < 2.2 * bw):
+                    if name == 'faces' and not (1.05 * bw < bh < 2.2 * bw):
                         print(f'   cutout {k}: wrong shape for a portrait, skipped'); continue
                     q = ('This is a cutout from a character sheet. Answer with exactly one word from this list that best describes the face: '
                          + ', '.join(labels) + ". If there is no face, answer none. Then a second word: one if it shows exactly one person, many if more than one person. Then a third word: bust if the shoulders and chest are visible, head if only the head and neck are shown.") if name == 'faces' else \
