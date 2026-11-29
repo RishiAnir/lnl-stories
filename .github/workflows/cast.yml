@@ -23,6 +23,7 @@ jobs:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
         run: |
           python scripts/cast_sheets.py "${{ inputs.series }}" ${{ inputs.who }}
+          python scripts/face_points.py "${{ inputs.series }}" || true
           python scripts/gen_bg.py "${{ inputs.series }}"
       - name: commit
         if: always()
