@@ -47,7 +47,10 @@
   "ov_shelf": "a row of old cloth-bound books on a dark library shelf, lit by a flashlight beam, plain unmarked spines, dust",
   "ov_newbook": "a single brand new white book standing at the end of a row of old worn books on a dark library shelf, lit by a flashlight beam",
   "ov_ledger": "an old thick leather ledger book open on a wooden desk, a red pen beside it, lit by red emergency light",
-  "ov_gate": "a tall iron folding security gate pulled shut across the entrance to a dark library book stacks aisle, red emergency light"
+  "ov_gate": "a tall iron folding security gate pulled shut across the entrance to a dark library book stacks aisle, red emergency light",
+  "ov_picturebook": "a worn old children's picture book with an owl on the cover, half pulled out of a canvas tote bag, on a wooden library desk, red light",
+  "ov_cards": "dozens of old paper library checkout cards falling through the air between tall dark library shelves, red light",
+  "ov_keys": "a ring of old brass keys lying on a wooden library floor, red light, nobody there"
  },
  "music": "piano"
 }

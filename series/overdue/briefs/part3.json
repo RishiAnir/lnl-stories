@@ -1,0 +1,797 @@
+{
+ "part": 3,
+ "title": "Return",
+ "days": "Night 1, 9:30 PM to dawn",
+ "recap": "The librarian has a red pen, and your name is the next one she crosses out.",
+ "summary": "Julian tells you the library only takes what's overdue. You find the picture book in your tote, your first borrowed book, card in crayon, eighteen years late. Mara fights you for it; you shove it through the slot. The name books drop their cards, the slot swallows Mara's ledger and Mara with it. Dawn: doors unlock, Julian's coat on Table Fourteen with a thank-you card. As you leave, the slot clanks: a new blank card, due tonight.",
+ "lines": [
+  {
+   "id": "l01",
+   "spoken": "Mara presses the pen to the page. The red ink touches the first letter of your name.",
+   "caption": "the **first letter** of your name",
+   "scene": true
+  },
+  {
+   "id": "l02",
+   "spoken": "Your chest goes tight, like someone just pulled a thread inside you.",
+   "caption": "**pulled a thread** inside you"
+  },
+  {
+   "id": "l03",
+   "spoken": "Julian rattles the gate. \"It only takes what's overdue! What did you never bring back?\"",
+   "caption": "**What did you never bring back?**"
+  },
+  {
+   "id": "l04",
+   "spoken": "\"Nothing,\" you say. Then you feel the weight of the tote bag on your shoulder.",
+   "caption": "the **tote bag**"
+  },
+  {
+   "id": "l05",
+   "spoken": "Inside is a worn picture book you've carried for years. The first book you ever borrowed here.",
+   "caption": "the **first book** you ever borrowed"
+  },
+  {
+   "id": "l06",
+   "spoken": "You flip to the back cover. The checkout card is still in its pocket, your name in crayon.",
+   "caption": "your name **in crayon**"
+  },
+  {
+   "id": "l07",
+   "spoken": "\"Eighteen years overdue,\" Julian says. \"Return it. Now.\"",
+   "caption": "**Return it. Now.**"
+  },
+  {
+   "id": "l08",
+   "spoken": "Mara looks up from the ledger. \"Don't,\" she says. Her pen keeps moving.",
+   "caption": "**Her pen keeps moving**"
+  },
+  {
+   "id": "l09",
+   "spoken": "You run for the return slot. Mara comes around the desk faster than anyone her age should move.",
+   "caption": "**faster** than anyone her age"
+  },
+  {
+   "id": "l10",
+   "spoken": "She catches your sleeve. Her grip is ice cold. \"Every name is mine,\" she hisses.",
+   "caption": "**Every name is mine**"
+  },
+  {
+   "id": "l11",
+   "spoken": "You tear your arm free and shove the book through the brass slot.",
+   "caption": "**shove the book** through the slot"
+  },
+  {
+   "id": "l12",
+   "spoken": "It clanks into the bin, and the whole building goes silent.",
+   "caption": "the whole building goes **silent**",
+   "hold": 0.8
+  },
+  {
+   "id": "l13",
+   "spoken": "Then, from the stacks, a sound like pages turning. Hundreds of them at once.",
+   "caption": "**Hundreds** of them at once"
+  },
+  {
+   "id": "l14",
+   "spoken": "Checkout cards are sliding out of the name books and drifting to the floor like snow.",
+   "caption": "drifting to the floor **like snow**"
+  },
+  {
+   "id": "l15",
+   "spoken": "Mara screams. The ledger rips out of her hands and slams against the return slot.",
+   "caption": "**The ledger rips** out of her hands"
+  },
+  {
+   "id": "l16",
+   "spoken": "The slot pulls it in, page by page, until it's gone.",
+   "caption": "**page by page**"
+  },
+  {
+   "id": "l17",
+   "spoken": "When you turn around, Mara is gone too. Her keys are lying on the floor.",
+   "caption": "**Mara is gone**",
+   "hold": 1.0
+  },
+  {
+   "id": "l18",
+   "spoken": "The red lights flicker off, the lamps come back on, and the stacks gate creaks open. Julian isn't there.",
+   "caption": "**Julian isn't there**"
+  },
+  {
+   "id": "l19",
+   "spoken": "You wake up at the desk at dawn. Plows scrape the street, and the front doors click unlocked.",
+   "caption": "the front doors **click unlocked**",
+   "scene": true
+  },
+  {
+   "id": "l20",
+   "spoken": "Julian's coat is folded on Table Fourteen. On top is a checkout card with two words on it. Thank you.",
+   "caption": "**Thank you**",
+   "hold": 0.8
+  },
+  {
+   "id": "l21",
+   "spoken": "You grab your bag and head for the doors.",
+   "caption": "head for **the doors**"
+  },
+  {
+   "id": "l22",
+   "spoken": "Behind you, the return slot clanks.",
+   "caption": "the return slot **clanks**",
+   "hold": 0.8
+  },
+  {
+   "id": "l23",
+   "spoken": "A new card lies in the bin. The name line is blank. Due tonight.",
+   "caption": "**Due tonight**",
+   "hold": 1.5
+  }
+ ],
+ "end_card": {
+  "title": "THE END",
+  "hook": "Overdue at the Meridian",
+  "sub": "Thanks for listening."
+ },
+ "continuity_out": "Story complete.",
+ "new_backgrounds": {
+  "ov_picturebook": "a worn old children's picture book with an owl on the cover, half pulled out of a canvas tote bag, on a wooden library desk, red light",
+  "ov_cards": "dozens of old paper library checkout cards falling through the air between tall dark library shelves, red light",
+  "ov_keys": "a ring of old brass keys lying on a wooden library floor, red light, nobody there"
+ },
+ "plan": {
+  "shots": [
+   {
+    "line": "l00",
+    "insert": "ov_ledger",
+    "cam": {
+     "z0": 1.1,
+     "z1": 1.3
+    },
+    "grade": "emergency",
+    "tense": true,
+    "chip": {
+     "time": "9:30",
+     "ampm": "PM",
+     "line": "FINAL PART · RETURN"
+    }
+   },
+   {
+    "line": "l01",
+    "insert": "ov_ledger",
+    "grade": "emergency",
+    "cam": {
+     "z0": 1.2,
+     "z1": 1.35
+    },
+    "card": {
+     "kind": "page",
+     "head": "MERIDIAN · CLOSERS",
+     "lines": [
+      {
+       "text": "2011  ~~ R. Okafor ~~"
+      },
+      {
+       "text": "2019  ~~ T. Hale ~~"
+      },
+      {
+       "text": "2026  ~(your name)",
+       "hard": true
+      }
+     ]
+    },
+    "sfx": [
+     {
+      "type": "scrape",
+      "at": "touches",
+      "g": 0.25
+     }
+    ],
+    "tense": true,
+    "chip": {
+     "time": "9:30",
+     "ampm": "PM",
+     "line": "FINAL PART · RETURN"
+    }
+   },
+   {
+    "line": "l02",
+    "bg": "ov_lobby",
+    "cam": {
+     "z0": 1.3,
+     "z1": 1.42,
+     "fy": 900
+    },
+    "grade": "emergency",
+    "cast": [
+     {
+      "who": "you",
+      "size": "close",
+      "expr": "scared",
+      "look": [
+       0.3,
+       0.3
+      ]
+     }
+    ],
+    "sfx": [
+     "breath"
+    ],
+    "tense": true
+   },
+   {
+    "line": "l03",
+    "insert": "ov_gate",
+    "cam": {
+     "z0": 1.15,
+     "z1": 1.3
+    },
+    "grade": "emergency",
+    "cast": [
+     {
+      "who": "julian",
+      "size": "medium",
+      "x": 540,
+      "talk": "quote",
+      "expr": "scared",
+      "hold": "flashlight"
+     }
+    ],
+    "sfx": [
+     {
+      "type": "clank",
+      "at": "rattles"
+     },
+     {
+      "type": "clank",
+      "at": "gate",
+      "g": 0.7
+     }
+    ],
+    "shake": {
+     "at": "rattles"
+    },
+    "tintK": 0.35,
+    "tense": true
+   },
+   {
+    "line": "l04",
+    "bg": "ov_lobby",
+    "cam": {
+     "z": 1.35,
+     "fy": 900
+    },
+    "grade": "emergency",
+    "cast": [
+     {
+      "who": "you",
+      "size": "close",
+      "talk": "quote",
+      "expr": "worried",
+      "look": [
+       -0.5,
+       0.3
+      ]
+     }
+    ]
+   },
+   {
+    "line": "l05",
+    "insert": "ov_picturebook",
+    "cam": {
+     "z0": 1.05,
+     "z1": 1.2
+    },
+    "grade": "emergency",
+    "sfx": [
+     {
+      "type": "rustle",
+      "at": "Inside",
+      "g": 0.3
+     }
+    ]
+   },
+   {
+    "line": "l06",
+    "insert": "ov_picturebook",
+    "grade": "emergency",
+    "cam": {
+     "z": 1.25
+    },
+    "card": {
+     "kind": "checkout",
+     "rows": [
+      [
+       "JUN 14 2008",
+       "~your name~"
+      ]
+     ],
+     "hi": true
+    },
+    "sfx": [
+     {
+      "type": "sting",
+      "at": "crayon",
+      "g": 0.6
+     }
+    ],
+    "tense": true
+   },
+   {
+    "line": "l07",
+    "insert": "ov_gate",
+    "cam": {
+     "z0": 1.25,
+     "z1": 1.35
+    },
+    "grade": "emergency",
+    "cast": [
+     {
+      "who": "julian",
+      "size": "close",
+      "talk": "quote",
+      "expr": "stern",
+      "hold": "flashlight"
+     }
+    ],
+    "tintK": 0.3
+   },
+   {
+    "line": "l08",
+    "bg": "ov_lobby",
+    "cam": {
+     "z0": 1.3,
+     "z1": 1.4,
+     "fy": 1000
+    },
+    "grade": "emergency",
+    "cast": [
+     {
+      "who": "mara",
+      "size": "close",
+      "talk": "quote",
+      "expr": "stern",
+      "look": [
+       0.4,
+       0.1
+      ]
+     }
+    ],
+    "sfx": [
+     {
+      "type": "scrape",
+      "at": "moving",
+      "g": 0.2
+     }
+    ],
+    "tense": true
+   },
+   {
+    "line": "l09",
+    "bg": "ov_lobby",
+    "cam": {
+     "z0": 1.1,
+     "z1": 1.25,
+     "fy": 1100
+    },
+    "grade": "emergency",
+    "cast": [
+     {
+      "who": "you",
+      "size": "wide",
+      "walk": [
+       300,
+       820
+      ],
+      "pose": "walk",
+      "expr": "scared",
+      "hold": "book",
+      "s": 0.8,
+      "y": 1700
+     },
+     {
+      "who": "mara",
+      "size": "wide",
+      "walk": [
+       120,
+       560
+      ],
+      "pose": "walk",
+      "expr": "angry",
+      "s": 0.8,
+      "y": 1720
+     }
+    ],
+    "sfx": [
+     {
+      "type": "step",
+      "at": "run"
+     },
+     {
+      "type": "step",
+      "at": "around",
+      "g": 0.8
+     },
+     {
+      "type": "whoosh",
+      "at": "faster"
+     }
+    ],
+    "tense": true
+   },
+   {
+    "line": "l10",
+    "bg": "ov_lobby",
+    "cam": {
+     "z": 1.3,
+     "fy": 1000
+    },
+    "grade": "emergency",
+    "cast": [
+     {
+      "who": "you",
+      "size": "medium",
+      "x": 300,
+      "expr": "scared",
+      "look": [
+       0.6,
+       0
+      ],
+      "hold": "book"
+     },
+     {
+      "who": "mara",
+      "size": "medium",
+      "x": 780,
+      "pose": "reach",
+      "talk": "quote",
+      "expr": "creep",
+      "grin": 0.6,
+      "look": [
+       -0.6,
+       0
+      ]
+     }
+    ],
+    "sfx": [
+     {
+      "type": "sting",
+      "at": "cold"
+     }
+    ],
+    "tense": true
+   },
+   {
+    "line": "l11",
+    "insert": "ov_slot",
+    "cam": {
+     "z0": 1.1,
+     "z1": 1.3
+    },
+    "grade": "emergency",
+    "sfx": [
+     {
+      "type": "whoosh",
+      "at": "tear"
+     },
+     {
+      "type": "scrape",
+      "at": "shove"
+     }
+    ],
+    "shake": {
+     "at": "shove"
+    },
+    "tense": true
+   },
+   {
+    "line": "l12",
+    "insert": "ov_bin",
+    "cam": {
+     "z0": 1.2,
+     "z1": 1.1
+    },
+    "grade": "emergency",
+    "sfx": [
+     {
+      "type": "clank",
+      "at": "clanks"
+     }
+    ]
+   },
+   {
+    "line": "l13",
+    "bg": "ov_stacks",
+    "cam": {
+     "z0": 1.1,
+     "z1": 1.3,
+     "fy": 1000
+    },
+    "grade": "emergency",
+    "sfx": [
+     {
+      "type": "rustle",
+      "at": "pages"
+     },
+     {
+      "type": "rustle",
+      "at": "Hundreds",
+      "g": 1.2
+     }
+    ],
+    "tense": true
+   },
+   {
+    "line": "l14",
+    "insert": "ov_cards",
+    "cam": {
+     "z0": 1.05,
+     "z1": 1.25,
+     "y0": -30,
+     "y1": 30
+    },
+    "grade": "emergency",
+    "fx": [
+     "snow"
+    ],
+    "sfx": [
+     {
+      "type": "rustle",
+      "at": "drifting",
+      "g": 0.6
+     }
+    ]
+   },
+   {
+    "line": "l15",
+    "bg": "ov_lobby",
+    "cam": {
+     "z0": 1.3,
+     "z1": 1.45,
+     "fy": 950
+    },
+    "grade": "emergency",
+    "cast": [
+     {
+      "who": "mara",
+      "size": "close",
+      "expr": "angry",
+      "look": [
+       0.6,
+       0
+      ]
+     }
+    ],
+    "sfx": [
+     {
+      "type": "sting",
+      "at": "screams"
+     },
+     {
+      "type": "boom",
+      "at": "slams",
+      "g": 0.6
+     }
+    ],
+    "shake": {
+     "at": "slams"
+    },
+    "fx": [
+     "flicker"
+    ],
+    "tense": true
+   },
+   {
+    "line": "l16",
+    "insert": "ov_slot",
+    "cam": {
+     "z0": 1.2,
+     "z1": 1.45
+    },
+    "grade": "emergency",
+    "sfx": [
+     {
+      "type": "rustle",
+      "at": "pulls"
+     },
+     {
+      "type": "clank",
+      "at": "gone"
+     }
+    ],
+    "fx": [
+     "flicker"
+    ],
+    "tense": true
+   },
+   {
+    "line": "l17",
+    "insert": "ov_keys",
+    "cam": {
+     "z0": 1.05,
+     "z1": 1.2
+    },
+    "grade": "emergency",
+    "sfx": [
+     {
+      "type": "clank",
+      "at": "keys",
+      "g": 0.4
+     }
+    ]
+   },
+   {
+    "line": "l18",
+    "bg": "ov_stacks",
+    "cam": {
+     "z0": 1.15,
+     "z1": 1.25,
+     "fy": 1000
+    },
+    "grade": "warm",
+    "fx": [
+     "flicker"
+    ],
+    "sfx": [
+     {
+      "type": "light",
+      "at": "lamps"
+     },
+     {
+      "type": "creak",
+      "at": "creaks"
+     }
+    ]
+   },
+   {
+    "line": "l18",
+    "at": "Julian",
+    "insert": "ov_gate",
+    "cam": {
+     "z0": 1.1,
+     "z1": 1.2
+    },
+    "grade": "warm"
+   },
+   {
+    "line": "l19",
+    "bg": "ov_doors",
+    "cam": {
+     "z0": 1.05,
+     "z1": 1.2
+    },
+    "grade": "dawn",
+    "sfx": [
+     {
+      "type": "scrape",
+      "at": "Plows",
+      "g": 0.4
+     },
+     {
+      "type": "beep",
+      "at": "click",
+      "g": 0.3
+     }
+    ],
+    "chip": {
+     "time": "6:40",
+     "ampm": "AM",
+     "line": "DAWN"
+    }
+   },
+   {
+    "line": "l20",
+    "insert": "ov_coat",
+    "cam": {
+     "z0": 1.1,
+     "z1": 1.25
+    },
+    "grade": "dawn"
+   },
+   {
+    "line": "l20",
+    "at": "checkout",
+    "insert": "ov_coat",
+    "grade": "dawn",
+    "cam": {
+     "z": 1.25
+    },
+    "card": {
+     "kind": "checkout",
+     "rows": [
+      [
+       "NOV 29 2026",
+       "Thank you. J.A."
+      ]
+     ],
+     "hi": true
+    }
+   },
+   {
+    "line": "l21",
+    "bg": "ov_lobby",
+    "cam": {
+     "z0": 1.1,
+     "z1": 1.2,
+     "fy": 1100
+    },
+    "grade": "dawn",
+    "cast": [
+     {
+      "who": "you",
+      "size": "wide",
+      "walk": [
+       380,
+       760
+      ],
+      "pose": "walk",
+      "expr": "worried",
+      "s": 0.8,
+      "y": 1700
+     }
+    ],
+    "sfx": [
+     {
+      "type": "step",
+      "at": "grab"
+     },
+     {
+      "type": "step",
+      "at": "head",
+      "g": 0.8
+     }
+    ]
+   },
+   {
+    "line": "l22",
+    "insert": "ov_slot",
+    "cam": {
+     "z0": 1.1,
+     "z1": 1.3
+    },
+    "grade": "dawn",
+    "sfx": [
+     {
+      "type": "clank",
+      "at": "clanks"
+     }
+    ],
+    "shake": {
+     "at": "clanks"
+    },
+    "tense": true
+   },
+   {
+    "line": "l23",
+    "insert": "ov_bin",
+    "grade": "dawn",
+    "cam": {
+     "z": 1.25
+    },
+    "card": {
+     "kind": "checkout",
+     "rows": [
+      [
+       "DUE TONIGHT",
+       ""
+      ]
+     ],
+     "hi": true
+    },
+    "sfx": [
+     {
+      "type": "sting",
+      "at": "blank"
+     }
+    ],
+    "tense": true
+   }
+  ],
+  "end": {
+   "title": "THE END",
+   "hook": "Overdue at the Meridian",
+   "sub": "Thanks for listening."
+  },
+  "reveal": "l23"
+ }
+}
