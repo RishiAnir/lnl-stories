@@ -1,0 +1,245 @@
+{
+ "voice": "chatterbox",
+ "exaggeration": 0.5,
+ "cfg": 0.5,
+ "lead": 0.8,
+ "pause": 0.2,
+ "scenePause": 0.4,
+ "chunks": [
+  [
+   "l00"
+  ],
+  [
+   "l01"
+  ],
+  [
+   "l02"
+  ],
+  [
+   "l03"
+  ],
+  [
+   "l04"
+  ],
+  [
+   "l05"
+  ],
+  [
+   "l06"
+  ],
+  [
+   "l07"
+  ],
+  [
+   "l08"
+  ],
+  [
+   "l09"
+  ],
+  [
+   "l10"
+  ],
+  [
+   "l11"
+  ],
+  [
+   "l12"
+  ],
+  [
+   "l13"
+  ],
+  [
+   "l14"
+  ],
+  [
+   "l15"
+  ],
+  [
+   "l16"
+  ],
+  [
+   "l17"
+  ],
+  [
+   "l18"
+  ],
+  [
+   "l19"
+  ],
+  [
+   "l20"
+  ],
+  [
+   "l21"
+  ],
+  [
+   "l22"
+  ],
+  [
+   "l23"
+  ],
+  [
+   "l24"
+  ],
+  [
+   "l25"
+  ]
+ ],
+ "lines": [
+  {
+   "id": "l00",
+   "spoken": "You're locking up a library in an ice storm, and someone keeps returning books through the slot.",
+   "caption": "You're locking up a library",
+   "scene": true,
+   "hold": 0.6
+  },
+  {
+   "id": "l01",
+   "spoken": "It's eight fifty-eight. The Meridian Library closes in two minutes, and the ice storm has turned every window white.",
+   "caption": "**ice storm**",
+   "scene": true,
+   "hold": 0.6
+  },
+  {
+   "id": "l02",
+   "spoken": "The head librarian jingles her keys at you. \"I'm Mara, by the way. Last sweep, then we lock up.\"",
+   "caption": "**last sweep**"
+  },
+  {
+   "id": "l03",
+   "spoken": "You walk the reading room. Every table is empty except Table Fourteen. A dark wool coat hangs on the chair. Nobody's wearing it.",
+   "caption": "**Table Fourteen**",
+   "scene": true,
+   "hold": 1
+  },
+  {
+   "id": "l04",
+   "spoken": "\"Whose coat is that?\" you ask. Mara doesn't look up. \"The regular. He always leaves at close.\"",
+   "caption": "**always leaves** at close"
+  },
+  {
+   "id": "l05",
+   "spoken": "Then the book return slot by the front doors clanks.",
+   "caption": "return slot **clanks**",
+   "hold": 2.5
+  },
+  {
+   "id": "l06",
+   "spoken": "A book slides down the chute and lands in the bin. Then another. Then a third.",
+   "caption": "Then **a third**",
+   "hold": 0.6
+  },
+  {
+   "id": "l07",
+   "spoken": "You walk over and look out through the glass. The sidewalk is empty. No footprints in the ice.",
+   "caption": "**No footprints**",
+   "hold": 1
+  },
+  {
+   "id": "l08",
+   "spoken": "\"Someone's out there,\" you say. \"They just dropped three books.\" Mara frowns. \"In this weather?\"",
+   "caption": "**Someone's out there**"
+  },
+  {
+   "id": "l09",
+   "spoken": "You pick up the top book. The checkout card is still in the pocket. It was due in nineteen seventy-one.",
+   "caption": "**nineteen seventy-one**",
+   "hold": 0.6
+  },
+  {
+   "id": "l10",
+   "spoken": "The second one was due in nineteen eighty-four. The third, nineteen ninety-nine.",
+   "caption": "**nineteen ninety-nine**",
+   "hold": 0.4
+  },
+  {
+   "id": "l11",
+   "spoken": "\"Old donations,\" Mara says. But her keys have stopped jingling.",
+   "caption": "keys **stopped jingling**",
+   "hold": 1
+  },
+  {
+   "id": "l12",
+   "spoken": "The lights flicker. Then the power cuts out, and red emergency strips glow along the floor.",
+   "caption": "the **power cuts out**",
+   "scene": true,
+   "hold": 1
+  },
+  {
+   "id": "l13",
+   "spoken": "The front door lock beeps three times. You push the glass. It doesn't budge.",
+   "caption": "It **doesn't budge**"
+  },
+  {
+   "id": "l14",
+   "spoken": "\"The ice froze the lock,\" Mara says. \"We're stuck until the power comes back.\"",
+   "caption": "**We're stuck**",
+   "hold": 0.6
+  },
+  {
+   "id": "l15",
+   "spoken": "The slot clanks again.",
+   "caption": "clanks **again**",
+   "hold": 2
+  },
+  {
+   "id": "l16",
+   "spoken": "One more book drops into the bin. This one is brand new. The spine isn't even cracked.",
+   "caption": "**brand new**",
+   "hold": 0.4
+  },
+  {
+   "id": "l17",
+   "spoken": "You open the cover. The checkout card has one name on it. Yours.",
+   "caption": "**Yours**",
+   "hold": 1.5
+  },
+  {
+   "id": "l18",
+   "spoken": "Under your name, a due date stamped in red. Today. Nine fifteen.",
+   "caption": "**Today. Nine fifteen**",
+   "hold": 0.6
+  },
+  {
+   "id": "l19",
+   "spoken": "You check your phone. It's nine fourteen.",
+   "caption": "It's **nine fourteen**",
+   "hold": 1
+  },
+  {
+   "id": "l20",
+   "spoken": "\"Mara,\" you say. \"What happens when a book is overdue?\" She takes the card. Her hands are shaking.",
+   "caption": "**hands are shaking**"
+  },
+  {
+   "id": "l21",
+   "spoken": "\"Nothing,\" she says. \"Nothing happens. Put it on the cart.\"",
+   "caption": "**Nothing happens**",
+   "hold": 1
+  },
+  {
+   "id": "l22",
+   "spoken": "Then a chair scrapes in the reading room.",
+   "caption": "a chair **scrapes**",
+   "hold": 2.5
+  },
+  {
+   "id": "l23",
+   "spoken": "You turn around. Table Fourteen. The wool coat is gone.",
+   "caption": "The coat is **gone**",
+   "hold": 1
+  },
+  {
+   "id": "l24",
+   "spoken": "Your phone lights up. Nine fifteen.",
+   "caption": "**Nine fifteen**",
+   "hold": 1
+  },
+  {
+   "id": "l25",
+   "spoken": "And from somewhere deep in the dark stacks, a man's voice says, \"You're late.\"",
+   "caption": "**You're late**",
+   "hold": 1.5
+  }
+ ]
+}

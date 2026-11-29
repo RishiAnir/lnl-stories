@@ -1,0 +1,236 @@
+{
+ "voice": "chatterbox",
+ "exaggeration": 0.5,
+ "cfg": 0.5,
+ "lead": 0.8,
+ "pause": 0.2,
+ "scenePause": 0.4,
+ "chunks": [
+  [
+   "l00"
+  ],
+  [
+   "l01"
+  ],
+  [
+   "l02"
+  ],
+  [
+   "l03"
+  ],
+  [
+   "l04"
+  ],
+  [
+   "l05"
+  ],
+  [
+   "l06"
+  ],
+  [
+   "l07"
+  ],
+  [
+   "l08"
+  ],
+  [
+   "l09"
+  ],
+  [
+   "l10"
+  ],
+  [
+   "l11"
+  ],
+  [
+   "l12"
+  ],
+  [
+   "l13"
+  ],
+  [
+   "l14"
+  ],
+  [
+   "l15"
+  ],
+  [
+   "l16"
+  ],
+  [
+   "l17"
+  ],
+  [
+   "l18"
+  ],
+  [
+   "l19"
+  ],
+  [
+   "l20"
+  ],
+  [
+   "l21"
+  ],
+  [
+   "l22"
+  ],
+  [
+   "l23"
+  ],
+  [
+   "l24"
+  ]
+ ],
+ "lines": [
+  {
+   "id": "l00",
+   "spoken": "You're alone in a fire lookout on your first night, and someone on the radio can see you.",
+   "caption": "You're alone in a fire",
+   "scene": true,
+   "hold": 0.6
+  },
+  {
+   "id": "l01",
+   "spoken": "The sun drops behind the ridge at seven forty. It's your first night alone in the Pine Ridge fire tower.",
+   "caption": "**first night alone**",
+   "scene": true,
+   "hold": 0.6
+  },
+  {
+   "id": "l02",
+   "spoken": "Sixty feet up, glass on every side, and nothing but forest for thirty miles.",
+   "caption": "**nothing but forest**",
+   "hold": 1.5
+  },
+  {
+   "id": "l03",
+   "spoken": "The radio crackles. \"Pine Ridge, this is Hank at dispatch. You settling in, kid?\"",
+   "caption": "**You settling in**"
+  },
+  {
+   "id": "l04",
+   "spoken": "You press the button. \"All quiet up here.\" \"Good,\" Hank says. \"Log anything that moves.\"",
+   "caption": "**Log anything** that moves",
+   "hold": 0.6
+  },
+  {
+   "id": "l05",
+   "spoken": "You light the lantern and open the logbook. The page before yours belongs to the last lookout.",
+   "caption": "the **last lookout**",
+   "hold": 0.4
+  },
+  {
+   "id": "l06",
+   "spoken": "His final entry is three words, pressed so hard they tore the paper. \"Don't answer him.\"",
+   "caption": "**Don't answer him**",
+   "hold": 2
+  },
+  {
+   "id": "l07",
+   "spoken": "You flip back. The same line, every night, for two weeks. Then nothing.",
+   "caption": "**every night**",
+   "hold": 1
+  },
+  {
+   "id": "l08",
+   "spoken": "\"Hank,\" you radio. \"What happened to the guy before me?\" Static. Then, \"He quit. Why?\"",
+   "caption": "**He quit**",
+   "hold": 0.6
+  },
+  {
+   "id": "l09",
+   "spoken": "Before you can answer, a light blinks on the ridge across the valley. On, off. On, off.",
+   "caption": "a light **blinks**",
+   "hold": 1.5
+  },
+  {
+   "id": "l10",
+   "spoken": "\"Dispatch, there's a light on the east ridge,\" you say. \"Somebody's out there.\"",
+   "caption": "**Somebody's out there**"
+  },
+  {
+   "id": "l11",
+   "spoken": "Hank doesn't answer. The radio hisses. Then a different voice comes through. Calm. Close.",
+   "caption": "a **different voice**",
+   "hold": 0.6
+  },
+  {
+   "id": "l12",
+   "spoken": "\"Pine Ridge. You're wearing a green jacket.\"",
+   "caption": "**green jacket**",
+   "hold": 2
+  },
+  {
+   "id": "l13",
+   "spoken": "You look down. You're wearing a green jacket.",
+   "caption": "You're **wearing** a green jacket",
+   "hold": 1
+  },
+  {
+   "id": "l14",
+   "spoken": "\"Who is this?\" you say. \"This channel is for dispatch only.\"",
+   "caption": "**Who is this?**"
+  },
+  {
+   "id": "l15",
+   "spoken": "\"You just put down the logbook,\" the voice says. \"Now you're holding the radio in your left hand.\"",
+   "caption": "your **left hand**",
+   "hold": 1
+  },
+  {
+   "id": "l16",
+   "spoken": "You drop the radio on the desk. Through the glass there's nothing but black trees.",
+   "caption": "**black trees**",
+   "hold": 0.6
+  },
+  {
+   "id": "l17",
+   "spoken": "The light on the ridge goes out.",
+   "caption": "**goes out**",
+   "hold": 1.5
+  },
+  {
+   "id": "l18",
+   "spoken": "Then the stairs under the tower start to creak. One step. Then another.",
+   "caption": "the stairs **creak**",
+   "hold": 1
+  },
+  {
+   "id": "l19",
+   "spoken": "You grab the radio. \"Hank! Someone's climbing the tower!\"",
+   "caption": "**climbing the tower**",
+   "hold": 0.4
+  },
+  {
+   "id": "l20",
+   "spoken": "Static. Then Hank's voice, finally. \"Kid, listen to me. Whatever you do, don't answer him.\"",
+   "caption": "**don't answer him**",
+   "hold": 0.6
+  },
+  {
+   "id": "l21",
+   "spoken": "\"I already did,\" you whisper.",
+   "caption": "**I already did**",
+   "hold": 1.5
+  },
+  {
+   "id": "l22",
+   "spoken": "The creaking stops right under the trapdoor in the floor.",
+   "caption": "the **trapdoor**",
+   "hold": 2
+  },
+  {
+   "id": "l23",
+   "spoken": "Something knocks. Three slow knocks.",
+   "caption": "Three **slow knocks**",
+   "hold": 1.5
+  },
+  {
+   "id": "l24",
+   "spoken": "And from the other side of the trapdoor, the calm voice says, \"Thanks for answering.\"",
+   "caption": "**Thanks for answering**",
+   "hold": 1.5
+  }
+ ]
+}
