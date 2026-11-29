@@ -291,8 +291,7 @@
     ],
     "sfx": [
      "sting"
-    ],
-    "tintK": 0.35
+    ]
    },
    {
     "line": "l04",
@@ -320,8 +319,7 @@
       "expr": "calm",
       "hold": "flashlight"
      }
-    ],
-    "tintK": 0.3
+    ]
    },
    {
     "line": "l04",
@@ -407,8 +405,7 @@
       ],
       "hold": "flashlight"
      }
-    ],
-    "tintK": 0.3
+    ]
    },
    {
     "line": "l07",
@@ -472,8 +469,7 @@
       ],
       "hold": "flashlight"
      }
-    ],
-    "tintK": 0.3
+    ]
    },
    {
     "line": "l09",
@@ -596,8 +592,7 @@
       "expr": "sad",
       "hold": "flashlight"
      }
-    ],
-    "tintK": 0.3
+    ]
    },
    {
     "line": "l13",
@@ -662,8 +657,7 @@
       "pose": "point",
       "hold": "flashlight"
      }
-    ],
-    "tintK": 0.3
+    ]
    },
    {
     "line": "l14",
@@ -896,8 +890,7 @@
     "shake": {
      "at": "slams"
     },
-    "tense": true,
-    "tintK": 0.35
+    "tense": true
    },
    {
     "line": "l21",

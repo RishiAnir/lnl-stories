@@ -25,14 +25,14 @@
    "tall": 0.96
   },
   "julian": {
-   "skin": "#D8B8A0",
-   "top": "#1C1C22",
+   "skin": "#E2C4AE",
+   "top": "#2E2C34",
    "legs": "#16161C",
    "shoe": "#0E0E12",
    "hair": "short",
    "hairColor": "#141210",
    "tall": 1.08,
-   "faceGlow": 0
+   "faceGlow": 0.7
   }
  },
  "backgrounds": {
