@@ -53,6 +53,8 @@ if ops:
 else: print('1. transcript: word for word')
 abbr = re.findall(r"\b(?:[a-z]\.){2,}|(?<!')\b[b-hj-z]\b", heard.lower())   # a.m./p.m. style, or a lone letter (not the s of "nobody's")
 abbr = [x for x in abbr if x != 'g']   # "the loops on the g's" (l15)
+_inits = {m.lower() for m in re.findall(r"\b([A-Z])\.", ' '.join(L['spoken'] for L in json.load(open(os.path.join(HERE, 'lines.json'), encoding='utf-8'))['lines']))}
+abbr = [x for x in abbr if x not in _inits]   # initials the script itself uses ("J. Avery")
 if abbr: fail.append(f'abbreviation/letters heard: {abbr}')
 else: print('2. no spelled-out abbreviations or stray letters')
 
