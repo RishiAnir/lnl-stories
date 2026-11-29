@@ -85,12 +85,21 @@ def main(series, only=None):
                 data = gen(prompt, w=w, h=h)
                 if not data: continue
                 sheet = os.path.join(out, who, f'_{name}_sheet{attempt}.jpg'); open(sheet, 'wb').write(data)
+                SW, SH = Image.open(sheet).size
                 for k, (img, box) in enumerate(cutouts(sheet)):
+                    bw, bh = box[2] - box[0], box[3] - box[1]
+                    if box[0] < 4 or box[1] < 4 or box[2] > SW - 4 or box[3] > SH - 4:
+                        print(f'   cutout {k}: touches the edge, skipped'); continue
+                    if name == 'body' and bh < 1.7 * bw:
+                        print(f'   cutout {k}: too wide for one standing figure, skipped'); continue
+                    if name == 'faces' and not (0.7 * bw < bh < 2.2 * bw):
+                        print(f'   cutout {k}: wrong shape for a portrait, skipped'); continue
                     q = ('This is a cutout from a character sheet. Answer with exactly one word from this list that best describes the face: '
-                         + ', '.join(labels) + ". If there is no face, answer none.") if name == 'faces' else \
+                         + ', '.join(labels) + ". If there is no face, answer none. Then add a second word: one if it shows exactly one complete person, many if it shows more than one person, partial if the person is cut off.") if name == 'faces' else \
                         ('This is a cutout from a character turnaround sheet. Answer with exactly one word from this list for the view of the body: '
-                         + ', '.join(labels) + ". If it is not a full body, answer none.")
+                         + ', '.join(labels) + ". If it is not a full body, answer none. Then add a second word: one if it shows exactly one complete person from head to feet, many if it shows more than one person, partial if any part is cut off.")
                     ans = ask(img, q); lab = pick(ans, labels)
+                    if 'many' in ans or 'partial' in ans: lab = None
                     print(f'   cutout {k}: {lab}  ({ans[:40]!r})')
                     if lab and lab not in have:
                         fn = f'{lab}.png'; img.save(os.path.join(out, who, fn)); have[lab] = fn
