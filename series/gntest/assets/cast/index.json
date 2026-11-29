@@ -1,4 +1,20 @@
 {
- "you": {},
- "mara": {}
+ "you": {
+  "neutral": "neutral.png",
+  "scared": "scared.png",
+  "talking": "talking.png",
+  "front": "front.png",
+  "side": "side.png",
+  "back": "back.png",
+  "three_quarter": "three_quarter.png"
+ },
+ "mara": {
+  "neutral": "neutral.png",
+  "scared": "scared.png",
+  "angry": "angry.png",
+  "front": "front.png",
+  "side": "side.png",
+  "back": "back.png",
+  "three_quarter": "three_quarter.png"
+ }
 }
