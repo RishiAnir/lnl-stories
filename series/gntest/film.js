@@ -159,6 +159,10 @@ function drawSprite(c, m, t, k, sh, tint) {
   o.save(); o.translate(x + shiver, ty); if (flip) o.scale(-1, 1);
   if (size === 'wide' || size === 'far') { o.save(); o.scale(1, 0.18); o.beginPath(); o.ellipse(0, 0, w * 0.38, w * 0.38, 0, 0, 7); o.fillStyle = 'rgba(0,0,0,0.35)'; o.fill(); o.restore(); }
   o.drawImage(im, -ax * w, -ay * h, w, h);
+  if (FPp && ty + (1 - ay) * h < H + 40) {   // a bust that ends above the bottom of the frame: fade its cut edge out
+    const y1 = (1 - ay) * h, y0 = y1 - h * 0.22, g = o.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,1)');
+    o.save(); o.globalCompositeOperation = 'destination-out'; o.fillStyle = g; o.fillRect(-ax * w - 10, y0, w + 20, y1 - y0 + 2); o.restore();
+  }
   if (typeof FP !== 'undefined' && FP) {   // blinks and lip flaps painted over the drawn face
     const X = v => (v - ax) * w, Y = v => (v - ay) * h;
     if (FP.blink > 0.3) for (const e of FP.P.eyes) {
@@ -171,6 +175,12 @@ function drawSprite(c, m, t, k, sh, tint) {
       o.beginPath(); o.ellipse(cx, cy + ry * 0.2, rx, Math.max(2, ry), 0, 0, 7); o.fillStyle = '#3A1418'; o.fill(); o.lineWidth = Math.max(2, rx * 0.08); o.strokeStyle = '#1E1014'; o.stroke();
       o.beginPath(); o.ellipse(cx, cy + ry * 0.2 + ry * 0.55, rx * 0.55, ry * 0.3, 0, 0, 7); o.fillStyle = '#A04050'; o.fill();
     }
+  }
+  o.restore();
+  o.restore(); o.save();
+  { // light from above: the lower part of the figure falls into shadow, like the inked backgrounds
+    const top = ty - ay * h, bot = ty + (1 - ay) * h, g = o.createLinearGradient(0, top, 0, bot); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.45, 'rgba(0,0,0,0.05)'); g.addColorStop(1, `rgba(0,0,0,${STORY.shade ?? 0.42})`);
+    o.globalCompositeOperation = 'source-atop'; o.fillStyle = g; o.fillRect(-2000, top, 5000, bot - top + 50); o.globalCompositeOperation = 'source-over';
   }
   o.restore();
   o.setTransform(1, 0, 0, 1, 0, 0);

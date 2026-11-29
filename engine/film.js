@@ -177,6 +177,12 @@ function drawSprite(c, m, t, k, sh, tint) {
     }
   }
   o.restore();
+  o.restore(); o.save();
+  { // light from above: the lower part of the figure falls into shadow, like the inked backgrounds
+    const top = ty - ay * h, bot = ty + (1 - ay) * h, g = o.createLinearGradient(0, top, 0, bot); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.45, 'rgba(0,0,0,0.05)'); g.addColorStop(1, `rgba(0,0,0,${STORY.shade ?? 0.42})`);
+    o.globalCompositeOperation = 'source-atop'; o.fillStyle = g; o.fillRect(-2000, top, 5000, bot - top + 50); o.globalCompositeOperation = 'source-over';
+  }
+  o.restore();
   o.setTransform(1, 0, 0, 1, 0, 0);
   if (tint) { o.globalCompositeOperation = 'source-atop'; o.globalAlpha = sh.tintK ?? 0.16; o.fillStyle = tint; o.fillRect(0, 0, W, H); o.globalAlpha = 1; o.globalCompositeOperation = 'source-over'; }
   if (m.glow === 0) { o.globalCompositeOperation = 'source-atop'; o.globalAlpha = 0.85; o.fillStyle = '#050608'; o.fillRect(0, 0, W, H); o.globalAlpha = 1; o.globalCompositeOperation = 'source-over'; }   // a figure in the dark: a silhouette

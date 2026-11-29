@@ -14,7 +14,7 @@ from cutouts import cutouts
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FACES = ['neutral', 'talking', 'scared', 'sad', 'angry', 'eyes_closed']
+FACES = ['neutral', 'scared', 'sad', 'angry']   # blinks and talking are painted over these by the engine
 BODY = ['front', 'three_quarter', 'side', 'back']
 VISION = []
 WORKING = None
@@ -68,7 +68,7 @@ def pick(answer, labels):
 
 def main(series, only=None):
     d = os.path.join(ROOT, 'series', series); st = json.load(open(os.path.join(d, 'story.json')))
-    style = st.get('char_style', 'graphic novel comic art, heavy black ink shadows on the character, bold flat shapes, thick clean ink outlines, limited muted color palette')
+    style = st.get('char_style', 'graphic novel comic book art, thick black ink outlines, heavy black spot shadows across the face and clothes, ink hatching, flat muted colors')
     out = os.path.join(d, 'assets', 'cast'); os.makedirs(out, exist_ok=True)
     ip = os.path.join(out, 'index.json'); index = json.load(open(ip)) if os.path.exists(ip) else {}
     for who, spec in st['cast'].items():
@@ -77,8 +77,8 @@ def main(series, only=None):
         if not look: print(f'{who}: no "look", skipped'); continue
         have = index.setdefault(who, {})
         os.makedirs(os.path.join(out, who), exist_ok=True)
-        jobs = [('faces_placeholder', [], '', 0, 0), ('faces', FACES, f'character expression sheet of one character, {look}, six separate bust portraits, each showing the head, neck, shoulders and upper chest, cut off at the middle of the chest, no legs, no feet, in two rows of three with wide empty space between them: '
-                                  'calm neutral face, talking with mouth open, terrified with wide eyes and open mouth, sad with teary eyes, angry frowning, eyes closed. '
+        jobs = [('faces_placeholder', [], '', 0, 0), ('faces', FACES, f'character expression sheet of one character, {look}, four separate large bust portraits facing the viewer, each showing the head, neck, shoulders and chest down to the middle of the chest, in two rows of two with wide empty space between them: '
+                                  'calm neutral face with mouth closed, terrified with wide eyes, sad with teary eyes and mouth closed, angry frowning with mouth closed. '
                                   f'The same face, hair and clothes in every portrait. Plain flat white background, nothing else in the picture, {style}', 1344, 896),
                 ('body', BODY, f'character turnaround sheet of one character, {look}, four separate full body views side by side with wide empty space between them: '
                                'front view standing, three quarter view standing, side view walking to the right, back view. '
@@ -87,7 +87,7 @@ def main(series, only=None):
         for name, labels, prompt, w, h in jobs:
             if all(l in have for l in labels): continue
             ref = Image.open(os.path.join(out, who, have['front'])) if name == 'faces' and 'front' in have else None
-            for attempt in range(4 if name == 'faces' else 3):
+            for attempt in range(6 if name == 'faces' else 3):
                 print(f'{who}: drawing the {name} sheet (attempt {attempt + 1})')
                 data = gen(prompt, w=w, h=h)
                 if not data: continue
