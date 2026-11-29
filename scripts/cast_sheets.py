@@ -16,14 +16,25 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FACES = ['neutral', 'talking', 'scared', 'sad', 'angry', 'eyes_closed']
 BODY = ['front', 'three_quarter', 'side', 'back']
-VISION = ['meta/llama-3.2-90b-vision-instruct', 'meta/llama-3.2-11b-vision-instruct']
+VISION = []
+def vision_models():
+    if VISION: return VISION
+    try:
+        req = urllib.request.Request('https://integrate.api.nvidia.com/v1/models', headers={'Authorization': 'Bearer ' + os.environ['NVIDIA_API_KEY']})
+        ids = [m['id'] for m in json.load(urllib.request.urlopen(req, timeout=60))['data']]
+    except Exception as e:
+        print('model list failed', e); ids = []
+    pref = ['qwen2.5-vl', 'qwen3-vl', 'nemotron-nano-vl', 'nemotron-nano-12b-v2-vl', 'llama-4-maverick', 'llama-4-scout', 'gemma-3', 'phi-4-multimodal', 'mistral-medium-3', 'vila', 'llama-3.2-90b-vision', 'llama-3.2-11b-vision']
+    for p_ in pref: VISION.extend(i for i in ids if p_ in i and i not in VISION)
+    print('vision models:', VISION[:6])
+    return VISION
 
 
 def ask(img, question):
     im = img.convert('RGBA'); bgd = Image.new('RGB', im.size, (235, 235, 235)); bgd.paste(im, mask=im.split()[3])
     bgd.thumbnail((320, 320)); buf = io.BytesIO(); bgd.save(buf, 'JPEG', quality=80)
     b64 = base64.b64encode(buf.getvalue()).decode()
-    for model in VISION:
+    for model in vision_models()[:4]:
         try:
             body = {'model': model, 'max_tokens': 20, 'temperature': 0.0,
                     'messages': [{'role': 'user', 'content': f'{question} <img src="data:image/jpeg;base64,{b64}" />'}]}
@@ -47,7 +58,7 @@ def pick(answer, labels):
 
 def main(series, only=None):
     d = os.path.join(ROOT, 'series', series); st = json.load(open(os.path.join(d, 'story.json')))
-    style = st.get('char_style', 'graphic novel comic art, heavy black ink shadows, bold flat shapes, clean ink outlines, limited muted color palette')
+    style = st.get('char_style', 'graphic novel comic art, heavy black ink shadows on the character, bold flat shapes, thick clean ink outlines, limited muted color palette')
     out = os.path.join(d, 'assets', 'cast'); os.makedirs(out, exist_ok=True)
     ip = os.path.join(out, 'index.json'); index = json.load(open(ip)) if os.path.exists(ip) else {}
     for who, spec in st['cast'].items():
@@ -56,7 +67,7 @@ def main(series, only=None):
         if not look: print(f'{who}: no "look", skipped'); continue
         have = index.setdefault(who, {})
         os.makedirs(os.path.join(out, who), exist_ok=True)
-        jobs = [('faces', FACES, f'character expression sheet of one character, {look}, six separate head and shoulders portraits in two rows of three with wide empty space between them: '
+        jobs = [('faces', FACES, f'character expression sheet of one character, {look}, six separate portraits of the head and shoulders only, cropped at the chest, no legs, no feet, in two rows of three with wide empty space between them: '
                                   'calm neutral face, talking with mouth open, terrified with wide eyes and open mouth, sad with teary eyes, angry frowning, eyes closed. '
                                   f'The same face, hair and clothes in every portrait. Plain flat white background, nothing else in the picture, {style}', 1344, 896),
                 ('body', BODY, f'character turnaround sheet of one character, {look}, four separate full body views side by side with wide empty space between them: '
