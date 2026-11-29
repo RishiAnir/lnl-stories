@@ -21,13 +21,14 @@ def main(s):
         pts = labs.setdefault('_points', {})
         for lab, fn in list(labs.items()):
             if lab.startswith('_') or lab in ('front', 'side', 'back', 'three_quarter') or lab in pts: continue
+            if '--redo' in sys.argv: pass
             im = Image.open(os.path.join(d, who, fn)).convert('RGBA'); W, H = im.size
-            a = ask(im, f'This image is {W} pixels wide and {H} pixels tall. Give the bounding boxes, in pixels, of the left eye, the right eye and the mouth of the person. '
+            a = ask(im, 'Give the bounding boxes of the left eye, the right eye and the mouth of the person, as coordinates normalized from 0 to 1000 (x0, y0, x1, y1). '
                         'Answer only JSON like {"left_eye":[x0,y0,x1,y1],"right_eye":[x0,y0,x1,y1],"mouth":[x0,y0,x1,y1]}.')
             print(who, lab, a[:200])
             try:
                 j = json.loads(re.search(r'\{.*\}', a, re.S).group(0))
-                f = lambda b: [round(b[0] / W, 4), round(b[1] / H, 4), round(b[2] / W, 4), round(b[3] / H, 4)]
+                f = lambda b: [round(v / 1000, 4) for v in b]
                 pts[lab] = {'eyes': [f(j['left_eye']), f(j['right_eye'])], 'mouth': f(j['mouth'])}
             except Exception as e:
                 print('  no points:', e)
