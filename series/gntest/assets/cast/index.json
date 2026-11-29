@@ -2,7 +2,11 @@
  "you": {
   "front": "front.png",
   "side": "side.png",
-  "three_quarter": "three_quarter.png"
+  "three_quarter": "three_quarter.png",
+  "neutral": "neutral.png",
+  "scared": "scared.png",
+  "talking": "talking.png",
+  "back": "back.png"
  },
  "mara": {
   "front": "front.png",
