@@ -1,0 +1,213 @@
+{
+ "voice": "chatterbox",
+ "exaggeration": 0.5,
+ "cfg": 0.5,
+ "lead": 0.8,
+ "pause": 0.2,
+ "scenePause": 0.4,
+ "chunks": [
+  [
+   "l00"
+  ],
+  [
+   "l01"
+  ],
+  [
+   "l02"
+  ],
+  [
+   "l03"
+  ],
+  [
+   "l04"
+  ],
+  [
+   "l05"
+  ],
+  [
+   "l06"
+  ],
+  [
+   "l07"
+  ],
+  [
+   "l08"
+  ],
+  [
+   "l09"
+  ],
+  [
+   "l10"
+  ],
+  [
+   "l11"
+  ],
+  [
+   "l12"
+  ],
+  [
+   "l13"
+  ],
+  [
+   "l14"
+  ],
+  [
+   "l15"
+  ],
+  [
+   "l16"
+  ],
+  [
+   "l17"
+  ],
+  [
+   "l18"
+  ],
+  [
+   "l19"
+  ],
+  [
+   "l20"
+  ],
+  [
+   "l21"
+  ],
+  [
+   "l22"
+  ],
+  [
+   "l23"
+  ]
+ ],
+ "lines": [
+  {
+   "id": "l00",
+   "spoken": "The librarian has a red pen, and your name is the next one she crosses out.",
+   "caption": "The librarian has a red",
+   "scene": true,
+   "hold": 0.6
+  },
+  {
+   "id": "l01",
+   "spoken": "Mara presses the pen to the page. The red ink touches the first letter of your name.",
+   "caption": "the **first letter** of your name",
+   "scene": true
+  },
+  {
+   "id": "l02",
+   "spoken": "Your chest goes tight, like someone just pulled a thread inside you.",
+   "caption": "**pulled a thread** inside you"
+  },
+  {
+   "id": "l03",
+   "spoken": "Julian rattles the gate. \"It only takes what's overdue! What did you never bring back?\"",
+   "caption": "**What did you never bring back?**"
+  },
+  {
+   "id": "l04",
+   "spoken": "\"Nothing,\" you say. Then you feel the weight of the tote bag on your shoulder.",
+   "caption": "the **tote bag**"
+  },
+  {
+   "id": "l05",
+   "spoken": "Inside is a worn picture book you've carried for years. The first book you ever borrowed here.",
+   "caption": "the **first book** you ever borrowed"
+  },
+  {
+   "id": "l06",
+   "spoken": "You flip to the back cover. The checkout card is still in its pocket, your name in crayon.",
+   "caption": "your name **in crayon**"
+  },
+  {
+   "id": "l07",
+   "spoken": "\"Eighteen years overdue,\" Julian says. \"Return it. Now.\"",
+   "caption": "**Return it. Now.**"
+  },
+  {
+   "id": "l08",
+   "spoken": "Mara looks up from the ledger. \"Don't,\" she says. Her pen keeps moving.",
+   "caption": "**Her pen keeps moving**"
+  },
+  {
+   "id": "l09",
+   "spoken": "You run for the return slot. Mara comes around the desk faster than anyone her age should move.",
+   "caption": "**faster** than anyone her age"
+  },
+  {
+   "id": "l10",
+   "spoken": "She catches your sleeve. Her grip is ice cold. \"Every name is mine,\" she hisses.",
+   "caption": "**Every name is mine**"
+  },
+  {
+   "id": "l11",
+   "spoken": "You tear your arm free and shove the book through the brass slot.",
+   "caption": "**shove the book** through the slot"
+  },
+  {
+   "id": "l12",
+   "spoken": "It clanks into the bin, and the whole building goes silent.",
+   "caption": "the whole building goes **silent**",
+   "hold": 0.8
+  },
+  {
+   "id": "l13",
+   "spoken": "Then, from the stacks, a sound like pages turning. Hundreds of them at once.",
+   "caption": "**Hundreds** of them at once"
+  },
+  {
+   "id": "l14",
+   "spoken": "Checkout cards are sliding out of the name books and drifting to the floor like snow.",
+   "caption": "drifting to the floor **like snow**"
+  },
+  {
+   "id": "l15",
+   "spoken": "Mara screams. The ledger rips out of her hands and slams against the return slot.",
+   "caption": "**The ledger rips** out of her hands"
+  },
+  {
+   "id": "l16",
+   "spoken": "The slot pulls it in, page by page, until it's gone.",
+   "caption": "**page by page**"
+  },
+  {
+   "id": "l17",
+   "spoken": "When you turn around, Mara is gone too. Her keys are lying on the floor.",
+   "caption": "**Mara is gone**",
+   "hold": 1.0
+  },
+  {
+   "id": "l18",
+   "spoken": "The red lights flicker off, the lamps come back on, and the stacks gate creaks open. Julian isn't there.",
+   "caption": "**Julian isn't there**"
+  },
+  {
+   "id": "l19",
+   "spoken": "You wake up at the desk at dawn. Plows scrape the street, and the front doors click unlocked.",
+   "caption": "the front doors **click unlocked**",
+   "scene": true
+  },
+  {
+   "id": "l20",
+   "spoken": "Julian's coat is folded on Table Fourteen. On top is a checkout card with two words on it. Thank you.",
+   "caption": "**Thank you**",
+   "hold": 0.8
+  },
+  {
+   "id": "l21",
+   "spoken": "You grab your bag and head for the doors.",
+   "caption": "head for **the doors**"
+  },
+  {
+   "id": "l22",
+   "spoken": "Behind you, the return slot clanks.",
+   "caption": "the return slot **clanks**",
+   "hold": 0.8
+  },
+  {
+   "id": "l23",
+   "spoken": "A new card lies in the bin. The name line is blank. Due tonight.",
+   "caption": "**Due tonight**",
+   "hold": 1.5
+  }
+ ]
+}
