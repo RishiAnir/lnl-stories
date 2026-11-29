@@ -337,6 +337,7 @@ def new_series(cfg, dry):
 STORY_SCHEMA = '''Return ONLY a ```json block: {
   "ambience": "room|rain|wind|street|forest|train|none",
   "grade": "night|warm|dusk|lantern|dawn",
+  "music": "musicbox (old, eerie, nostalgic) | piano (slow felt piano, lonely indoor places) | drone (dark ambient, outdoors and wilderness)",
   "cast": {"you": {"skin": "#hex", "top": "#hex", "legs": "#hex", "shoe": "#hex", "hair": "short|bob|long|bald|curly|bun|messy|ponytail", "hairColor": "#hex", "acc": "glasses|beanie|scarf|cap|hood|headphones|none", "accColor": "#hex", "tall": 1, "wide": 1},
            "<lowercase first name of each other character>": {... same keys ..., "name": "<Name as said in the story>"}},
   "backgrounds": {"<short_key>": "<one painted place or close-up of a thing: setting, objects, light, mood; no people, no text>"}
@@ -358,7 +359,7 @@ def design_story(title, bible):
         except Exception as e:
             print(f'  story design rejected: {e}'); j = None
     j = j or {'cast': {'you': DEFAULT_YOU}, 'backgrounds': {}}
-    return {'title': title, 'ambience': j.get('ambience', 'room'), 'grade': j.get('grade', 'night'), 'cast': j['cast'], 'backgrounds': j['backgrounds'],
+    return {'title': title, 'ambience': j.get('ambience', 'room'), 'grade': j.get('grade', 'night'), 'music': (j.get('music') or 'piano').split()[0], 'cast': j['cast'], 'backgrounds': j['backgrounds'],
             'style_suffix': ', moody cinematic digital painting, painterly illustration, soft volumetric light, rich detailed environment, vertical composition, empty scene, no people, no text, no lettering, no signs'}
 
 

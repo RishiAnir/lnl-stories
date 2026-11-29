@@ -39,7 +39,9 @@ def reverb(x, sr, secs=3.2, mix=0.35, seed=5):
     wet = np.stack([fftconvolve(x[:, 0], ir[:, 0])[:len(x)], fftconvolve(x[:, 1], ir[:, 1])[:len(x)]], 1)
     return x * (1 - mix) + wet * mix
 
-def score(dur, sr, tense=(), out=(), start=0.4):
+def score(dur, sr, tense=(), out=(), start=0.4, style='musicbox'):
+    if style == 'piano': return score_piano(dur, sr, tense, out, start)
+    if style == 'drone': return score_drone(dur, sr, tense, out, start)
     N = int(dur * sr) + sr; L = np.zeros((N, 2)); T = np.arange(N) / sr
     def put(sig, t0, pan=0.0, g=1.0):
         i = int(t0 * sr)
@@ -75,9 +77,95 @@ def score(dur, sr, tense=(), out=(), start=0.4):
     L = hp(L.T, 60, sr).T
     return L[: int(dur * sr)]
 
+
+# ---------------- other scores (story.json "music") ----------------
+def _bus(dur, sr):
+    N = int(dur * sr) + sr; L = np.zeros((N, 2))
+    def put(sig, t0, pan=0.0, g=1.0):
+        i = int(t0 * sr)
+        if i >= N or i < 0: return
+        s = sig[:N - i]; L[i:i + len(s), 0] += s * g * np.sqrt(0.5 * (1 - pan)); L[i:i + len(s), 1] += s * g * np.sqrt(0.5 * (1 + pan))
+    return N, L, put
+
+def _finish(L, sr, dur, out, verb=3.6, mix=0.4):
+    N = len(L); T = np.arange(N) / sr
+    L = reverb(L, sr, secs=verb, mix=mix)
+    g = np.ones(N)
+    for o in out: g *= np.interp(T, [o - 0.7, o - 0.35], [1, 0])
+    L *= g[:, None]; L = hp(L.T, 50, sr).T
+    return L[: int(dur * sr)]
+
+def _heartbeat(put, sr, tense, beat):
+    for a, z in tense:
+        tt = a
+        while tt < z:
+            for o, g in ((0, 1), (0.22, 0.6)):
+                n = int(0.25 * sr); put(np.sin(2 * np.pi * 46 * np.arange(n) / sr) * np.exp(-np.arange(n) / sr / 0.07) * 0.5 * g, tt + o)
+            tt += beat * 1.2
+
+def felt(f, sr, d=3.5, vel=1.0):   # a felt piano note: soft hammer, warm partials that die faster the higher they are
+    t = np.arange(int(d * sr)) / sr
+    x = sum((0.9 / k) * np.sin(2 * np.pi * f * k * (1 + 0.0004 * k * k) * t) * np.exp(-t * (0.7 + 0.9 * k)) for k in range(1, 7))
+    x += 0.4 * np.sin(2 * np.pi * f * 1.0015 * t) * np.exp(-t * 0.8)
+    x *= np.clip(t / 0.012, 0, 1)
+    thump = np.random.default_rng(int(f)).standard_normal(len(t)) * np.exp(-t / 0.01) * 0.05
+    return lp(x + thump, 2600, sr) * vel * 0.32
+
+def score_piano(dur, sr, tense, out, start):
+    """Overdue at the Meridian: a slow felt piano in E minor over a low cello drone; a ticking clock under tense spans."""
+    bpm = 58; beat = 60 / bpm; bar = 4 * beat
+    chords = [[40, 52, 55, 59], [36, 48, 52, 55], [33, 45, 48, 52], [35, 47, 51, 54]]   # Em, C, Am, B
+    arp = [(0, 1), (1, 2), (2, 3), (3, 2)]
+    mel = {2: [(0, 71), (2, 74), (3, 72)], 3: [(0, 69), (2, 67)], 6: [(0, 71), (1.5, 72), (2, 74), (3, 76)], 7: [(0, 75), (2, 71)]}
+    N, L, put = _bus(dur, sr)
+    t = np.arange(N) / sr
+    drone = sum(np.sin(2 * np.pi * midi(28) * k * t + k) / k for k in range(1, 5)) * 0.035 * (0.7 + 0.3 * np.sin(2 * np.pi * t / 11))
+    L[:, 0] += lp(drone, 500, sr); L[:, 1] += lp(drone, 500, sr)
+    b = 0; t0 = start
+    while t0 < dur:
+        ch = chords[b % 4]
+        put(felt(midi(ch[0]), sr, 5, 0.8), t0, -0.2)
+        for bt, i in arp: put(felt(midi(ch[i] + 12), sr, 3, 0.55), t0 + bt * beat + 0.02 * i, 0.25 * (i - 1.5))
+        for bt, n in mel.get(b % 8, []): put(felt(midi(n), sr, 4, 0.75), t0 + bt * beat, 0.1)
+        t0 += bar; b += 1
+    for a, z in tense:   # a clock ticking, in time with the piano
+        tt = a
+        while tt < z:
+            n = int(0.04 * sr); put(hp(np.random.default_rng(int(tt * 10)).standard_normal(n), 3000, sr) * np.exp(-np.arange(n) / sr / 0.004) * 0.12, tt, 0.4); tt += beat
+    _heartbeat(put, sr, tense, beat)
+    return _finish(L, sr, dur, out, verb=3.8, mix=0.42)
+
+def pluck(f, sr, d=3.0, bright=0.5, seed=1):   # Karplus-Strong: a steel string picked softly
+    n = int(d * sr); p = max(2, int(sr / f)); r = np.random.default_rng(seed)
+    buf = lp(r.uniform(-1, 1, p), 2000 + 6000 * bright, sr); out = np.zeros(n)
+    for i in range(n):
+        out[i] = buf[i % p]; buf[i % p] = 0.4985 * (buf[i % p] + buf[(i + 1) % p])
+    return out * 0.4
+
+def score_drone(dur, sr, tense, out, start):
+    """The Pine Ridge Lookout: a dark wind-like drone in D, a far-off steel guitar picking a few notes, a low swell under tension."""
+    N, L, put = _bus(dur, sr)
+    t = np.arange(N) / sr
+    dr = np.zeros(N)
+    for n_, a in ((38, 1), (45, 0.6), (50, 0.35), (53, 0.18)):
+        f = midi(n_); dr += a * (np.sin(2 * np.pi * f * t + 0.3 * np.sin(2 * np.pi * 0.07 * t)) + 0.5 * np.sin(2 * np.pi * f * 1.004 * t))
+    dr = lp(dr, 700, sr) * 0.03 * (0.55 + 0.45 * np.sin(2 * np.pi * t / 17 - 1.5) ** 2)
+    L[:, 0] += dr; L[:, 1] += np.roll(dr, int(0.02 * sr))
+    figure = [(0, 62), (1.4, 69), (2.6, 65), (5.0, 64), (6.1, 60), (8.6, 62), (9.4, 57)]
+    t0 = start + 2.0; k = 0
+    while t0 < dur:
+        for off, n in figure: put(pluck(midi(n), sr, 3.2, 0.35, seed=k * 31 + n), t0 + off, 0.35 * np.sin(off + k), 0.9)
+        t0 += 13.5; k += 1
+    for a, z in tense:   # a slow low swell that rises through the tense span
+        n = int((z - a) * sr); tt = np.arange(n) / sr
+        sw = np.sin(2 * np.pi * midi(26) * tt) * np.clip(tt / max(1, z - a), 0, 1) ** 2 * 0.12 + np.sin(2 * np.pi * midi(75) * tt) * 0.012 * np.clip(tt / 2, 0, 1)
+        put(sw * np.clip((z - a - tt) / 0.4, 0, 1), a)
+    _heartbeat(put, sr, tense, 1.0)
+    return _finish(L, sr, dur, out, verb=4.5, mix=0.5)
+
 if __name__ == '__main__':
     import soundfile as sf, sys
-    sr = 48000; x = score(40, sr, tense=[(16, 26)], out=[38])
+    sr = 48000; x = score(40, sr, tense=[(16, 26)], out=[38], style=sys.argv[2] if len(sys.argv) > 2 else 'musicbox')
     x /= np.abs(x).max() / 0.7
     sf.write(sys.argv[1] if len(sys.argv) > 1 else 'preview.wav', x.astype(np.float32), sr)
     print('preview written')

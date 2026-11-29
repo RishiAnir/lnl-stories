@@ -56,7 +56,9 @@ duck = 1 - 0.55 * np.clip(sm, 0, 1)
 sys.path.insert(0, os.path.join(HERE, '..', 'music'))
 from score import score
 tense = [(e['t'], e['t1']) for e in EV if e['type'] == 'tense']
-sc = score(DUR + 1, SR, tense=tense, out=[revT] if 'reveal' in [e['type'] for e in EV] else [silT])
+_story = os.path.join(HERE, '..', 'story.json')
+MUSIC = json.load(open(_story, encoding='utf-8')).get('music', 'musicbox') if os.path.exists(_story) else 'musicbox'
+sc = score(DUR + 1, SR, tense=tense, out=[revT] if 'reveal' in [e['type'] for e in EV] else [silT], style=MUSIC)
 sc = np.pad(sc, ((0, max(0, N - len(sc))), (0, 0)))[:N]
 sc /= (np.abs(sc).max() or 1)
 music = sc * 0.5 * (0.45 + 0.55 * duck)[:, None]
