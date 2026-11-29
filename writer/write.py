@@ -11,6 +11,8 @@ tries again (up to 3 attempts). Nothing is written if all attempts fail.
 Usage: python writer/write.py [--series S --part N] [--new-series] [--dry-run]
 """
 import argparse, json, os, re, sys, time, urllib.request, urllib.error
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import plan as PLAN
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELS = ['mistralai/mistral-large-4-1t-a52b', 'nvidia/nemotron-3-ultra-550b-a55b']
@@ -173,7 +175,7 @@ def check_brief(b, series, part, total_parts):
         sp = L.get('spoken', '')
         if len(re.findall(r'"[^"]{2,}"', sp)) >= 2:
             outside = re.sub(r'"[^"]*"', ' ', sp)
-            if not (any(n in outside for n in names) or re.search(r'\b(says|asks|snaps|whispers|mutters|says|shouts|yells|replies|answers|calls)\b', outside)):
+            if not (any(n in outside for n in names) or re.search(r'\b(says?|asks?|snaps?|whispers?|mutters?|shouts?|yells?|replies|reply|answers?|calls?|radios?)\b', outside)):
                 probs.append(f'{L.get("id")}: two people speak but nobody is named ("{sp}"). Say who says each part.')
     if talk < 4:
         probs.append(f'Only {talk} lines have quoted dialogue or texts; need at least 4. Let characters speak.')
@@ -194,12 +196,16 @@ def check_brief(b, series, part, total_parts):
     if len(b.get('numbers_on_screen') or []) > 2:
         probs.append(f'numbers_on_screen has {len(b["numbers_on_screen"])}; at most 2.')
     shots = b.get('shots') or []
-    if not 24 <= len(shots) <= 60:
+    story_p = os.path.join(ROOT, 'series', series, 'story.json')
+    if os.path.exists(story_p):
+        probs += PLAN.check_plan(b, json.load(open(story_p)), part, total_parts)
+        shots = None
+    if shots is not None and not 24 <= len(shots) <= 60:
         probs.append(f'{len(shots)} shots; must be 24 to 60.')
-    for s in shots:
+    for s in shots or []:
         if s.get('line') not in ids:
             probs.append(f'shot {s.get("n")} points at line "{s.get("line")}", which does not exist.')
-    for a, c in zip(shots, shots[1:]):
+    for a, c in zip(shots or [], (shots or [])[1:]):
         if a.get('set') == c.get('set') and a.get('frame') == c.get('frame'):
             probs.append(f'shots {a.get("n")} and {c.get("n")} repeat the same set and framing.')
     want = 'THE END' if part == total_parts else ('FINAL PART' if part + 1 == total_parts else f'PART {part + 1}')
@@ -220,8 +226,11 @@ def brief_md(b, series, meta):
     L += ['## Numbers on screen', ', '.join(b.get('numbers_on_screen') or []) or 'none', '',
           '## Script', '| # | Spoken (voice reads this) | Caption |', '|---|---|---|']
     L += [f'| {x["id"]}{" (scene)" if x.get("scene") else ""} | {x["spoken"]} | {x["caption"]} |' for x in b['lines']]
-    L += ['', '## Shot list', '| # | Line | Set / lighting | Frame | Action | Card | Sound |', '|---|---|---|---|---|---|---|']
-    L += [f'| {s["n"]} | {s["line"]} | {s["set"]} / {s["lighting"]} | {s["frame"]} | {s["action"]} | {s.get("card", "")} | {s.get("sound", "")} |' for s in b['shots']]
+    if b.get('shots'):
+        L += ['', '## Shot list', '| # | Line | Set / lighting | Frame | Action | Card | Sound |', '|---|---|---|---|---|---|---|']
+        L += [f'| {s["n"]} | {s["line"]} | {s["set"]} / {s["lighting"]} | {s["frame"]} | {s["action"]} | {s.get("card", "")} | {s.get("sound", "")} |' for s in b['shots']]
+    elif b.get('plan'):
+        L += ['', f'## Shot plan', f'{len(b["plan"]["shots"])} shots, drawn by the story engine from plan.json.']
     L += ['', '## End card', f'**{b["end_card"]["title"]}**: {b["end_card"]["hook"]}', '',
           '## Continuity at the end of this part', b.get('continuity_out', '')]
     return '\n'.join(L) + '\n'
@@ -231,10 +240,20 @@ def write_part(series, part, dry):
     meta = json.load(open(os.path.join(ROOT, 'series', series, 'series.json')))
     bible = rd('series', series, 'BIBLE.md')
     style = rd('series', series, 'STYLE_LOCK.md') if os.path.exists(os.path.join(ROOT, 'series', series, 'STYLE_LOCK.md')) else ''
-    sys_msg = ('You write serialized animated stories (survival, mystery and horror) for a TikTok channel ("Stories from the Library"). '
-               'Each story is three parts of about two and a half minutes, narrated in second person over flat vector cartoon shots.\n\n'
-               + RULES + '\n\n' + BRIEF_SCHEMA)
-    user = (f'STORY BIBLE\n{bible}\n\nSTYLE LOCK (what the animator can draw; reuse these sets and characters)\n{style[:9000]}\n\n'
+    story_p = os.path.join(ROOT, 'series', series, 'story.json')
+    if os.path.exists(story_p):   # story engine: the brief carries a shot plan instead of a shot list
+        story = json.load(open(story_p))
+        rules = re.sub(r'- HARD: 24 to 60 shots.*\n', '', RULES)
+        schema = BRIEF_SCHEMA.replace('''  "shots": [{"n": 1, "line": "l01", "set": "<set name>", "lighting": "FULL|GEN|DARK|other", "frame": "<what is in frame>", "action": "<the one movement in the shot>", "card": "<UI card shown, or empty>", "sound": "<effect, or empty>"}],''', '  ' + PLAN.PLAN_SCHEMA + ',')
+        style = PLAN.plan_rules_for(story)
+        sys_msg = ('You write serialized animated horror and mystery stories for a TikTok channel ("Stories from the Library"). '
+                   'Each story is three parts of about two and a half minutes, narrated in second person over painted backgrounds with simple round-faced characters.\n\n'
+                   + rules + '\n\n' + schema)
+    else:
+        sys_msg = ('You write serialized animated stories (survival, mystery and horror) for a TikTok channel ("Stories from the Library"). '
+                   'Each story is three parts of about two and a half minutes, narrated in second person over flat vector cartoon shots.\n\n'
+                   + RULES + '\n\n' + BRIEF_SCHEMA)
+    user = (f'STORY BIBLE\n{bible}\n\nSTYLE LOCK (what the animator can draw; reuse these sets and characters)\n{style[:12000]}\n\n'
             f'WHAT HAPPENED SO FAR\n{prior_lines(series, part)}\n\n'
             f'Write Part {part} of {meta["parts"]} of "{meta["title"]}", following the outline for Part {part}.')
     msgs = [{'role': 'system', 'content': sys_msg}, {'role': 'user', 'content': user}]
@@ -259,6 +278,11 @@ def write_part(series, part, dry):
             d = os.path.join(ROOT, 'series', series, 'briefs')
             os.makedirs(d, exist_ok=True)
             json.dump(b, open(os.path.join(d, f'part{part}.json'), 'w'), indent=2, ensure_ascii=False)
+            if os.path.exists(story_p) and b.get('new_backgrounds'):
+                st = json.load(open(story_p)); st.setdefault('backgrounds', {}).update(b['new_backgrounds'])
+                json.dump(st, open(story_p, 'w'), indent=1, ensure_ascii=False)
+            if os.path.exists(story_p):
+                import subprocess; subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'scaffold.py'), series, str(part)], check=False)
             open(os.path.join(d, f'part{part}.md'), 'w', encoding='utf-8').write(brief_md(b, series, meta))
             print(f'wrote series/{series}/briefs/part{part}.md')
             return True
@@ -300,11 +324,42 @@ def new_series(cfg, dry):
         os.makedirs(os.path.join(d, 'briefs'), exist_ok=True)
         open(os.path.join(d, 'BIBLE.md'), 'w', encoding='utf-8').write(j['bible'].rstrip() + '\n')
         json.dump({'title': j['title'], 'parts': 3, 'hashtags': j['hashtags']}, open(os.path.join(d, 'series.json'), 'w'), indent=2)
+        story = design_story(j['title'], j['bible'])
+        json.dump(story, open(os.path.join(d, 'story.json'), 'w'), indent=1, ensure_ascii=False)
+        import subprocess; subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'scaffold.py'), slug], check=False)
         cfg['series_order'].append(slug)
         json.dump(cfg, open(os.path.join(ROOT, 'posting/config.json'), 'w'), indent=2)
         print(f'new series: {slug} ({j["title"]})')
         return True
     return False
+
+
+STORY_SCHEMA = '''Return ONLY a ```json block: {
+  "ambience": "room|rain|wind|street|forest|train|none",
+  "grade": "night|warm|dusk|lantern|dawn",
+  "cast": {"you": {"skin": "#hex", "top": "#hex", "legs": "#hex", "shoe": "#hex", "hair": "short|bob|long|bald|curly|bun|messy|ponytail", "hairColor": "#hex", "acc": "glasses|beanie|scarf|cap|hood|headphones|none", "accColor": "#hex", "tall": 1, "wide": 1},
+           "<lowercase first name of each other character>": {... same keys ..., "name": "<Name as said in the story>"}},
+  "backgrounds": {"<short_key>": "<one painted place or close-up of a thing: setting, objects, light, mood; no people, no text>"}
+}
+Rules: every character in the bible's Characters list gets a cast entry with a clear colour signature (one strong colour each, never two people alike).
+8 to 12 backgrounds: the main places (wide views a person can stand in, eye level), plus close-ups of the important objects (a door, a phone on a table, a radio, a note).
+Keys are lowercase with underscores, starting with a 2-letter prefix for the story.'''
+DEFAULT_YOU = {'skin': '#E2C4A8', 'top': '#4E5E7A', 'legs': '#2C3240', 'shoe': '#E6E8EE', 'hair': 'short', 'hairColor': '#3A2A22', 'acc': 'none'}
+
+
+def design_story(title, bible):
+    """story.json for the engine: cast specs and the painted backgrounds, from the bible."""
+    for attempt in range(1, 4):
+        try:
+            j = extract_json(chat([{'role': 'system', 'content': 'You are the art director for an animated TikTok horror series: painted backgrounds, simple round-faced characters.'},
+                                   {'role': 'user', 'content': f'Story: {title}\n\n{bible}\n\n{STORY_SCHEMA}'}], max_tokens=6000))
+            assert 'you' in j['cast'] and 6 <= len(j['backgrounds']) <= 16
+            break
+        except Exception as e:
+            print(f'  story design rejected: {e}'); j = None
+    j = j or {'cast': {'you': DEFAULT_YOU}, 'backgrounds': {}}
+    return {'title': title, 'ambience': j.get('ambience', 'room'), 'grade': j.get('grade', 'night'), 'cast': j['cast'], 'backgrounds': j['backgrounds'],
+            'style_suffix': ', moody cinematic digital painting, painterly illustration, soft volumetric light, rich detailed environment, vertical composition, empty scene, no people, no text, no lettering, no signs'}
 
 
 # ---------- what to do today ----------

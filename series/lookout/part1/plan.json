@@ -441,6 +441,22 @@
   },
   {
    "line": "l15",
+   "insert": "lk_desk",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.2
+   },
+   "grade": "lantern",
+   "card": {
+    "kind": "radio",
+    "channel": "CH 4 · ???",
+    "who": "UNKNOWN",
+    "color": "#E0574A"
+   },
+   "tense": true
+  },
+  {
+   "line": "l15",
    "bg": "lk_cab",
    "cam": {
     "z0": 1.05,
@@ -468,7 +484,8 @@
     "who": "UNKNOWN",
     "color": "#E0574A"
    },
-   "tense": true
+   "tense": true,
+   "at": "Now"
   },
   {
    "line": "l16",
@@ -488,7 +505,8 @@
       -0.6,
       0.1
      ],
-     "face": -0.4
+     "face": -0.4,
+     "pose": "radio"
     }
    ],
    "sfx": [
