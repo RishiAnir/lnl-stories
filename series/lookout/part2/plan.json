@@ -1,0 +1,595 @@
+{
+ "shots": [
+  {
+   "line": "l00",
+   "bg": "lk_cab",
+   "cam": {
+    "z0": 1.2,
+    "z1": 1.08
+   },
+   "grade": "lantern",
+   "cast": [
+    {
+     "who": "you",
+     "size": "wide",
+     "x": 540,
+     "y": 1780,
+     "s": 0.9,
+     "expr": "scared",
+     "look": [
+      0,
+      0.6
+     ]
+    }
+   ],
+   "chip": {
+    "time": "9:02",
+    "ampm": "PM",
+    "line": "PART 2 · THE TRAPDOOR"
+   }
+  },
+  {
+   "line": "l01",
+   "insert": "lk_trapdoor",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.25,
+    "fx": 640,
+    "fy": 1150
+   },
+   "grade": "lantern",
+   "tense": true,
+   "chip": {
+    "time": "9:02",
+    "ampm": "PM",
+    "line": "PART 2 · THE TRAPDOOR"
+   }
+  },
+  {
+   "line": "l02",
+   "insert": "lk_locker",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.15
+   },
+   "grade": "lantern",
+   "sfx": [
+    {
+     "type": "scrape",
+     "at": "drag"
+    },
+    {
+     "type": "thud",
+     "at": "sit",
+     "g": 0.5
+    }
+   ]
+  },
+  {
+   "line": "l02",
+   "at": "Your",
+   "bg": "lk_cab",
+   "cam": {
+    "z": 1.3,
+    "fy": 900
+   },
+   "grade": "lantern",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "expr": "scared",
+     "look": [
+      0,
+      0.5
+     ],
+     "legs": "sit",
+     "seatColor": "#5A4632"
+    }
+   ]
+  },
+  {
+   "line": "l03",
+   "insert": "lk_radio",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.15
+   },
+   "grade": "lantern",
+   "card": {
+    "kind": "radio",
+    "channel": "CH 4 · DISPATCH",
+    "who": "HANK"
+   },
+   "sfx": [
+    {
+     "type": "static",
+     "at": "clicks",
+     "dur": 0.5
+    }
+   ]
+  },
+  {
+   "line": "l04",
+   "bg": "lk_cab",
+   "cam": {
+    "z": 1.4,
+    "fy": 850
+   },
+   "grade": "lantern",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "pose": "radio",
+     "talk": "quote",
+     "expr": "scared",
+     "legs": "sit",
+     "seatColor": "#5A4632"
+    }
+   ],
+   "card": {
+    "kind": "radio",
+    "channel": "CH 4 · TRANSMITTING",
+    "who": "YOU",
+    "color": "#F2C230"
+   }
+  },
+  {
+   "line": "l05",
+   "insert": "lk_radio",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.2
+   },
+   "grade": "lantern",
+   "card": {
+    "kind": "radio",
+    "channel": "CH 4 · DISPATCH",
+    "who": "HANK",
+    "at": "Kid"
+   },
+   "sfx": [
+    {
+     "type": "static",
+     "at": "Static",
+     "dur": 0.6
+    },
+    {
+     "type": "sting",
+     "at": "never"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l06",
+   "bg": "lk_cab",
+   "cam": {
+    "z0": 1.35,
+    "z1": 1.45,
+    "fy": 850
+   },
+   "grade": "lantern",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "pose": "radio",
+     "expr": "shocked",
+     "look": [
+      0,
+      0.4
+     ],
+     "legs": "sit",
+     "seatColor": "#5A4632"
+    }
+   ]
+  },
+  {
+   "line": "l07",
+   "bg": "lk_window",
+   "cam": {
+    "z0": 1.2,
+    "z1": 1.35,
+    "fx": 790,
+    "fy": 860
+   },
+   "grade": "night",
+   "fx": [
+    {
+     "type": "blink",
+     "x": 790,
+     "y": 860,
+     "r": 26,
+     "at": "flashes"
+    }
+   ]
+  },
+  {
+   "line": "l08",
+   "insert": "lk_radio",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.2
+   },
+   "grade": "lantern",
+   "card": {
+    "kind": "radio",
+    "channel": "CH 4 · ???",
+    "who": "ELIAS",
+    "color": "#E8A24A",
+    "at": "That"
+   },
+   "sfx": [
+    {
+     "type": "static",
+     "at": "crackles",
+     "dur": 0.6
+    }
+   ]
+  },
+  {
+   "line": "l09",
+   "bg": "lk_cab",
+   "cam": {
+    "z": 1.4,
+    "fy": 850
+   },
+   "grade": "lantern",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "pose": "radio",
+     "talk": "quote",
+     "expr": "suspicious",
+     "legs": "sit",
+     "seatColor": "#5A4632"
+    }
+   ],
+   "card": {
+    "kind": "radio",
+    "channel": "CH 4 · TRANSMITTING",
+    "who": "YOU",
+    "color": "#F2C230"
+   }
+  },
+  {
+   "line": "l09",
+   "at": "Elias",
+   "bg": "lk_window",
+   "cam": {
+    "z0": 1.25,
+    "z1": 1.35,
+    "fx": 790,
+    "fy": 860
+   },
+   "grade": "night",
+   "card": {
+    "kind": "radio",
+    "channel": "CH 4 · ???",
+    "who": "ELIAS",
+    "color": "#E8A24A"
+   },
+   "fx": [
+    {
+     "type": "blink",
+     "x": 790,
+     "y": 860,
+     "r": 20
+    }
+   ]
+  },
+  {
+   "line": "l10",
+   "insert": "lk_radio",
+   "cam": {
+    "z0": 1.15,
+    "z1": 1.3
+   },
+   "grade": "lantern",
+   "card": {
+    "kind": "radio",
+    "channel": "CH 4 · ???",
+    "who": "ELIAS",
+    "color": "#E8A24A"
+   }
+  },
+  {
+   "line": "l11",
+   "insert": "lk_locker",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.3,
+    "fy": 1150
+   },
+   "grade": "lantern",
+   "card": {
+    "kind": "radio",
+    "channel": "CH 4 · ???",
+    "who": "UNKNOWN",
+    "color": "#E0574A"
+   },
+   "tense": true,
+   "sfx": [
+    "sting"
+   ]
+  },
+  {
+   "line": "l12",
+   "bg": "lk_cab",
+   "cam": {
+    "z": 1.35,
+    "fy": 900
+   },
+   "grade": "lantern",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "expr": "scared",
+     "look": [
+      0,
+      0.8
+     ],
+     "legs": "sit",
+     "seatColor": "#5A4632"
+    }
+   ],
+   "card": {
+    "kind": "radio",
+    "channel": "CH 4 · ???",
+    "who": "UNKNOWN",
+    "color": "#E0574A"
+   },
+   "tense": true
+  },
+  {
+   "line": "l13",
+   "insert": "lk_locker",
+   "cam": {
+    "z0": 1.2,
+    "z1": 1.35,
+    "fy": 1150
+   },
+   "grade": "lantern",
+   "card": {
+    "kind": "radio",
+    "channel": "UNDER THE FLOOR",
+    "who": "\"HANK\"",
+    "color": "#E0574A",
+    "at": "Kid"
+   },
+   "tense": true,
+   "sfx": [
+    {
+     "type": "knock",
+     "at": "Open",
+     "g": 0.6
+    }
+   ]
+  },
+  {
+   "line": "l14",
+   "bg": "lk_cab",
+   "cam": {
+    "z": 1.4,
+    "fy": 850
+   },
+   "grade": "lantern",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "pose": "radio",
+     "talk": "quote",
+     "expr": "scared",
+     "legs": "sit",
+     "seatColor": "#5A4632"
+    }
+   ],
+   "card": {
+    "kind": "radio",
+    "channel": "CH 4 · TRANSMITTING",
+    "who": "YOU",
+    "color": "#F2C230"
+   }
+  },
+  {
+   "line": "l15",
+   "insert": "lk_radio",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.2
+   },
+   "grade": "lantern",
+   "card": {
+    "kind": "radio",
+    "channel": "CH 4 · DISPATCH",
+    "who": "HANK"
+   },
+   "sfx": [
+    {
+     "type": "sting",
+     "at": "Home"
+    }
+   ]
+  },
+  {
+   "line": "l16",
+   "insert": "lk_locker",
+   "cam": {
+    "z0": 1.25,
+    "z1": 1.4,
+    "fy": 1150
+   },
+   "grade": "lantern",
+   "tense": true,
+   "sfx": [
+    {
+     "type": "knock",
+     "at": "Come"
+    },
+    {
+     "type": "knock",
+     "at": "Open"
+    }
+   ],
+   "shake": {
+    "at": "Open"
+   }
+  },
+  {
+   "line": "l17",
+   "insert": "lk_radio",
+   "cam": {
+    "z0": 1.15,
+    "z1": 1.25
+   },
+   "grade": "lantern",
+   "card": {
+    "kind": "radio",
+    "channel": "CH 4 · ???",
+    "who": "ELIAS",
+    "color": "#E8A24A"
+   }
+  },
+  {
+   "line": "l18",
+   "bg": "lk_cab",
+   "grade": "lantern",
+   "cam": {
+    "z": 1.35
+   },
+   "card": {
+    "kind": "phone",
+    "time": "9:40",
+    "ampm": "PM",
+    "day": "Friday",
+    "bars": 0
+   }
+  },
+  {
+   "line": "l19",
+   "insert": "lk_stairs",
+   "cam": {
+    "z0": 1.2,
+    "z1": 1.0
+   },
+   "grade": "night",
+   "sfx": [
+    {
+     "type": "creak",
+     "at": "footsteps"
+    },
+    {
+     "type": "creak",
+     "at": "creak",
+     "dt": 0.5,
+     "g": 0.8
+    },
+    {
+     "type": "creak",
+     "at": "tower",
+     "g": 0.6
+    },
+    {
+     "type": "creak",
+     "at": "ground",
+     "g": 0.4
+    }
+   ]
+  },
+  {
+   "line": "l20",
+   "bg": "lk_cab",
+   "cam": {
+    "z0": 1.3,
+    "z1": 1.35,
+    "fy": 900
+   },
+   "grade": "lantern",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "expr": "worried",
+     "look": [
+      0,
+      0.2
+     ],
+     "legs": "sit",
+     "seatColor": "#5A4632"
+    }
+   ]
+  },
+  {
+   "line": "l21",
+   "bg": "lk_cab",
+   "cam": {
+    "z": 1.4,
+    "fy": 850
+   },
+   "grade": "lantern",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "expr": "shocked",
+     "look": [
+      0.7,
+      0
+     ],
+     "face": 0.5,
+     "legs": "sit",
+     "seatColor": "#5A4632"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "knock",
+     "at": "taps",
+     "g": 0.5
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l22",
+   "insert": "lk_glass",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.3
+   },
+   "grade": "night",
+   "sfx": [
+    {
+     "type": "knock",
+     "at": "Three"
+    },
+    {
+     "type": "knock",
+     "at": "slow"
+    },
+    {
+     "type": "knock",
+     "at": "knocks",
+     "dt": 0.2
+    }
+   ],
+   "shake": {
+    "at": "Three"
+   },
+   "tense": true
+  }
+ ],
+ "end": {
+  "title": "FINAL PART",
+  "hook": "Can you make it to sunrise?"
+ },
+ "reveal": "l22"
+}

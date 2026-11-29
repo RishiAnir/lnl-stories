@@ -82,7 +82,7 @@ BRIEF_SCHEMA = '''Return ONLY a JSON object, in a ```json block, with exactly th
   "summary": "<3-5 sentences: what happens, the problem, the fix, the cliffhanger>",
   "new_assets": [{"type": "character|set|card|lighting", "name": "<code name>", "description": "<what it looks like>"}],
   "numbers_on_screen": ["<each data number shown on screen, at most 2>"],
-  "lines": [{"id": "l01", "scene": true, "spoken": "<what the voice reads>", "caption": "<1 to 8 words shown on screen, one or two **keyword** in double asterisks>", "hold": <optional seconds of silence after this line, 0 to 7, for a moment that needs to breathe>}],
+  "lines": [{"id": "l01", "scene": true, "spoken": "<what the voice reads>", "caption": "<1 to 8 words shown on screen, one or two **keyword** in double asterisks>", "hold": <optional seconds of silence after this line, 0.5 to 1.5, only on the two or three biggest beats>}],
   "shots": [{"n": 1, "line": "l01", "set": "<set name>", "lighting": "FULL|GEN|DARK|other", "frame": "<what is in frame>", "action": "<the one movement in the shot>", "card": "<UI card shown, or empty>", "sound": "<effect, or empty>"}],
   "end_card": {"title": "PART <next>", "hook": "<short question or line under it>"},
   "continuity_out": "<state of the story at the end: day and time, who knows what, supplies, injuries, anything later parts must keep>"
@@ -90,7 +90,7 @@ BRIEF_SCHEMA = '''Return ONLY a JSON object, in a ```json block, with exactly th
 
 RULES = f'''How these stories hold viewers (study this; the checker enforces the HARD rules):
 - THE FIRST LINE PULLS YOU IN. Part 1 may open quiet and ordinary with one eerie line of foreshadowing ("If only you knew how wrong you'd be."), then turn. Part 2 onward opens in the middle of the danger the last part ended on. Under 20 words.
-- LET IT BREATHE, THEN HIT. Rishi wants pacing like a real short film: every line still shows something (an action, dialogue, a reveal, a reaction, a small observed detail), but give the big moments room. Use "hold" (3 to 7 seconds of silence after a line) for the character taking in a new place, a stare held too long, the beat before and after a reveal. Two to five holds per part.
+- KEEP IT MOVING. Rishi wants tight pacing: lines follow each other without dead air. Use "hold" (0.5 to 1.5 seconds of silence after a line) only for the two or three biggest beats of the part (a reveal, the cliffhanger). No stop-start fragments read as narration ("On, off. On, off.", "One step. Then another.", "Calm. Close."); fold them into a full sentence.
 - MAKE INTRODUCTIONS COUNT. When a new character appears, spend two or three lines on them: what you notice first, what they do, how they react to you. Never name a character before they introduce themselves or someone names them in the story; until then they are "the old woman", "the man in the red tracksuit". Don't bounce from one thing to the next.
 - ESCALATE. A new reveal, threat or turn at least every three lines. Midway through, a twist that changes what the viewer thought was going on.
 - PEOPLE TALK. Characters speak and text in short quoted lines ("Don't move." / "Who unlocked this?"). At least four lines contain quoted speech or a text message. Let dialogue carry the story instead of the narrator summarizing it. When two people speak in one line, name each speaker ("Marcus says", "Dana snaps"), because the listener can't see who is talking.
@@ -193,6 +193,12 @@ def check_brief(b, series, part, total_parts):
             probs.append(f'{L.get("id")}: Caption is over 6 words ("{cap}").')
         if cw and sum(w in sw for w in cw) / len(cw) < 0.75:
             probs.append(f'{L.get("id")}: Caption "{cap}" must use the words of its Spoken line, not a summary.')
+    holds = [L for L in lines if (L.get('hold') or 0) > 0]
+    if any((L.get('hold') or 0) > 1.6 for L in lines): probs.append('A hold is longer than 1.5 seconds; keep the pacing tight (0.5 to 1.5).')
+    if len(holds) > 4: probs.append(f'{len(holds)} lines have holds; use at most 3 or 4, on the biggest beats only.')
+    for L in lines:
+        if len(re.findall(r'(?:^|[.!?]\s)(\w+(?:,? \w+)?)[.!]', L.get('spoken', ''))) >= 3 and len(L.get('spoken', '').split()) < 14:
+            probs.append(f'{L.get("id")}: reads as stop-start fragments ("{L.get("spoken")}"); write it as one or two full sentences.')
     if len(b.get('numbers_on_screen') or []) > 2:
         probs.append(f'numbers_on_screen has {len(b["numbers_on_screen"])}; at most 2.')
     shots = b.get('shots') or []

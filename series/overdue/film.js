@@ -112,6 +112,7 @@ function drawMember(c, m, t, k, sh, tint) {
   base.mouth = isTalk ? talk(t, true) : e.mouth;
   if (walking) { const ph = t * 6.2, sw = Math.sin(ph) * 0.12; base.walk = ph; base.armL = [0.1 + sw, 0.3]; base.armR = [0.1 - sw, 0.3]; }
   if (m.legs) base.legs = m.legs;
+  if (m.seatColor) base.seatColor = m.seatColor;
   let pose;
   const size = m.size || 'medium';
   if (size === 'close') pose = framed(S, x, m.y ?? 760, m.r ?? 235, base);

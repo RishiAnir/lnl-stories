@@ -62,6 +62,12 @@ sc = score(DUR + 1, SR, tense=tense, out=[revT] if 'reveal' in [e['type'] for e 
 sc = np.pad(sc, ((0, max(0, N - len(sc))), (0, 0)))[:N]
 sc /= (np.abs(sc).max() or 1)
 music = sc * 0.5 * (0.45 + 0.55 * duck)[:, None]
+# after the intro (the recap line plus a breath) the music settles about 6 dB lower so it sits under the story without wearing on you;
+# ('tense' spans are already louder in the score itself: the heartbeat and the held note)
+_l = [e for e in EV if e['type'] == 'line']
+introT = (_l[0]['t1'] + 1.0) if _l else 6.0
+lvl = np.interp(T, [0, introT, introT + 2.5], [1.0, 1.0, 0.5])
+
 for d_, l_ in zip(ats('dark'), ats('light') + [DUR + 1]):
     music *= envelope([(0, 1), (d_ - 0.02, 1), (d_ + 0.02, 0), (l_ + 0.6, 0), (l_ + 2.0, 1), (DUR + 2, 1)])[:, None]
 
@@ -160,9 +166,19 @@ def thud():   # a dull low thump (a kick, a footstep from a whole car at once)
 for c_ in ats('thud'): place(fx, thud(), c_, 0.6)
 def knock():   # a knuckle on wood: a sharp tap and a hollow body
     d = 0.35; tt_ = t_(d); return (bp(noise(d), 300, 2500) * np.exp(-tt_ / 0.012) * 1.2 + np.sin(2 * np.pi * 140 * tt_) * np.exp(-tt_ / 0.05) * 0.8) * 0.8
-def creak(d=0.9):   # an old board or step taking weight
-    tt_ = t_(d); f = 180 + 60 * np.sin(2 * np.pi * 1.3 * tt_); ph = np.cumsum(f) / SR
-    return (np.sign(np.sin(2 * np.pi * ph)) * 0.5 + np.sin(2 * np.pi * ph)) * np.sin(np.pi * np.clip(tt_ / d, 0, 1)) * (0.6 + 0.4 * (np.sin(2 * np.pi * 23 * tt_) > 0)) * 0.12
+def creak(d=0.75, seed=0):   # an old wooden step taking weight: stick-slip ticks (speeding up, then slowing) ringing through the board's resonances, over a soft heel thud
+    r_ = np.random.default_rng(seed + 11); n = int(d * SR); x_ = np.zeros(n); tt_ = np.arange(n) / SR
+    t0 = 0.05
+    while t0 < d - 0.05:
+        k = t0 / d; rate = 35 + 90 * np.sin(np.pi * k) + r_.uniform(-12, 12)
+        i = int(t0 * SR); x_[i] += r_.uniform(0.6, 1.0); t0 += 1 / rate
+    y_ = np.zeros(n)
+    for f, q, g in ((310, 18, 1.0), (640, 22, 0.6), (1180, 26, 0.35)):
+        w = 2 * np.pi * f / SR; rr_ = np.exp(-w / (2 * q))
+        y_ += lfilter([1 - rr_], [1, -2 * rr_ * np.cos(w), rr_ * rr_], x_) * g
+    y_ *= np.sin(np.pi * np.clip(tt_ / d, 0, 1)) ** 0.7
+    th = np.sin(2 * np.pi * 75 * tt_) * np.exp(-tt_ / 0.06) * 0.5 + lp(noise(d), 400) * np.exp(-tt_ / 0.03) * 0.3
+    return y_ / (np.abs(y_).max() + 1e-9) * 0.35 + th * 0.6
 def clank():   # a metal flap swinging shut
     d = 0.8; tt_ = t_(d); return sum(np.sin(2 * np.pi * f * tt_) * a for f, a in ((620, 0.5), (1430, 0.3), (2710, 0.2))) * np.exp(-tt_ / 0.12) + bp(noise(d), 1000, 6000) * np.exp(-tt_ / 0.01) * 0.6
 def beep():
@@ -172,7 +188,7 @@ def static(d=1.2):   # radio hiss with a squelch tail
 def scrape():   # a chair leg dragged on stone
     d = 0.7; tt_ = t_(d); return bp(noise(d), 300, 1800) * (0.5 + 0.5 * np.sin(2 * np.pi * 40 * tt_)) * np.sin(np.pi * tt_ / d) * 0.5
 for e_ in [e for e in EV if e['type'] == 'knock']: place(fx, knock(), e_['t'], 0.7 * e_.get('g', 1), e_.get('pan', 0))
-for e_ in [e for e in EV if e['type'] == 'creak']: place(fx, creak(), e_['t'], 0.8 * e_.get('g', 1), e_.get('pan', 0))
+for k_, e_ in enumerate([e for e in EV if e['type'] == 'creak']): place(fx, creak(seed=k_), e_['t'], 0.6 * e_.get('g', 1), e_.get('pan', -0.2))
 for e_ in [e for e in EV if e['type'] == 'clank']: place(fx, clank(), e_['t'], 0.5 * e_.get('g', 1), e_.get('pan', 0))
 for e_ in [e for e in EV if e['type'] == 'beep']: place(fx, beep(), e_['t'], 0.4 * e_.get('g', 1))
 for e_ in [e for e in EV if e['type'] == 'static']: place(fx, static(e_.get('t1', e_['t'] + 1.2) - e_['t']), e_['t'], 0.4 * e_.get('g', 1))
@@ -199,6 +215,7 @@ for name, stem in (('bed', bed), ('fx', fxg)):
     over = max(lufs(stem) - (VO_LUFS - 14), lufs(stem, True) - (VO_LUFS - 12))
     if over > 0: stem *= 10 ** (-over / 20)
 bed *= 10 ** (((VO_LUFS - 12.5) - lufs(bed, True)) / 20)
+bed *= lvl[:, None]   # the after-intro dip (set above), applied after the level match so the match can't undo it
 out = vo + bed + fxg
 print(f'voice {lufs(vo):.1f} LUFS | bed {lufs(bed):.1f} (max 3 s {lufs(bed, True):.1f}) | fx {lufs(fxg):.1f} (max 3 s {lufs(fxg, True):.1f}) | mix {lufs(out):.1f} LUFS')
 pk = np.abs(out).max(); print(f'peak {20 * np.log10(pk):.1f} dBFS')
