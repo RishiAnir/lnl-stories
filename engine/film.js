@@ -146,8 +146,8 @@ function drawSprite(c, m, t, k, sh, tint) {
   }
   if (!im) return false;
   // height on screen and where the feet (or the chest cut) sit
-  const Hs = faceShot ? (m.h ?? 1250) : size === 'close' ? (m.h ?? 4200) : size === 'medium' ? (m.h ?? 2900) : size === 'wide' ? (m.h ?? 1150 * (m.s ?? 0.95)) : (m.h ?? 640 * (m.s ?? 0.5) * 1.1);
-  const base = faceShot ? 2000 : size === 'close' ? 3900 : size === 'medium' ? 3150 : (m.y ?? (size === 'wide' ? 1760 : 1320));
+  const Hs = faceShot ? (m.h ?? 1250) : size === 'close' ? (m.h ?? 4200) : size === 'medium' ? (m.h ?? 2300) : size === 'wide' ? (m.h ?? 1150 * (m.s ?? 0.95)) : (m.h ?? 640 * (m.s ?? 0.5) * 1.1);
+  const base = faceShot ? 2000 : size === 'close' ? 3900 : size === 'medium' ? 2560 : (m.y ?? (size === 'wide' ? 1760 : 1320));
   const breathe = 1 + 0.006 * Math.sin(t * 1.9 + seed), bob = walking ? Math.abs(Math.sin(t * 6.2)) * 14 : 0, shiver = (m.expr === 'scared' || m.expr === 'shocked') ? Math.sin(t * 40) * 1.5 : 0;
   // close-ups with known eye positions: scale by the distance between the eyes and put them at the same spot every time
   const FPp = (typeof FP !== 'undefined' && FP) ? FP.P : null;
