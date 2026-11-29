@@ -119,7 +119,8 @@ function drawSprite(c, m, t, k, sh, tint) {
   let x = m.x ?? 540; if (Array.isArray(m.walk)) x = lerp(m.walk[0], m.walk[1], k);
   const walking = m.pose === 'walk' || m.walk;
   let im, flip = false;
-  if (size === 'close' || size === 'medium') {
+  const faceShot = size === 'close' && (set.neutral || set.talking);
+  if (faceShot) {
     let lab = FACE_FOR[m.expr || 'neutral'] || 'neutral';
     const isTalk = m.talk === true || (m.talk === 'quote' && quoteOn(sh.line, t));
     if (isTalk && set.talking && (lab === 'neutral' || Math.floor(t * 5) % 2 === 0)) lab = 'talking';
@@ -133,8 +134,8 @@ function drawSprite(c, m, t, k, sh, tint) {
   }
   if (!im) return false;
   // height on screen and where the feet (or the chest cut) sit
-  const Hs = size === 'close' ? (m.h ?? 1500) : size === 'medium' ? (m.h ?? 1150) : size === 'wide' ? (m.h ?? 1150 * (m.s ?? 0.95)) : (m.h ?? 640 * (m.s ?? 0.5) * 1.1);
-  const base = size === 'close' ? 1980 : size === 'medium' ? 1960 : (m.y ?? (size === 'wide' ? 1760 : 1320));
+  const Hs = faceShot ? (m.h ?? 1250) : size === 'close' ? (m.h ?? 4200) : size === 'medium' ? (m.h ?? 2900) : size === 'wide' ? (m.h ?? 1150 * (m.s ?? 0.95)) : (m.h ?? 640 * (m.s ?? 0.5) * 1.1);
+  const base = faceShot ? 2000 : size === 'close' ? 3900 : size === 'medium' ? 3150 : (m.y ?? (size === 'wide' ? 1760 : 1320));
   const breathe = 1 + 0.006 * Math.sin(t * 1.9 + seed), bob = walking ? Math.abs(Math.sin(t * 6.2)) * 14 : 0, shiver = (m.expr === 'scared' || m.expr === 'shocked') ? Math.sin(t * 40) * 1.5 : 0;
   const sc = Hs / im.height, w = im.width * sc, h = im.height * sc * breathe;
   if (!_cv) _cv = new OffscreenCanvas(W, H);

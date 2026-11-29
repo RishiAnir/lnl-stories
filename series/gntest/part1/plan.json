@@ -1,0 +1,368 @@
+{
+ "shots": [
+  {
+   "line": "l00",
+   "bg": "gn_lobby",
+   "cam": {
+    "z0": 1.15,
+    "z1": 1.05
+   },
+   "grade": "none",
+   "cast": [
+    {
+     "who": "you",
+     "size": "wide",
+     "x": 540,
+     "y": 1760,
+     "back": true,
+     "s": 0.9
+    }
+   ],
+   "chip": {
+    "time": "8:58",
+    "ampm": "PM",
+    "line": "PART 1 \u00b7 CLOSING TIME"
+   }
+  },
+  {
+   "line": "l01",
+   "insert": "gn_doors",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.12
+   },
+   "grade": "none",
+   "fx": [
+    "sleet"
+   ],
+   "chip": {
+    "time": "8:58",
+    "ampm": "PM",
+    "line": "PART 1 \u00b7 CLOSING TIME"
+   }
+  },
+  {
+   "line": "l02",
+   "bg": "gn_lobby",
+   "cam": {
+    "z": 1.25,
+    "fy": 1100
+   },
+   "grade": "none",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 290,
+     "look": [
+      0.6,
+      0.1
+     ]
+    },
+    {
+     "who": "mara",
+     "size": "medium",
+     "x": 790,
+     "look": [
+      -0.6,
+      0.1
+     ],
+     "talk": "quote",
+     "expr": "smile"
+    }
+   ]
+  },
+  {
+   "line": "l03",
+   "bg": "gn_reading",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.15
+   },
+   "grade": "none",
+   "cast": [
+    {
+     "who": "you",
+     "size": "wide",
+     "walk": [
+      220,
+      520
+     ],
+     "y": 1760,
+     "s": 0.85,
+     "look": [
+      0.4,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "line": "l03",
+   "at": "coat",
+   "insert": "gn_coat",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.15
+   },
+   "grade": "none",
+   "sfx": [
+    "sting"
+   ]
+  },
+  {
+   "line": "l04",
+   "bg": "gn_reading",
+   "cam": {
+    "z": 1.3,
+    "fy": 900
+   },
+   "grade": "none",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "talk": "quote",
+     "expr": "worried",
+     "look": [
+      0.3,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "line": "l04",
+   "at": "Mara",
+   "bg": "gn_lobby",
+   "cam": {
+    "z": 1.3,
+    "fy": 1000
+   },
+   "grade": "none",
+   "cast": [
+    {
+     "who": "mara",
+     "size": "medium",
+     "x": 560,
+     "talk": "quote",
+     "look": [
+      0,
+      0.7
+     ]
+    }
+   ]
+  },
+  {
+   "line": "l05",
+   "insert": "gn_slot",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.2
+   },
+   "grade": "none",
+   "sfx": [
+    {
+     "type": "clank",
+     "at": "clanks"
+    }
+   ],
+   "shake": {
+    "at": "clanks"
+   },
+   "tense": true
+  },
+  {
+   "line": "l06",
+   "insert": "gn_bin",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.2
+   },
+   "grade": "none",
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "lands",
+     "g": 0.5
+    },
+    {
+     "type": "thud",
+     "at": "another",
+     "g": 0.5
+    },
+    {
+     "type": "thud",
+     "at": "third",
+     "g": 0.5
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l07",
+   "insert": "gn_doors",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.3,
+    "fy": 1100
+   },
+   "grade": "none",
+   "fx": [
+    "sleet"
+   ],
+   "tense": true
+  },
+  {
+   "line": "l08",
+   "bg": "gn_lobby",
+   "cam": {
+    "z": 1.25,
+    "fy": 1100
+   },
+   "grade": "none",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 290,
+     "look": [
+      0.6,
+      0.1
+     ],
+     "talk": "quote",
+     "expr": "scared"
+    },
+    {
+     "who": "mara",
+     "size": "medium",
+     "x": 790,
+     "look": [
+      -0.6,
+      0.1
+     ],
+     "expr": "suspicious"
+    }
+   ]
+  },
+  {
+   "line": "l09",
+   "bg": "gn_lobby",
+   "cam": {
+    "z": 1.3,
+    "fy": 900
+   },
+   "grade": "none",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "hold": "book",
+     "expr": "worried",
+     "look": [
+      0,
+      0.6
+     ]
+    }
+   ]
+  },
+  {
+   "line": "l09",
+   "at": "due",
+   "bg": "gn_lobby",
+   "grade": "none",
+   "cam": {
+    "z": 1.3
+   },
+   "card": {
+    "kind": "checkout",
+    "rows": [
+     [
+      "MAR 3 1958",
+      "E. Price"
+     ],
+     [
+      "OCT 9 1964",
+      "D. Lindqvist"
+     ],
+     [
+      "JUN 12 1971",
+      "A. Moreau"
+     ]
+    ],
+    "hi": true
+   }
+  },
+  {
+   "line": "l10",
+   "bg": "gn_lobby",
+   "grade": "none",
+   "cam": {
+    "z": 1.3
+   },
+   "card": {
+    "kind": "checkout",
+    "rows": [
+     [
+      "JAN 5 1979",
+      "P. Okafor"
+     ],
+     [
+      "AUG 30 1984",
+      "L. Greer"
+     ]
+    ],
+    "hi": true
+   }
+  },
+  {
+   "line": "l10",
+   "at": "third",
+   "bg": "gn_lobby",
+   "grade": "none",
+   "cam": {
+    "z": 1.3
+   },
+   "card": {
+    "kind": "checkout",
+    "rows": [
+     [
+      "APR 2 1993",
+      "M. Santos"
+     ],
+     [
+      "NOV 28 1999",
+      "J. Avery"
+     ]
+    ],
+    "hi": true
+   }
+  },
+  {
+   "line": "l11",
+   "bg": "gn_lobby",
+   "cam": {
+    "z0": 1.3,
+    "z1": 1.4,
+    "fy": 1000
+   },
+   "grade": "none",
+   "cast": [
+    {
+     "who": "mara",
+     "size": "close",
+     "talk": "quote",
+     "expr": "worried",
+     "look": [
+      0.4,
+      0.3
+     ]
+    }
+   ]
+  }
+ ],
+ "end": {
+  "title": "GRAPHIC NOVEL TEST",
+  "hook": "Overdue at the Meridian, first 45 seconds"
+ }
+}

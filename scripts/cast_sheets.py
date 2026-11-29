@@ -72,7 +72,7 @@ def main(series, only=None):
         if not look: print(f'{who}: no "look", skipped'); continue
         have = index.setdefault(who, {})
         os.makedirs(os.path.join(out, who), exist_ok=True)
-        jobs = [('faces', FACES, f'character expression sheet of one character, {look}, six separate portraits of the head and shoulders only, cropped at the chest, no legs, no feet, in two rows of three with wide empty space between them: '
+        jobs = [('faces', FACES, f'character expression sheet of one character, {look}, six separate bust portraits, each showing the head, neck, shoulders and upper chest, cut off at the middle of the chest, no legs, no feet, in two rows of three with wide empty space between them: '
                                   'calm neutral face, talking with mouth open, terrified with wide eyes and open mouth, sad with teary eyes, angry frowning, eyes closed. '
                                   f'The same face, hair and clothes in every portrait. Plain flat white background, nothing else in the picture, {style}', 1344, 896),
                 ('body', BODY, f'character turnaround sheet of one character, {look}, four separate full body views side by side with wide empty space between them: '
@@ -95,11 +95,11 @@ def main(series, only=None):
                     if name == 'faces' and not (0.7 * bw < bh < 2.2 * bw):
                         print(f'   cutout {k}: wrong shape for a portrait, skipped'); continue
                     q = ('This is a cutout from a character sheet. Answer with exactly one word from this list that best describes the face: '
-                         + ', '.join(labels) + ". If there is no face, answer none. Then add a second word: one if it shows exactly one complete person, many if it shows more than one person, partial if the person is cut off.") if name == 'faces' else \
+                         + ', '.join(labels) + ". If there is no face, answer none. Then a second word: one if it shows exactly one person, many if more than one person. Then a third word: bust if the shoulders and chest are visible, head if only the head and neck are shown.") if name == 'faces' else \
                         ('This is a cutout from a character turnaround sheet. Answer with exactly one word from this list for the view of the body: '
                          + ', '.join(labels) + ". If it is not a full body, answer none. Then add a second word: one if it shows exactly one complete person from head to feet, many if it shows more than one person, partial if any part is cut off.")
                     ans = ask(img, q); lab = pick(ans, labels)
-                    if 'many' in ans or 'partial' in ans: lab = None
+                    if 'many' in ans or 'partial' in ans or (name == 'faces' and 'bust' not in ans): lab = None
                     print(f'   cutout {k}: {lab}  ({ans[:40]!r})')
                     if lab and lab not in have:
                         fn = f'{lab}.png'; img.save(os.path.join(out, who, fn)); have[lab] = fn
