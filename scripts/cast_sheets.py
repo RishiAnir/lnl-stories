@@ -37,14 +37,14 @@ def ask(img, question):
     bgd.thumbnail((320, 320)); buf = io.BytesIO(); bgd.save(buf, 'JPEG', quality=80)
     b64 = base64.b64encode(buf.getvalue()).decode()
     global WORKING
-    for model in ([WORKING] if WORKING else vision_models()[:14]):
+    for model in ([WORKING] if WORKING else ['nvidia/nemotron-3.5-super-vl-120b-a12b', 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning', 'moonshotai/kimi-k3.1-pro']):
         try:
-            body = {'model': model, 'max_tokens': 20, 'temperature': 0.0,
+            body = {'model': model, 'max_tokens': 1500, 'temperature': 0.2, 'chat_template_kwargs': {'enable_thinking': False},
                     'messages': [{'role': 'user', 'content': [{'type': 'text', 'text': question}, {'type': 'image_url', 'image_url': {'url': f'data:image/jpeg;base64,{b64}'}}]}]}
             req = urllib.request.Request('https://integrate.api.nvidia.com/v1/chat/completions', data=json.dumps(body).encode(),
                                          headers={'Authorization': 'Bearer ' + os.environ['NVIDIA_API_KEY'], 'Content-Type': 'application/json', 'Accept': 'application/json'})
-            with urllib.request.urlopen(req, timeout=120) as r:
-                a = json.load(r)['choices'][0]['message']['content'].strip().lower()
+            with urllib.request.urlopen(req, timeout=90) as r:
+                msg = json.load(r)['choices'][0]['message']; a = (msg.get('content') or msg.get('reasoning_content') or '').strip().lower().split('\n')[-1]
                 if not WORKING: print('   using vision model', model)
                 WORKING = model; return a
         except Exception as e:
