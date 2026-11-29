@@ -1,0 +1,655 @@
+{
+ "shots": [
+  {
+   "line": "l00",
+   "insert": "ov_ledger",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.3
+   },
+   "grade": "emergency",
+   "tense": true,
+   "chip": {
+    "time": "9:30",
+    "ampm": "PM",
+    "line": "FINAL PART · RETURN"
+   }
+  },
+  {
+   "line": "l01",
+   "insert": "ov_ledger",
+   "grade": "emergency",
+   "cam": {
+    "z0": 1.2,
+    "z1": 1.35
+   },
+   "card": {
+    "kind": "page",
+    "head": "MERIDIAN · CLOSERS",
+    "lines": [
+     {
+      "text": "2011  ~~ R. Okafor ~~"
+     },
+     {
+      "text": "2019  ~~ T. Hale ~~"
+     },
+     {
+      "text": "2026  ~(your name)",
+      "hard": true
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "scrape",
+     "at": "touches",
+     "g": 0.25
+    }
+   ],
+   "tense": true,
+   "chip": {
+    "time": "9:30",
+    "ampm": "PM",
+    "line": "FINAL PART · RETURN"
+   }
+  },
+  {
+   "line": "l02",
+   "bg": "ov_lobby",
+   "cam": {
+    "z0": 1.3,
+    "z1": 1.42,
+    "fy": 900
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "expr": "scared",
+     "look": [
+      0.3,
+      0.3
+     ]
+    }
+   ],
+   "sfx": [
+    "breath"
+   ],
+   "tense": true
+  },
+  {
+   "line": "l03",
+   "insert": "ov_gate",
+   "cam": {
+    "z0": 1.15,
+    "z1": 1.3
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "julian",
+     "size": "medium",
+     "x": 540,
+     "talk": "quote",
+     "expr": "scared",
+     "hold": "flashlight"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "clank",
+     "at": "rattles"
+    },
+    {
+     "type": "clank",
+     "at": "gate",
+     "g": 0.7
+    }
+   ],
+   "shake": {
+    "at": "rattles"
+   },
+   "tintK": 0.35,
+   "tense": true
+  },
+  {
+   "line": "l04",
+   "bg": "ov_lobby",
+   "cam": {
+    "z": 1.35,
+    "fy": 900
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "talk": "quote",
+     "expr": "worried",
+     "look": [
+      -0.5,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "line": "l05",
+   "insert": "ov_picturebook",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.2
+   },
+   "grade": "emergency",
+   "sfx": [
+    {
+     "type": "rustle",
+     "at": "Inside",
+     "g": 0.3
+    }
+   ]
+  },
+  {
+   "line": "l06",
+   "insert": "ov_picturebook",
+   "grade": "emergency",
+   "cam": {
+    "z": 1.25
+   },
+   "card": {
+    "kind": "checkout",
+    "rows": [
+     [
+      "JUN 14 2008",
+      "~your name~"
+     ]
+    ],
+    "hi": true
+   },
+   "sfx": [
+    {
+     "type": "sting",
+     "at": "crayon",
+     "g": 0.6
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l07",
+   "insert": "ov_gate",
+   "cam": {
+    "z0": 1.25,
+    "z1": 1.35
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "julian",
+     "size": "close",
+     "talk": "quote",
+     "expr": "stern",
+     "hold": "flashlight"
+    }
+   ],
+   "tintK": 0.3
+  },
+  {
+   "line": "l08",
+   "bg": "ov_lobby",
+   "cam": {
+    "z0": 1.3,
+    "z1": 1.4,
+    "fy": 1000
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "mara",
+     "size": "close",
+     "talk": "quote",
+     "expr": "stern",
+     "look": [
+      0.4,
+      0.1
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "scrape",
+     "at": "moving",
+     "g": 0.2
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l09",
+   "bg": "ov_lobby",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.25,
+    "fy": 1100
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "wide",
+     "walk": [
+      300,
+      820
+     ],
+     "pose": "walk",
+     "expr": "scared",
+     "hold": "book",
+     "s": 0.8,
+     "y": 1700
+    },
+    {
+     "who": "mara",
+     "size": "wide",
+     "walk": [
+      120,
+      560
+     ],
+     "pose": "walk",
+     "expr": "angry",
+     "s": 0.8,
+     "y": 1720
+    }
+   ],
+   "sfx": [
+    {
+     "type": "step",
+     "at": "run"
+    },
+    {
+     "type": "step",
+     "at": "around",
+     "g": 0.8
+    },
+    {
+     "type": "whoosh",
+     "at": "faster"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l10",
+   "bg": "ov_lobby",
+   "cam": {
+    "z": 1.3,
+    "fy": 1000
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 300,
+     "expr": "scared",
+     "look": [
+      0.6,
+      0
+     ],
+     "hold": "book"
+    },
+    {
+     "who": "mara",
+     "size": "medium",
+     "x": 780,
+     "pose": "reach",
+     "talk": "quote",
+     "expr": "creep",
+     "grin": 0.6,
+     "look": [
+      -0.6,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "sting",
+     "at": "cold"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l11",
+   "insert": "ov_slot",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.3
+   },
+   "grade": "emergency",
+   "sfx": [
+    {
+     "type": "whoosh",
+     "at": "tear"
+    },
+    {
+     "type": "scrape",
+     "at": "shove"
+    }
+   ],
+   "shake": {
+    "at": "shove"
+   },
+   "tense": true
+  },
+  {
+   "line": "l12",
+   "insert": "ov_bin",
+   "cam": {
+    "z0": 1.2,
+    "z1": 1.1
+   },
+   "grade": "emergency",
+   "sfx": [
+    {
+     "type": "clank",
+     "at": "clanks"
+    }
+   ]
+  },
+  {
+   "line": "l13",
+   "bg": "ov_stacks",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.3,
+    "fy": 1000
+   },
+   "grade": "emergency",
+   "sfx": [
+    {
+     "type": "rustle",
+     "at": "pages"
+    },
+    {
+     "type": "rustle",
+     "at": "Hundreds",
+     "g": 1.2
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l14",
+   "insert": "ov_cards",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.25,
+    "y0": -30,
+    "y1": 30
+   },
+   "grade": "emergency",
+   "fx": [
+    "snow"
+   ],
+   "sfx": [
+    {
+     "type": "rustle",
+     "at": "drifting",
+     "g": 0.6
+    }
+   ]
+  },
+  {
+   "line": "l15",
+   "bg": "ov_lobby",
+   "cam": {
+    "z0": 1.3,
+    "z1": 1.45,
+    "fy": 950
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "mara",
+     "size": "close",
+     "expr": "angry",
+     "look": [
+      0.6,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "sting",
+     "at": "screams"
+    },
+    {
+     "type": "boom",
+     "at": "slams",
+     "g": 0.6
+    }
+   ],
+   "shake": {
+    "at": "slams"
+   },
+   "fx": [
+    "flicker"
+   ],
+   "tense": true
+  },
+  {
+   "line": "l16",
+   "insert": "ov_slot",
+   "cam": {
+    "z0": 1.2,
+    "z1": 1.45
+   },
+   "grade": "emergency",
+   "sfx": [
+    {
+     "type": "rustle",
+     "at": "pulls"
+    },
+    {
+     "type": "clank",
+     "at": "gone"
+    }
+   ],
+   "fx": [
+    "flicker"
+   ],
+   "tense": true
+  },
+  {
+   "line": "l17",
+   "insert": "ov_keys",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.2
+   },
+   "grade": "emergency",
+   "sfx": [
+    {
+     "type": "clank",
+     "at": "keys",
+     "g": 0.4
+    }
+   ]
+  },
+  {
+   "line": "l18",
+   "bg": "ov_stacks",
+   "cam": {
+    "z0": 1.15,
+    "z1": 1.25,
+    "fy": 1000
+   },
+   "grade": "warm",
+   "fx": [
+    "flicker"
+   ],
+   "sfx": [
+    {
+     "type": "light",
+     "at": "lamps"
+    },
+    {
+     "type": "creak",
+     "at": "creaks"
+    }
+   ]
+  },
+  {
+   "line": "l18",
+   "at": "Julian",
+   "insert": "ov_gate",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.2
+   },
+   "grade": "warm"
+  },
+  {
+   "line": "l19",
+   "bg": "ov_doors",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.2
+   },
+   "grade": "dawn",
+   "sfx": [
+    {
+     "type": "scrape",
+     "at": "Plows",
+     "g": 0.4
+    },
+    {
+     "type": "beep",
+     "at": "click",
+     "g": 0.3
+    }
+   ],
+   "chip": {
+    "time": "6:40",
+    "ampm": "AM",
+    "line": "DAWN"
+   }
+  },
+  {
+   "line": "l20",
+   "insert": "ov_coat",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.25
+   },
+   "grade": "dawn"
+  },
+  {
+   "line": "l20",
+   "at": "checkout",
+   "insert": "ov_coat",
+   "grade": "dawn",
+   "cam": {
+    "z": 1.25
+   },
+   "card": {
+    "kind": "checkout",
+    "rows": [
+     [
+      "NOV 29 2026",
+      "Thank you. J.A."
+     ]
+    ],
+    "hi": true
+   }
+  },
+  {
+   "line": "l21",
+   "bg": "ov_lobby",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.2,
+    "fy": 1100
+   },
+   "grade": "dawn",
+   "cast": [
+    {
+     "who": "you",
+     "size": "wide",
+     "walk": [
+      380,
+      760
+     ],
+     "pose": "walk",
+     "expr": "worried",
+     "s": 0.8,
+     "y": 1700
+    }
+   ],
+   "sfx": [
+    {
+     "type": "step",
+     "at": "grab"
+    },
+    {
+     "type": "step",
+     "at": "head",
+     "g": 0.8
+    }
+   ]
+  },
+  {
+   "line": "l22",
+   "insert": "ov_slot",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.3
+   },
+   "grade": "dawn",
+   "sfx": [
+    {
+     "type": "clank",
+     "at": "clanks"
+    }
+   ],
+   "shake": {
+    "at": "clanks"
+   },
+   "tense": true
+  },
+  {
+   "line": "l23",
+   "insert": "ov_bin",
+   "grade": "dawn",
+   "cam": {
+    "z": 1.25
+   },
+   "card": {
+    "kind": "checkout",
+    "rows": [
+     [
+      "DUE TONIGHT",
+      ""
+     ]
+    ],
+    "hi": true
+   },
+   "sfx": [
+    {
+     "type": "sting",
+     "at": "blank"
+    }
+   ],
+   "tense": true
+  }
+ ],
+ "end": {
+  "title": "THE END",
+  "hook": "Overdue at the Meridian",
+  "sub": "Thanks for listening."
+ },
+ "reveal": "l23"
+}

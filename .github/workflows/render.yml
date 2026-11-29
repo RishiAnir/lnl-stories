@@ -42,7 +42,7 @@ jobs:
           else:
               for d in sorted(glob.glob('series/*/part*/')):
                   ser, part = d.split('/')[1], int(d.rstrip('/').split('part')[-1])
-                  if os.path.exists(d + 'film.js') and os.path.exists(d + 'voices/chunks/words.json') and not os.path.exists(f'renders/{ser}/part{part}.mp4') and (ser, part) not in posted:
+                  if (os.path.exists(d + 'film.js') or os.path.exists(f'series/{ser}/briefs/part{part}.json')) and os.path.exists(d + 'voices/chunks/words.json') and not os.path.exists(f'renders/{ser}/part{part}.mp4') and (ser, part) not in posted:
                       todo.append(f'{ser}/{part}')
           print('list=' + ' '.join(todo))
           PY
