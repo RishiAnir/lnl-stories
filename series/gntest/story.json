@@ -1,0 +1,7 @@
+{"title": "Graphic Novel Test", "ambience": "room", "grade": "none", "music": "piano",
+ "char_style": "graphic novel comic art, heavy black ink shadows, bold flat shapes, clean ink outlines, limited muted color palette with one red accent",
+ "style_suffix": ", graphic novel comic art background, heavy black ink shadows, bold shapes, limited muted color palette, cinematic composition, empty scene, no people, no text, no lettering",
+ "cast": {
+  "you": {"look": "a young man around twenty with messy black hair, a purple cardigan over a gray t-shirt, black headphones around his neck, dark jeans, white sneakers"},
+  "mara": {"look": "an elderly woman librarian in her sixties with a silver-gray bob haircut, round black glasses, a cream knit cardigan over a white blouse, a long brown skirt, brown shoes"}},
+ "backgrounds": {"gn_lobby": "interior of an old public library lobby at night, tall arched frosted windows, a wooden circulation desk with a green lamp, marble floor"}}

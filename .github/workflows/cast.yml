@@ -1,0 +1,34 @@
+# Draws a story's characters once in its art style and cuts them out for the engine (scripts/cast_sheets.py), then the backgrounds.
+name: cast
+run-name: "Cast sheets ${{ inputs.series }}"
+on:
+  workflow_dispatch:
+    inputs:
+      series: {description: 'Series', required: true}
+      who: {description: 'Only these cast ids (space separated, empty = all)', default: ''}
+permissions:
+  contents: write
+concurrency: gen-images
+jobs:
+  cast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q pillow numpy scipy
+      - name: draw and cut out
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: |
+          python scripts/cast_sheets.py "${{ inputs.series }}" ${{ inputs.who }}
+          python scripts/gen_bg.py "${{ inputs.series }}"
+      - name: commit
+        if: always()
+        run: |
+          git config user.name "lnl-stories bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A series/${{ inputs.series }}/assets
+          git commit -m "Cast sheets: ${{ inputs.series }}" || exit 0
+          git pull --rebase -q origin main && git push

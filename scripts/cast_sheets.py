@@ -1,0 +1,87 @@
+"""Draw every character of a story once, in the story's art style, and cut them out for the engine (needs NVIDIA_API_KEY).
+  python scripts/cast_sheets.py <series> [who ...]
+For each cast member with a "look" (a text description) in story.json:
+  1. an expression sheet (six head-and-shoulders portraits) and a body sheet (front / three quarter / side walking / back),
+     drawn by FLUX on a plain light background, so the face stays the same across the drawings of one sheet
+  2. every figure on a sheet is cut out (scripts/cutouts.py)
+  3. a vision model labels each cutout (neutral, talking, scared ... / front, side, back), so layout order doesn't matter
+Writes series/<s>/assets/cast/<who>/<label>.png and series/<s>/assets/cast/index.json {who: {label: file}}.
+Labels already present are kept; run again to fill gaps."""
+import base64, io, json, os, sys, time, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gen_bg import gen
+from cutouts import cutouts
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FACES = ['neutral', 'talking', 'scared', 'sad', 'angry', 'eyes_closed']
+BODY = ['front', 'three_quarter', 'side', 'back']
+VISION = ['meta/llama-3.2-90b-vision-instruct', 'meta/llama-3.2-11b-vision-instruct']
+
+
+def ask(img, question):
+    im = img.convert('RGBA'); bgd = Image.new('RGB', im.size, (235, 235, 235)); bgd.paste(im, mask=im.split()[3])
+    bgd.thumbnail((320, 320)); buf = io.BytesIO(); bgd.save(buf, 'JPEG', quality=80)
+    b64 = base64.b64encode(buf.getvalue()).decode()
+    for model in VISION:
+        try:
+            body = {'model': model, 'max_tokens': 20, 'temperature': 0.0,
+                    'messages': [{'role': 'user', 'content': f'{question} <img src="data:image/jpeg;base64,{b64}" />'}]}
+            req = urllib.request.Request('https://integrate.api.nvidia.com/v1/chat/completions', data=json.dumps(body).encode(),
+                                         headers={'Authorization': 'Bearer ' + os.environ['NVIDIA_API_KEY'], 'Content-Type': 'application/json', 'Accept': 'application/json'})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return json.load(r)['choices'][0]['message']['content'].strip().lower()
+        except Exception as e:
+            print('   vision', model, 'failed:', str(e)[:160]); time.sleep(3)
+    return ''
+
+
+def pick(answer, labels):
+    a = answer.replace(' ', '_').replace('-', '_')
+    for l in sorted(labels, key=len, reverse=True):
+        if l in a: return l
+    if 'closed' in a: return 'eyes_closed'
+    if 'fright' in a or 'terrif' in a or 'afraid' in a or 'fear' in a: return 'scared'
+    return None
+
+
+def main(series, only=None):
+    d = os.path.join(ROOT, 'series', series); st = json.load(open(os.path.join(d, 'story.json')))
+    style = st.get('char_style', 'graphic novel comic art, heavy black ink shadows, bold flat shapes, clean ink outlines, limited muted color palette')
+    out = os.path.join(d, 'assets', 'cast'); os.makedirs(out, exist_ok=True)
+    ip = os.path.join(out, 'index.json'); index = json.load(open(ip)) if os.path.exists(ip) else {}
+    for who, spec in st['cast'].items():
+        if only and who not in only: continue
+        look = spec.get('look')
+        if not look: print(f'{who}: no "look", skipped'); continue
+        have = index.setdefault(who, {})
+        os.makedirs(os.path.join(out, who), exist_ok=True)
+        jobs = [('faces', FACES, f'character expression sheet of one character, {look}, six separate head and shoulders portraits in two rows of three with wide empty space between them: '
+                                  'calm neutral face, talking with mouth open, terrified with wide eyes and open mouth, sad with teary eyes, angry frowning, eyes closed. '
+                                  f'The same face, hair and clothes in every portrait. Plain flat white background, nothing else in the picture, {style}', 1344, 896),
+                ('body', BODY, f'character turnaround sheet of one character, {look}, four separate full body views side by side with wide empty space between them: '
+                               'front view standing, three quarter view standing, side view walking to the right, back view. '
+                               f'The same character, face, hair and clothes in every view. Plain flat white background, no floor, no shadows, nothing else in the picture, {style}', 1344, 768)]
+        for name, labels, prompt, w, h in jobs:
+            if all(l in have for l in labels): continue
+            for attempt in range(3):
+                print(f'{who}: drawing the {name} sheet (attempt {attempt + 1})')
+                data = gen(prompt, w=w, h=h)
+                if not data: continue
+                sheet = os.path.join(out, who, f'_{name}_sheet{attempt}.jpg'); open(sheet, 'wb').write(data)
+                for k, (img, box) in enumerate(cutouts(sheet)):
+                    q = ('This is a cutout from a character sheet. Answer with exactly one word from this list that best describes the face: '
+                         + ', '.join(labels) + ". If there is no face, answer none.") if name == 'faces' else \
+                        ('This is a cutout from a character turnaround sheet. Answer with exactly one word from this list for the view of the body: '
+                         + ', '.join(labels) + ". If it is not a full body, answer none.")
+                    lab = pick(ask(img, q), labels)
+                    print(f'   cutout {k}: {lab}')
+                    if lab and lab not in have:
+                        fn = f'{lab}.png'; img.save(os.path.join(out, who, fn)); have[lab] = fn
+                if all(l in have for l in labels): break
+        json.dump(index, open(ip, 'w'), indent=1)
+        print(f'{who}: {sorted(have)}')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1], sys.argv[2:] or None)

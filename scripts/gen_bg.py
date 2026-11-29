@@ -6,8 +6,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEY = os.environ.get('NVIDIA_API_KEY', '')
 HDR = {'Authorization': 'Bearer ' + KEY, 'Accept': 'application/json'}
 
-def gen(prompt, model='flux.1-schnell'):
-    body = {'prompt': prompt, 'width': 768, 'height': 1344, 'steps': 4}
+def gen(prompt, model='flux.1-schnell', w=768, h=1344):
+    body = {'prompt': prompt, 'width': w, 'height': h, 'steps': 4}
     req = urllib.request.Request(f'https://ai.api.nvidia.com/v1/genai/black-forest-labs/{model}', data=json.dumps(body).encode(), headers=dict(HDR, **{'Content-Type': 'application/json'}))
     for attempt in range(3):
         try:
