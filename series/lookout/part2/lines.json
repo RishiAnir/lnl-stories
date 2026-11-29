@@ -1,0 +1,203 @@
+{
+ "voice": "chatterbox",
+ "exaggeration": 0.5,
+ "cfg": 0.5,
+ "lead": 0.8,
+ "pause": 0.2,
+ "scenePause": 0.4,
+ "chunks": [
+  [
+   "l00"
+  ],
+  [
+   "l01"
+  ],
+  [
+   "l02"
+  ],
+  [
+   "l03"
+  ],
+  [
+   "l04"
+  ],
+  [
+   "l05"
+  ],
+  [
+   "l06"
+  ],
+  [
+   "l07"
+  ],
+  [
+   "l08"
+  ],
+  [
+   "l09"
+  ],
+  [
+   "l10"
+  ],
+  [
+   "l11"
+  ],
+  [
+   "l12"
+  ],
+  [
+   "l13"
+  ],
+  [
+   "l14"
+  ],
+  [
+   "l15"
+  ],
+  [
+   "l16"
+  ],
+  [
+   "l17"
+  ],
+  [
+   "l18"
+  ],
+  [
+   "l19"
+  ],
+  [
+   "l20"
+  ],
+  [
+   "l21"
+  ],
+  [
+   "l22"
+  ]
+ ],
+ "lines": [
+  {
+   "id": "l00",
+   "spoken": "You answered a voice on a fire tower radio, and now something is waiting under your floor.",
+   "caption": "You answered a voice on",
+   "scene": true,
+   "hold": 0.6
+  },
+  {
+   "id": "l01",
+   "spoken": "The knocking stops. The trapdoor is the only way into the cabin, and it doesn't have a lock.",
+   "caption": "doesn't have **a lock**",
+   "scene": true
+  },
+  {
+   "id": "l02",
+   "spoken": "You drag the old footlocker over the trapdoor and sit on top of it. Your hands won't stop shaking.",
+   "caption": "**sit on top** of it"
+  },
+  {
+   "id": "l03",
+   "spoken": "The radio clicks. \"Pine Ridge, this is Hank. You still there, kid?\"",
+   "caption": "**You still there**"
+  },
+  {
+   "id": "l04",
+   "spoken": "\"Something's under the trapdoor,\" you whisper. \"You told me not to answer him. Who is he?\"",
+   "caption": "**Who is he?**"
+  },
+  {
+   "id": "l05",
+   "spoken": "Static. Then Hank says, \"Kid, my radio's been off for twenty minutes. I never told you that.\"",
+   "caption": "**I never told you that**",
+   "hold": 1.0
+  },
+  {
+   "id": "l06",
+   "spoken": "You stare at the radio. If Hank didn't warn you, then who did?",
+   "caption": "**who did?**"
+  },
+  {
+   "id": "l07",
+   "spoken": "Across the valley, the flashlight on the east ridge flashes three times.",
+   "caption": "flashes **three times**"
+  },
+  {
+   "id": "l08",
+   "spoken": "A new voice crackles in, low and out of breath. \"That was me. My name's Elias. I was the lookout before you.\"",
+   "caption": "**My name's Elias**"
+  },
+  {
+   "id": "l09",
+   "spoken": "\"Hank said you quit,\" you say. Elias laughs without any humor in it. \"I ran. There's a difference.\"",
+   "caption": "**I ran**"
+  },
+  {
+   "id": "l10",
+   "spoken": "\"Listen to me,\" Elias says. \"It can't open that door by itself. It needs you to open it. That's why it talks.\"",
+   "caption": "**It needs you** to open it"
+  },
+  {
+   "id": "l11",
+   "spoken": "Right under your feet, the calm voice speaks again. \"Elias is lying to you.\"",
+   "caption": "**Elias is lying**"
+  },
+  {
+   "id": "l12",
+   "spoken": "\"He left you up here alone,\" it says. \"I'm the one keeping you company.\"",
+   "caption": "**keeping you company**"
+  },
+  {
+   "id": "l13",
+   "spoken": "Then the voice changes. It sounds exactly like Hank. \"Kid, it's me. I drove up. Open the hatch, it's freezing out here.\"",
+   "caption": "It sounds **exactly like Hank**"
+  },
+  {
+   "id": "l14",
+   "spoken": "You grab the radio. \"Hank, where are you right now?\"",
+   "caption": "**where are you** right now"
+  },
+  {
+   "id": "l15",
+   "spoken": "Hank answers over the radio, half asleep. \"Home. In town. Why?\"",
+   "caption": "**Home. In town**",
+   "hold": 0.8
+  },
+  {
+   "id": "l16",
+   "spoken": "Under the floor, the Hank voice keeps going. \"Come on, kid. Open up.\"",
+   "caption": "**Open up**"
+  },
+  {
+   "id": "l17",
+   "spoken": "\"Don't,\" Elias says. \"Whatever it sounds like, don't open it until the sun comes up.\"",
+   "caption": "**until the sun comes up**"
+  },
+  {
+   "id": "l18",
+   "spoken": "You check your phone. It's nine forty, and sunrise is nine hours away.",
+   "caption": "sunrise is **nine hours away**"
+  },
+  {
+   "id": "l19",
+   "spoken": "The voice goes quiet. Slow footsteps creak back down the tower stairs, all the way to the ground.",
+   "caption": "footsteps **back down**"
+  },
+  {
+   "id": "l20",
+   "spoken": "You let out the breath you were holding. Maybe it gave up.",
+   "caption": "**Maybe it gave up**"
+  },
+  {
+   "id": "l21",
+   "spoken": "Then something taps on the glass behind you.",
+   "caption": "taps on **the glass**",
+   "hold": 1.0
+  },
+  {
+   "id": "l22",
+   "spoken": "Three slow knocks on the window, sixty feet above the ground.",
+   "caption": "**sixty feet** above the ground",
+   "hold": 1.2
+  }
+ ]
+}
