@@ -1,0 +1,16 @@
+{
+ "you": {
+  "scared": "scared.png",
+  "neutral": "neutral.png",
+  "sad": "sad.png",
+  "front": "front.png",
+  "side": "side.png",
+  "three_quarter": "three_quarter.png"
+ },
+ "mara": {
+  "neutral": "neutral.png",
+  "front": "front.png",
+  "three_quarter": "three_quarter.png",
+  "side": "side.png"
+ }
+}
