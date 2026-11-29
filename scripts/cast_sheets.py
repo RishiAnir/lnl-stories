@@ -32,15 +32,20 @@ def vision_models():
     return VISION
 
 
-def ask(img, question):
+def _b64(img):
     im = img.convert('RGBA'); bgd = Image.new('RGB', im.size, (235, 235, 235)); bgd.paste(im, mask=im.split()[3])
     bgd.thumbnail((320, 320)); buf = io.BytesIO(); bgd.save(buf, 'JPEG', quality=80)
-    b64 = base64.b64encode(buf.getvalue()).decode()
+    return base64.b64encode(buf.getvalue()).decode()
+
+
+def ask(img, question, ref=None):
+    b64 = _b64(img)
+    imgs = ([{'type': 'image_url', 'image_url': {'url': f'data:image/jpeg;base64,{_b64(ref)}'}}] if ref is not None else []) + [{'type': 'image_url', 'image_url': {'url': f'data:image/jpeg;base64,{b64}'}}]
     global WORKING
     for model in ([WORKING] if WORKING else ['nvidia/nemotron-3.5-super-vl-120b-a12b', 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning', 'moonshotai/kimi-k3.1-pro']):
         try:
             body = {'model': model, 'max_tokens': 1500, 'temperature': 0.2, 'chat_template_kwargs': {'enable_thinking': False},
-                    'messages': [{'role': 'user', 'content': [{'type': 'text', 'text': question}, {'type': 'image_url', 'image_url': {'url': f'data:image/jpeg;base64,{b64}'}}]}]}
+                    'messages': [{'role': 'user', 'content': [{'type': 'text', 'text': question}] + imgs}]}
             req = urllib.request.Request('https://integrate.api.nvidia.com/v1/chat/completions', data=json.dumps(body).encode(),
                                          headers={'Authorization': 'Bearer ' + os.environ['NVIDIA_API_KEY'], 'Content-Type': 'application/json', 'Accept': 'application/json'})
             with urllib.request.urlopen(req, timeout=90) as r:
@@ -72,15 +77,17 @@ def main(series, only=None):
         if not look: print(f'{who}: no "look", skipped'); continue
         have = index.setdefault(who, {})
         os.makedirs(os.path.join(out, who), exist_ok=True)
-        jobs = [('faces', FACES, f'character expression sheet of one character, {look}, six separate bust portraits, each showing the head, neck, shoulders and upper chest, cut off at the middle of the chest, no legs, no feet, in two rows of three with wide empty space between them: '
+        jobs = [('faces_placeholder', [], '', 0, 0), ('faces', FACES, f'character expression sheet of one character, {look}, six separate bust portraits, each showing the head, neck, shoulders and upper chest, cut off at the middle of the chest, no legs, no feet, in two rows of three with wide empty space between them: '
                                   'calm neutral face, talking with mouth open, terrified with wide eyes and open mouth, sad with teary eyes, angry frowning, eyes closed. '
                                   f'The same face, hair and clothes in every portrait. Plain flat white background, nothing else in the picture, {style}', 1344, 896),
                 ('body', BODY, f'character turnaround sheet of one character, {look}, four separate full body views side by side with wide empty space between them: '
                                'front view standing, three quarter view standing, side view walking to the right, back view. '
                                f'The same character, face, hair and clothes in every view. Plain flat white background, no floor, no shadows, nothing else in the picture, {style}', 1344, 768)]
+        jobs = [jobs[2], jobs[1]]   # body first: its front view is the reference every portrait is checked against
         for name, labels, prompt, w, h in jobs:
             if all(l in have for l in labels): continue
-            for attempt in range(3):
+            ref = Image.open(os.path.join(out, who, have['front'])) if name == 'faces' and 'front' in have else None
+            for attempt in range(4 if name == 'faces' else 3):
                 print(f'{who}: drawing the {name} sheet (attempt {attempt + 1})')
                 data = gen(prompt, w=w, h=h)
                 if not data: continue
@@ -98,7 +105,9 @@ def main(series, only=None):
                          + ', '.join(labels) + ". If there is no face, answer none. Then a second word: one if it shows exactly one person, many if more than one person. Then a third word: bust if the shoulders and chest are visible, head if only the head and neck are shown.") if name == 'faces' else \
                         ('This is a cutout from a character turnaround sheet. Answer with exactly one word from this list for the view of the body: '
                          + ', '.join(labels) + ". If it is not a full body, answer none. Then add a second word: one if it shows exactly one complete person from head to feet, many if it shows more than one person, partial if any part is cut off.")
-                    ans = ask(img, q); lab = pick(ans, labels)
+                    if ref is not None: q = 'The first image is the reference character. ' + q.replace('This is a cutout', 'The second image is a cutout') + ' Then a fourth word: same if the second image is clearly the same character as the reference (same face, hair, glasses and clothes) and faces the viewer, different otherwise.'
+                    ans = ask(img, q, ref); lab = pick(ans, labels)
+                    if ref is not None and 'same' not in ans: lab = None
                     if 'many' in ans or 'partial' in ans or (name == 'faces' and 'bust' not in ans): lab = None
                     print(f'   cutout {k}: {lab}  ({ans[:40]!r})')
                     if lab and lab not in have:
