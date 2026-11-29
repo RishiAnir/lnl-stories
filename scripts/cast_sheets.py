@@ -37,7 +37,7 @@ def ask(img, question):
     for model in vision_models()[:4]:
         try:
             body = {'model': model, 'max_tokens': 20, 'temperature': 0.0,
-                    'messages': [{'role': 'user', 'content': f'{question} <img src="data:image/jpeg;base64,{b64}" />'}]}
+                    'messages': [{'role': 'user', 'content': [{'type': 'text', 'text': question}, {'type': 'image_url', 'image_url': {'url': f'data:image/jpeg;base64,{b64}'}}]}]}
             req = urllib.request.Request('https://integrate.api.nvidia.com/v1/chat/completions', data=json.dumps(body).encode(),
                                          headers={'Authorization': 'Bearer ' + os.environ['NVIDIA_API_KEY'], 'Content-Type': 'application/json', 'Accept': 'application/json'})
             with urllib.request.urlopen(req, timeout=120) as r:
@@ -85,8 +85,8 @@ def main(series, only=None):
                          + ', '.join(labels) + ". If there is no face, answer none.") if name == 'faces' else \
                         ('This is a cutout from a character turnaround sheet. Answer with exactly one word from this list for the view of the body: '
                          + ', '.join(labels) + ". If it is not a full body, answer none.")
-                    lab = pick(ask(img, q), labels)
-                    print(f'   cutout {k}: {lab}')
+                    ans = ask(img, q); lab = pick(ans, labels)
+                    print(f'   cutout {k}: {lab}  ({ans[:40]!r})')
                     if lab and lab not in have:
                         fn = f'{lab}.png'; img.save(os.path.join(out, who, fn)); have[lab] = fn
                 if all(l in have for l in labels): break
