@@ -87,13 +87,48 @@ const POSE = {
   reach: { armR: [1.3, 0.3] }, cover: { armL: [-0.2, -2.3], armR: [-0.2, -2.3] }, knock: { armR: [1.5, -1.0] },
 };
 function tears(c, f, t) { if (!f) return; for (const s of [-1, 1]) { const x = f.x + s * 0.36 * f.r, y0 = f.y + 0.2 * f.r; c.save(); c.fillStyle = 'rgba(190,220,255,0.75)'; c.beginPath(); c.ellipse(x, y0 + 0.18 * f.r, 0.05 * f.r, 0.2 * f.r, 0, 0, 7); c.fill(); const d = (t * 0.8 + (s > 0 ? 0.5 : 0)) % 1; c.beginPath(); c.ellipse(x + 2, y0 + (0.3 + d * 0.5) * f.r, 0.045 * f.r, 0.06 * f.r, 0, 0, 7); c.fill(); c.restore(); } }
-function creepFace(c, f, k = 1, grin = 1) {
+function creepFace(c, f, k = 1, grin = 1, t = 0) {   // a face that has stopped being a face: grey skin, sunken sockets, pinprick eyes, a too-wide grin full of teeth
   if (!f || k <= 0) return;
-  const r = f.r, ey = f.y + 0.05 * r;
+  const r = f.r, ey = f.y + 0.04 * r, tw = Math.sin(t * 23) * Math.sin(t * 3.1) * 0.012 * r;   // a small twitch now and then
   c.save(); c.globalAlpha = clamp(k);
-  for (const sx of [-1, 1]) { const ex = f.x + sx * 0.36 * r; c.fillStyle = '#020306'; c.beginPath(); c.ellipse(ex, ey, 0.16 * r, 0.2 * r, 0, 0, 7); c.fill(); c.fillStyle = '#F4F6FF'; c.beginPath(); c.arc(ex, ey - 0.03 * r, 0.035 * r, 0, 7); c.fill(); }
-  const wd = lerp(0.35, 1.1, grin) * r, top = f.y + 0.3 * r, bot = f.y + lerp(0.5, 0.8, grin) * r;
-  c.beginPath(); c.moveTo(f.x - wd, f.y + 0.12 * r); c.quadraticCurveTo(f.x, top + 0.34 * r, f.x + wd, f.y + 0.12 * r); c.quadraticCurveTo(f.x, bot + 0.22 * r, f.x - wd, f.y + 0.12 * r); c.closePath(); c.fillStyle = '#0A0508'; c.fill();
+  // pallor and shadow pooled under the brow, painted only onto the figure
+  c.globalCompositeOperation = 'source-atop';
+  let g = c.createRadialGradient(f.x, f.y, 0.1 * r, f.x, f.y, 1.25 * r); g.addColorStop(0, 'rgba(150,160,150,0.35)'); g.addColorStop(1, 'rgba(20,24,22,0.55)'); c.fillStyle = g; c.fillRect(f.x - 1.4 * r, f.y - 1.4 * r, 2.8 * r, 2.8 * r);
+  for (const sx of [-1, 1]) {   // the sockets: soft and deep, darker toward the nose
+    const ex = f.x + sx * 0.36 * r; g = c.createRadialGradient(ex - sx * 0.04 * r, ey, 0, ex, ey, 0.34 * r);
+    g.addColorStop(0, 'rgba(4,3,6,0.98)'); g.addColorStop(0.45, 'rgba(10,6,10,0.85)'); g.addColorStop(1, 'rgba(20,10,16,0)');
+    c.fillStyle = g; c.beginPath(); c.ellipse(ex, ey, 0.34 * r, 0.3 * r, sx * 0.25, 0, 7); c.fill();
+    c.fillStyle = 'rgba(4,3,6,0.97)'; c.beginPath(); c.ellipse(ex, ey, 0.19 * r, 0.17 * r, sx * 0.25, 0, 7); c.fill();
+  }
+  c.globalCompositeOperation = 'source-over';
+  for (const sx of [-1, 1]) {   // pinprick eyes, slightly different sizes, a cold glint
+    const ex = f.x + sx * 0.36 * r + tw, pr = (sx < 0 ? 0.03 : 0.024) * r;
+    g = c.createRadialGradient(ex, ey, 0, ex, ey, pr * 4); g.addColorStop(0, 'rgba(230,235,220,0.5)'); g.addColorStop(1, 'rgba(230,235,220,0)');
+    c.fillStyle = g; c.beginPath(); c.arc(ex, ey, pr * 4, 0, 7); c.fill();
+    c.fillStyle = '#EEF0E4'; c.beginPath(); c.arc(ex, ey, pr, 0, 7); c.fill();
+  }
+  // the grin: corners pulled up past the cheeks, a wide crescent of gums and narrow uneven teeth
+  const wd = lerp(0.45, 0.95, grin) * r, cy = f.my ?? f.y + 0.3 * r, up = lerp(0.04, 0.2, grin) * r;
+  const L = [f.x - wd, cy - up], R = [f.x + wd + tw, cy - up], bU = lerp(0.12, 0.2, grin) * r, bL = lerp(0.2, 0.5, grin) * r;
+  const curve = (b, u) => [lerp(L[0], R[0], u), lerp(L[1], R[1], u) + b * (1 - (2 * u - 1) ** 2)];
+  const lip = () => { c.beginPath(); for (let i = 0; i <= 24; i++) c.lineTo(...curve(bU, i / 24)); for (let i = 24; i >= 0; i--) c.lineTo(...curve(bL, i / 24)); c.closePath(); };
+  c.save(); lip(); c.shadowColor = 'rgba(0,0,0,0.7)'; c.shadowBlur = 0.08 * r; c.fillStyle = '#0E0406'; c.fill(); c.restore();
+  c.save(); lip(); c.clip();
+  c.fillStyle = '#5E1C20'; c.beginPath(); for (let i = 0; i <= 24; i++) c.lineTo(...curve(bU, i / 24)); for (let i = 24; i >= 0; i--) c.lineTo(...curve(bU + 0.07 * r, i / 24)); c.fill();   // upper gum
+  c.beginPath(); for (let i = 0; i <= 24; i++) c.lineTo(...curve(bL - 0.05 * r, i / 24)); for (let i = 24; i >= 0; i--) c.lineTo(...curve(bL, i / 24)); c.fill();   // lower gum
+  const n = Math.round(lerp(10, 18, grin));
+  for (let i = 0; i < n; i++) {   // upper teeth hang down, lower teeth push up, shorter toward the corners
+    const u0 = (i + 0.1) / n, u1 = (i + 0.9) / n, um = (u0 + u1) / 2, e = 1 - (2 * um - 1) ** 2, gap = bL - bU;
+    const hU = (0.3 + 0.08 * Math.sin(i * 7.3)) * gap * (0.3 + 0.7 * e) + 0.03 * r, hL = (0.22 + 0.06 * Math.cos(i * 5.1)) * gap * (0.3 + 0.7 * e) + 0.02 * r;
+    const [ax, ay] = curve(bU + 0.05 * r, u0), [bx, by] = curve(bU + 0.05 * r, u1), mx = (ax + bx) / 2, w = (bx - ax);
+    let g2 = c.createLinearGradient(0, ay, 0, ay + hU); g2.addColorStop(0, '#D6CFB4'); g2.addColorStop(1, '#9E9378');
+    c.fillStyle = g2; c.beginPath(); c.moveTo(ax, ay - 0.02 * r); c.lineTo(bx, by - 0.02 * r); c.lineTo(mx + w * 0.22, (ay + by) / 2 + hU); c.lineTo(mx - w * 0.22, (ay + by) / 2 + hU); c.closePath(); c.fill();
+    const [cx_, cy_] = curve(bL - 0.04 * r, u0), [dx, dy] = curve(bL - 0.04 * r, u1);
+    c.fillStyle = '#958B70'; c.beginPath(); c.moveTo(cx_, cy_ + 0.02 * r); c.lineTo(dx, dy + 0.02 * r); c.lineTo(mx + w * 0.22, (cy_ + dy) / 2 - hL); c.lineTo(mx - w * 0.22, (cy_ + dy) / 2 - hL); c.closePath(); c.fill();
+  }
+  c.restore();
+  c.strokeStyle = 'rgba(8,4,6,0.9)'; c.lineWidth = 0.03 * r; c.lineJoin = 'round'; c.lineCap = 'round'; lip(); c.stroke();
+  for (const [px, py, sx] of [[...L, -1], [...R, 1]]) { c.beginPath(); c.moveTo(px, py); c.quadraticCurveTo(px + sx * 0.08 * r, py - 0.12 * r, px + sx * 0.02 * r, py - 0.26 * r); c.lineWidth = 0.018 * r; c.strokeStyle = 'rgba(8,4,6,0.6)'; c.stroke(); }   // cheek creases from the stretched corners
   c.restore();
 }
 let _cv = null;
@@ -165,12 +200,17 @@ function drawSprite(c, m, t, k, sh, tint) {
   }
   if (typeof FP !== 'undefined' && FP) {   // blinks and lip flaps painted over the drawn face
     const X = v => (v - ax) * w, Y = v => (v - ay) * h;
-    if (FP.blink > 0.3) for (const e of FP.P.eyes) {
+    if (m.expr === 'creep') {   // the thing wearing their face: paint the drawn mouth out, then the sunken eyes and the grin over it
+      const E0 = FP.P.eyes[0], E1 = FP.P.eyes[1], ex0 = X((E0[0] + E0[2]) / 2), ex1 = X((E1[0] + E1[2]) / 2), eyY = Y((E0[1] + E0[3] + E1[1] + E1[3]) / 4);
+      const r = Math.abs(ex1 - ex0) / 0.72, mth = FP.P.mouth;
+      const dist = Math.abs(ex1 - ex0), my = Math.max(mth ? Y((mth[1] + mth[3]) / 2) : 0, eyY + 0.72 * dist) - 0.06 * r;   // the grin sits over the drawn mouth and swallows it
+      creepFace(o, { x: (ex0 + ex1) / 2, y: eyY - 0.04 * r, r, my }, 1, m.grin ?? ss(k), t);
+    } else if (FP.blink > 0.3) for (const e of FP.P.eyes) {
       const cx = X((e[0] + e[2]) / 2), cy = Y((e[1] + e[3]) / 2), rx = (e[2] - e[0]) * w * 0.62, ry = (e[3] - e[1]) * h * 0.75;
       o.beginPath(); o.ellipse(cx, cy, rx, ry, 0, 0, 7); o.fillStyle = FP.P.skin || '#E8C4A6'; o.fill();
       o.beginPath(); o.moveTo(cx - rx * 0.95, cy); o.quadraticCurveTo(cx, cy + ry * 0.55, cx + rx * 0.95, cy); o.lineWidth = Math.max(3, ry * 0.22); o.strokeStyle = '#1E1418'; o.lineCap = 'round'; o.stroke();
     }
-    if (FP.talk > 0) {
+    if (FP.talk > 0 && m.expr !== 'creep') {
       const mth = FP.P.mouth, cx = X((mth[0] + mth[2]) / 2), cy = Y((mth[1] + mth[3]) / 2), rx = (mth[2] - mth[0]) * w * 0.36, ry = (mth[3] - mth[1]) * h * 0.65 * FP.talk;
       o.beginPath(); o.ellipse(cx, cy + ry * 0.2, rx, Math.max(2, ry), 0, 0, 7); o.fillStyle = '#3A1418'; o.fill(); o.lineWidth = Math.max(2, rx * 0.08); o.strokeStyle = '#1E1014'; o.stroke();
       o.beginPath(); o.ellipse(cx, cy + ry * 0.2 + ry * 0.55, rx * 0.55, ry * 0.3, 0, 0, 7); o.fillStyle = '#A04050'; o.fill();
@@ -216,7 +256,7 @@ function drawMember(c, m, t, k, sh, tint) {
   const o = _cv.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, W, H); o.setTransform(c.getTransform());
   const n0 = SO.FACES.length; SO.person(o, S, pose); const f = SO.FACES[SO.FACES.length - 1];
   if (e.tears && f) tears(o, f, t);
-  if (e.creep && f) { creepFace(o, f, 1, m.grin ?? ss(k)); f.k = 0; }
+  if (e.creep && f) { creepFace(o, f, 1, m.grin ?? ss(k), t); f.k = 0; }
   if (SO.FACES.length > n0 && f && f.k) f.k *= m.glow ?? 1;
   o.setTransform(1, 0, 0, 1, 0, 0);
   if (tint) { o.globalCompositeOperation = 'source-atop'; o.globalAlpha = sh.tintK ?? 0.22; o.fillStyle = tint; o.fillRect(0, 0, W, H); o.globalAlpha = 1; o.globalCompositeOperation = 'source-over'; }
@@ -358,7 +398,7 @@ export async function init(ctx, q = new URLSearchParams()) {
     if (sh.tense) ev.push({ t: sh.t0, t1: sh.t1, type: 'tense' });
   }
   if (plan.reveal) ev.push({ t: L0(plan.reveal), type: 'reveal' });
-  ev.push({ t: endT, type: 'silence' }, { t: endT + 0.7, type: 'hit' });
+  ev.push({ t: endT, type: 'silence' }, { t: endT + 0.7, type: 'hit', final: /THE END/i.test(TEXT.end[0]) });
   window.EV = ev.sort((a, b) => a.t - b.t);
   window.CUES = IDS.map(id => ({ t0: L0(id), t1: L1(id) + 0.2, text: LINES[id].spoken }));
   const partLabel = plan.label || `PART ${part}`;

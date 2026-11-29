@@ -193,7 +193,33 @@ for e_ in [e for e in EV if e['type'] == 'clank']: place(fx, clank(), e_['t'], 0
 for e_ in [e for e in EV if e['type'] == 'beep']: place(fx, beep(), e_['t'], 0.4 * e_.get('g', 1))
 for e_ in [e for e in EV if e['type'] == 'static']: place(fx, static(e_.get('t1', e_['t'] + 1.2) - e_['t']), e_['t'], 0.4 * e_.get('g', 1))
 for e_ in [e for e in EV if e['type'] == 'scrape']: place(fx, scrape(), e_['t'], 0.5 * e_.get('g', 1), e_.get('pan', 0))
-place(fx, hit(), hitT, 0.32)
+# ---------------- the end-card jingle: an unresolved music-box sting for cliffhangers, a slow closing cadence for the final part ----------------
+from score import musicbox, felt, midi, reverb
+def jingle(final):
+    d = 4.6; Nj = int(d * SR); J = np.zeros((Nj, 2))
+    def put_(x, t0, g=1.0, pan=0.0):
+        i = int(t0 * SR); x = x[: Nj - i]
+        J[i:i + len(x), 0] += x * g * np.sqrt(0.5 * (1 - pan)); J[i:i + len(x), 1] += x * g * np.sqrt(0.5 * (1 + pan))
+    tt_ = np.arange(Nj) / SR
+    if not final:   # cliffhanger: a falling minor phrase that stops on the tritone, a detuned bell, a breath of reversed air
+        for k_, (t0, n) in enumerate([(0.0, 81), (0.28, 77), (0.56, 74), (0.84, 73), (1.4, 68)]):
+            put_(musicbox(midi(n), SR, d=2.6, vel=0.9), t0, 1.0, 0.3 * np.sin(k_))
+            put_(musicbox(midi(n) * 1.012, SR, d=2.6, vel=0.35), t0 + 0.02, 1.0, -0.3)
+        sw = lp(noise(1.2), 2500) * np.linspace(0, 1, int(1.2 * SR)) ** 3 * 0.25
+        put_(sw, 0.2, 1.0)
+        bell = sum(np.sin(2 * np.pi * f * tt_) * a for f, a in ((midi(44), 0.6), (midi(44) * 2.76, 0.25), (midi(44) * 5.4, 0.12))) * np.exp(-np.clip(tt_ - 1.4, 0, None) / 1.4) * (tt_ >= 1.4)
+        J += np.stack([bell, bell], 1) * 0.25
+    else:           # final part: a slow minor cadence that resolves low, then one deep bell and a music box note left hanging
+        for t0, ch in [(0.0, [57, 60, 64]), (0.9, [53, 57, 60]), (1.8, [52, 56, 59]), (2.7, [45, 52, 57])]:
+            for k_, n in enumerate(ch): put_(felt(midi(n), SR, 3.4, 0.7), t0 + 0.03 * k_, 0.9, 0.2 * (k_ - 1))
+        put_(musicbox(midi(81), SR, d=2.4, vel=0.6), 3.3, 0.8, 0.3)
+        bell = sum(np.sin(2 * np.pi * f * tt_) * a for f, a in ((midi(33), 0.7), (midi(33) * 2.0, 0.3), (midi(33) * 3.01, 0.15))) * np.exp(-np.clip(tt_ - 2.7, 0, None) / 1.8) * (tt_ >= 2.7)
+        J += np.stack([bell, bell], 1) * 0.3
+    J = reverb(J, SR, secs=3.0, mix=0.4)
+    return J / (np.abs(J).max() or 1) * 0.6
+_he = [e for e in EV if e['type'] == 'hit'][0]
+place(fx, hit() * 0.6, hitT, 0.25)
+place(fx, jingle(bool(_he.get('final'))), hitT + 0.15, 1.6)
 gate = envelope([(0, 1), (silT - 0.02, 1), (silT, 0), (hitT - 0.01, 0), (hitT, 1)])
 
 # ---------------- sum ----------------
