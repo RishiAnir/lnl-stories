@@ -81,12 +81,12 @@ jobs:
           done
           echo "OK=$ok" >> $GITHUB_ENV
       - name: commit
-        if: env.OK != ''
+        if: always() && steps.todo.outputs.list != ''
         run: |
           git config user.name "lnl-stories bot"
           git config user.email "actions@users.noreply.github.com"
           git add -A renders previews series/*/part*/events.json series/*/part*/subtitles_en.srt series/*/assets/bg
-          git commit -m "Rendered:$OK" || exit 0
+          git commit -m "Rendered:${OK:- nothing (backgrounds saved)}" || exit 0
           git pull --rebase --autostash -q origin main && git push
       - name: send to Buffer
         if: env.OK != '' && (github.event_name != 'workflow_dispatch' || inputs.post)
