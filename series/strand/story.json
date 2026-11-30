@@ -1,0 +1,34 @@
+{
+ "title": "Final Cut at the Strand",
+ "ambience": "room",
+ "grade": "warm",
+ "music": "piano",
+ "cast": {
+  "you": {
+   "look": "early 20s, lean build, messy dark hair, wearing a faded charcoal band tee with peeled logo, a forest green flannel shirt tied at the waist, dark blue jeans, scuffed black lace-up boots, a headlamp strapped to left wrist like a watch, permanent grease stain on right thumb"
+  },
+  "doris": {
+   "look": "late 50s, medium build, short permed gray hair, wearing a boxy mustard yellow polyester blazer with shoulder pads, a cream blouse, beige slacks, low beige heels, clip-on pearl earrings, nails painted popcorn-butter yellow",
+   "name": "Doris"
+  },
+  "eli": {
+   "look": "early 50s, tall, gaunt, graying hair brushed back, wearing a navy blue peacoat with collar turned up, a dark gray sweater, black trousers, black leather oxford shoes, a single black leather glove stitched to left sleeve",
+   "name": "Eli"
+  }
+ },
+ "backgrounds": {
+  "fc_booth": "Projection booth with twin Century projectors on a platter system, a wall of monitors showing auditorium feeds, port glass looking down on the auditorium, a splicing block on the wall, a rewinder, a grease pencil on a string. Warm tungsten light from overhead fixtures, amber glow on metal surfaces.",
+  "fc_auditorium": "Raked auditorium with torn velvet seats, screen masked for scope format, red exit signs glowing, aisle lights on dimmers, Row J center seat distinct. Dim blood-red house lights, shadows pooling in the rows.",
+  "fc_lobby": "Concession counter with burnt popcorn residue under glass, poster frames holding faded action movie posters, ticket podium with brass rail, front doors chained shut from inside. Sickly sodium light from overhead fixtures, yellowed walls.",
+  "fc_hallway": "Corridor with numbered theater doors, restroom signs with arrows, emergency exit with crash bar, fire extinguisher in a red cabinet. Flickering fluorescent tubes, pale greenish light on concrete floor.",
+  "fc_filmroom": "Metal shelves stacked with film cans labeled in grease pencil, a splicing table with cement and tape, leader bins, incoming and outgoing racks. Cool white fluorescent light, dust motes drifting.",
+  "fc_cigaretteburn": "Extreme close-up of a film frame, the cue dot in the upper right corner appears as a human eye, grainy emulsion scratches, the dot seems to blink. Cold white light from the projector beam.",
+  "fc_platter": "Film feeding from a horizontal platter through the brain mechanism, sprockets catching perforations, tension rollers guiding the strip. Mechanical steel gleam, subtle motion blur.",
+  "fc_monitor": "CCTV monitor showing a fixed angle of Row J center seat, empty seat then a silhouette, green phosphor timecode in the corner. Dim green glow in a dark booth.",
+  "fc_can": "Unlabeled metal film can with white gaffer tape around the seam, a handwritten mark in marker, dented lid. Industrial gray, sitting on a shelf.",
+  "fc_doors": "Front entrance doors chained together with a heavy padlock, plow lights sweeping past the glass from outside, reflections on the chains. Cold night light, blue-white.",
+  "fc_gate": "Projector gate open, a melted frame stuck in the teeth, emulsion bubbled and fused into a face-like shape. Harsh xenon white light through the aperture.",
+  "fc_zippo": "Brass Zippo lighter, dented and worn, flame steady in a draftless room. Warm golden light on the metal surface."
+ },
+ "style_suffix": ", graphic novel comic art background, heavy black ink shadows, bold shapes, limited muted color palette, cinematic composition, empty scene, no people, no text, no lettering"
+}
