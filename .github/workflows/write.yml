@@ -30,8 +30,11 @@ jobs:
         timeout-minutes: 160   # stop writing in time to save whatever was finished
         env:
           PYTHONUNBUFFERED: '1'
+          SAVE_EACH: '1'
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
         run: |
+          git config user.name "lnl-stories bot"
+          git config user.email "actions@users.noreply.github.com"
           if [ -n "${{ inputs.series }}" ] && [ -n "${{ inputs.part }}" ]; then
             python writer/write.py --series "${{ inputs.series }}" --part "${{ inputs.part }}"
           else

@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import plan as PLAN
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODELS = ['mistralai/mistral-large-4-1t-a52b', 'nvidia/nemotron-3-ultra-550b-a55b']
+MODELS = ['nvidia/nemotron-3-ultra-550b-a55b', 'mistralai/mistral-large-4-1t-a52b']   # mistral kept timing out at 10 minutes, so it is only the fallback
 AHEAD = 2           # briefs written beyond the last rendered part
 WORDS = (300, 480)  # spoken words per part (about 2 to 3 minutes with the quiet beats)
 
@@ -426,5 +426,11 @@ if __name__ == '__main__':
             if step[0] == 'wait' or a.dry_run and _: break
             r = write_part(step[1], step[2], a.dry_run) if step[0] == 'part' else new_series(cfg, a.dry_run)
             ok = ok and r
+            if os.environ.get('SAVE_EACH') and not a.dry_run:   # push after every step so a long run never loses finished work
+                import subprocess
+                g = lambda *c: subprocess.run(['git', '-C', ROOT, *c], check=False)
+                g('add', 'series', 'posting/config.json')
+                if g('commit', '-qm', f'Writer: {step[0]} {" ".join(map(str, step[1:]))}').returncode == 0:
+                    g('pull', '-q', '--rebase', '--autostash', 'origin', 'main'); g('push', '-q')
             if not r or a.dry_run: break
     sys.exit(0 if ok else 1)
