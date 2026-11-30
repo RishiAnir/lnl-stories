@@ -1,0 +1,313 @@
+{
+ "voice": "chatterbox",
+ "exaggeration": 0.5,
+ "cfg": 0.5,
+ "lead": 0.8,
+ "pause": 0.2,
+ "scenePause": 0.4,
+ "chunks": [
+  [
+   "l00"
+  ],
+  [
+   "l00"
+  ],
+  [
+   "l01"
+  ],
+  [
+   "l02"
+  ],
+  [
+   "l03"
+  ],
+  [
+   "l04"
+  ],
+  [
+   "l05"
+  ],
+  [
+   "l06"
+  ],
+  [
+   "l07"
+  ],
+  [
+   "l08"
+  ],
+  [
+   "l09"
+  ],
+  [
+   "l10"
+  ],
+  [
+   "l11"
+  ],
+  [
+   "l12"
+  ],
+  [
+   "l13"
+  ],
+  [
+   "l14"
+  ],
+  [
+   "l15"
+  ],
+  [
+   "l16"
+  ],
+  [
+   "l17"
+  ],
+  [
+   "l18"
+  ],
+  [
+   "l19"
+  ],
+  [
+   "l20"
+  ],
+  [
+   "l21"
+  ],
+  [
+   "l22"
+  ],
+  [
+   "l23"
+  ],
+  [
+   "l24"
+  ],
+  [
+   "l25"
+  ],
+  [
+   "l26"
+  ],
+  [
+   "l27"
+  ],
+  [
+   "l28"
+  ],
+  [
+   "l29"
+  ],
+  [
+   "l30"
+  ],
+  [
+   "l31"
+  ]
+ ],
+ "lines": [
+  {
+   "id": "l00",
+   "spoken": "You're alone in a 24-hour laundromat when a forbidden machine starts on its own.",
+   "caption": "You're alone in a 24-hour",
+   "scene": true,
+   "hold": 0.6
+  },
+  {
+   "id": "l00",
+   "spoken": "The night shift begins with a low hum you feel deep in your teeth.",
+   "caption": "**night shift** begins with",
+   "scene": true
+  },
+  {
+   "id": "l01",
+   "spoken": "Doris clips a clipboard to her wrist, keys retracting at her hip with a snap.",
+   "caption": "**Doris clips** a clipboard",
+   "scene": true
+  },
+  {
+   "id": "l02",
+   "spoken": "\"Rule one: never open a machine mid-cycle,\" she says.",
+   "caption": "**Rule one** never open",
+   "scene": false
+  },
+  {
+   "id": "l03",
+   "spoken": "\"Rule two: never let a cycle finish empty,\" she adds.",
+   "caption": "**Rule two** never let",
+   "scene": false
+  },
+  {
+   "id": "l04",
+   "spoken": "\"Rule three: never sort the lost and found after midnight,\" she warns.",
+   "caption": "**Rule three** never sort",
+   "scene": false
+  },
+  {
+   "id": "l05",
+   "spoken": "She points to Unit thirteen, an OUT OF ORDER sign peeling off.",
+   "caption": "**She points** to Unit",
+   "scene": false
+  },
+  {
+   "id": "l06",
+   "spoken": "If it runs, you don't tend it. You call me.",
+   "caption": "**If it** runs you",
+   "scene": false
+  },
+  {
+   "id": "l07",
+   "spoken": "She leaves at twelve fifty-five, the door chimes behind her.",
+   "caption": "**She leaves** at twelve",
+   "scene": true
+  },
+  {
+   "id": "l08",
+   "spoken": "You stand alone in the fluorescent glare, textbook open, pages unread.",
+   "caption": "**You stand** alone in",
+   "scene": false
+  },
+  {
+   "id": "l09",
+   "spoken": "The lost-and-found bin overflows behind the counter.",
+   "caption": "**The lost** and found",
+   "scene": true
+  },
+  {
+   "id": "l10",
+   "spoken": "Doris warned nothing leaves that bin after midnight.",
+   "caption": "**Doris warned** nothing leaves",
+   "scene": false
+  },
+  {
+   "id": "l11",
+   "spoken": "You nod, ears ringing from the dryer hum.",
+   "caption": "**You nod** ears ringing",
+   "scene": false
+  },
+  {
+   "id": "l12",
+   "spoken": "At twelve fifty-eight the triple-loader clunks alive with a heavy shudder.",
+   "caption": "**At twelve** fifty-eight",
+   "scene": true
+  },
+  {
+   "id": "l13",
+   "spoken": "Heavy Duty cycle reads one eighty minutes on the panel.",
+   "caption": "**Heavy Duty** cycle reads",
+   "scene": false
+  },
+  {
+   "id": "l14",
+   "spoken": "No card swipe, no coins, no log entry appears.",
+   "caption": "**No card** swipe no",
+   "scene": false
+  },
+  {
+   "id": "l15",
+   "spoken": "Your phone buzzes sharp in your pocket. Doris texts: \"Don't open it.\"",
+   "caption": "**Your phone** buzzes sharp",
+   "scene": false,
+   "hold": 1.0
+  },
+  {
+   "id": "l16",
+   "spoken": "You stare at the glowing screen, heart pounding hard against your ribs.",
+   "caption": "**You stare** at the",
+   "scene": false
+  },
+  {
+   "id": "l17",
+   "spoken": "The machine chimes. The door unlocks with a hiss.",
+   "caption": "**The machine** chimes door",
+   "scene": true,
+   "hold": 1.2
+  },
+  {
+   "id": "l18",
+   "spoken": "Steam rolls out thick and white, shaped like a woman stepping forward.",
+   "caption": "**Steam rolls** out thick",
+   "scene": false
+  },
+  {
+   "id": "l19",
+   "spoken": "Inside lies a folded blouse, slacks, orthopedic sneakers.",
+   "caption": "**Inside lies** a folded",
+   "scene": false
+  },
+  {
+   "id": "l20",
+   "spoken": "A name tag reads DORIS, pinned to the blouse.",
+   "caption": "**A name** tag reads",
+   "scene": false
+  },
+  {
+   "id": "l21",
+   "spoken": "The door swings wide. Steam engulfs the floor.",
+   "caption": "**The door** swings wide",
+   "scene": false
+  },
+  {
+   "id": "l22",
+   "spoken": "You back away fast, breath visible in the cold air.",
+   "caption": "**You back** away fast",
+   "scene": false
+  },
+  {
+   "id": "l23",
+   "spoken": "The receipt printer spits a fresh strip.",
+   "caption": "**The receipt** printer spits",
+   "scene": true
+  },
+  {
+   "id": "l24",
+   "spoken": "It reads Unit thirteen cycle initiated attendant you at two in the morning.",
+   "caption": "**It reads** Unit thirteen",
+   "scene": false,
+   "hold": 0.8
+  },
+  {
+   "id": "l25",
+   "spoken": "Your hoodie sits folded neat in a basket on the folding table.",
+   "caption": "**Your hoodie** sits folded",
+   "scene": true
+  },
+  {
+   "id": "l26",
+   "spoken": "A tag on it bears your name and tonight's date.",
+   "caption": "**A tag** on it",
+   "scene": false
+  },
+  {
+   "id": "l27",
+   "spoken": "Fluorescent lights flicker once, then the left bank dies completely.",
+   "caption": "**Fluorescent lights** flicker once",
+   "scene": true
+  },
+  {
+   "id": "l28",
+   "spoken": "Only the right bank and Unit thirteen glow.",
+   "caption": "**Only the** right bank",
+   "scene": false
+  },
+  {
+   "id": "l29",
+   "spoken": "Emergency exit signs pulse cherry red.",
+   "caption": "**Emergency exit** signs pulse",
+   "scene": true
+  },
+  {
+   "id": "l30",
+   "spoken": "The receipt names you. Your hoodie tag reads tonight in red ink.",
+   "caption": "**The receipt** names you",
+   "scene": false
+  },
+  {
+   "id": "l31",
+   "spoken": "Two in the morning is coming. The cycle waits for no one.",
+   "caption": "**Two in** the morning",
+   "scene": false
+  }
+ ]
+}
