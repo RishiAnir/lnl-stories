@@ -4,26 +4,37 @@ writes series/<s>/assets/bg/<key>.jpg for every key that has no image yet. A bla
 import json, os, re, sys, base64, time, io, urllib.request, urllib.error
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEY = os.environ.get('NVIDIA_API_KEY', '')
-DEADLINE = time.time() + 60 * float(os.environ.get('BG_MINUTES') or 25)   # never hold up a render for hours if the image API stalls
+DEADLINE = time.time() + 60 * float(os.environ.get('BG_MINUTES') or 45)   # never hold up a render for hours if the image API stalls
 HDR = {'Authorization': 'Bearer ' + KEY, 'Accept': 'application/json'}
 
-# tried in order; a model that times out is dropped for the rest of the run (flux.1-schnell stalled for hours on 2026-11-30)
-MODELS = [('black-forest-labs/flux.1-schnell', {'width': 768, 'height': 1344, 'steps': 4}),
-          ('black-forest-labs/flux.1-dev', {'width': 768, 'height': 1344, 'steps': 30}),
-          ('stabilityai/stable-diffusion-3-medium', {'aspect_ratio': '9:16', 'steps': 40, 'cfg_scale': 5}),
-          ('stabilityai/stable-diffusion-xl', {'height': 1344, 'width': 768, 'steps': 25})]
+# tried in order; a model that times out is dropped for the rest of the run (NVIDIA's flux stalled for hours on 2026-11-30,
+# and its stable-diffusion endpoints are gone). Pollinations is a free, keyless fallback.
+MODELS = ['black-forest-labs/flux.1-schnell', 'black-forest-labs/flux.1-dev', 'pollinations']
 DEAD = set()
 
-def gen(prompt):
-    for model, extra in MODELS:
+def gen(prompt, w=768, h=1344):
+    for model in MODELS:
         if model in DEAD or time.time() > DEADLINE: continue
-        data = gen1(prompt, model, extra)
+        data = pollinations(prompt, w, h) if model == 'pollinations' else gen1(prompt, model, {'width': w, 'height': h, 'steps': 4 if 'schnell' in model else 30})
         if data: return data
+    return None
+
+def pollinations(prompt, w, h):
+    import urllib.parse, random
+    url = f'https://image.pollinations.ai/prompt/{urllib.parse.quote(prompt[:1500])}?width={w}&height={h}&model=flux&nologo=true&seed={random.randint(1, 99999)}'
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'lnl-stories'}), timeout=180) as r:
+                data = r.read()
+            if len(data) > 20000: print('  made with pollinations'); return data
+            print('  pollinations returned', len(data), 'bytes')
+        except Exception as e:
+            print('  error pollinations', e)
+        time.sleep(10)
     return None
 
 def gen1(prompt, model, extra):
     body = dict(extra, prompt=prompt)
-    if 'stable-diffusion-xl' in model: body = {'text_prompts': [{'text': prompt}], **{k: v for k, v in extra.items()}}
     req = urllib.request.Request(f'https://ai.api.nvidia.com/v1/genai/{model}', data=json.dumps(body).encode(), headers=dict(HDR, **{'Content-Type': 'application/json'}))
     timeouts = 0
     for attempt in range(2):
@@ -47,7 +58,7 @@ def gen1(prompt, model, extra):
             print('  error', model, e)
             if 'timed out' in str(e):
                 timeouts += 1
-                if timeouts >= 2: DEAD.add(model); print('  dropping', model, 'for this run'); return None
+                if timeouts >= 1: DEAD.add(model); print('  dropping', model, 'for this run'); return None
         time.sleep(5)
     return None
 
