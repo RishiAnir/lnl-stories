@@ -1,0 +1,328 @@
+{
+ "voice": "chatterbox",
+ "exaggeration": 0.5,
+ "cfg": 0.5,
+ "lead": 0.8,
+ "pause": 0.2,
+ "scenePause": 0.4,
+ "chunks": [
+  [
+   "l00"
+  ],
+  [
+   "l01"
+  ],
+  [
+   "l02"
+  ],
+  [
+   "l03"
+  ],
+  [
+   "l04"
+  ],
+  [
+   "l05"
+  ],
+  [
+   "l06"
+  ],
+  [
+   "l07"
+  ],
+  [
+   "l08"
+  ],
+  [
+   "l09"
+  ],
+  [
+   "l10"
+  ],
+  [
+   "l11"
+  ],
+  [
+   "l12"
+  ],
+  [
+   "l13"
+  ],
+  [
+   "l14"
+  ],
+  [
+   "l15"
+  ],
+  [
+   "l16"
+  ],
+  [
+   "l17"
+  ],
+  [
+   "l18"
+  ],
+  [
+   "l19"
+  ],
+  [
+   "l20"
+  ],
+  [
+   "l21"
+  ],
+  [
+   "l22"
+  ],
+  [
+   "l23"
+  ],
+  [
+   "l24"
+  ],
+  [
+   "l25"
+  ],
+  [
+   "l26"
+  ],
+  [
+   "l27"
+  ],
+  [
+   "l28"
+  ],
+  [
+   "l29"
+  ],
+  [
+   "l30"
+  ],
+  [
+   "l31"
+  ],
+  [
+   "l32"
+  ],
+  [
+   "l33"
+  ],
+  [
+   "l34"
+  ]
+ ],
+ "lines": [
+  {
+   "id": "l00",
+   "spoken": "You run the last show at the Strand; a mysterious house reel traps you.",
+   "caption": "You run the last show",
+   "scene": true,
+   "hold": 0.6
+  },
+  {
+   "id": "l01",
+   "spoken": "The projector hums steady. Night shift begins.",
+   "caption": "projector hums **night**",
+   "scene": true
+  },
+  {
+   "id": "l02",
+   "spoken": "You check the platter. The feature rolls on.",
+   "caption": "check platter **feature**",
+   "scene": false
+  },
+  {
+   "id": "l03",
+   "spoken": "Marlene appears at the booth door. Her keys jingle.",
+   "caption": "Marlene appears **keys**",
+   "scene": false
+  },
+  {
+   "id": "l04",
+   "spoken": "She says, \"House reel on platter two.\"",
+   "caption": "House reel **platter**",
+   "scene": false
+  },
+  {
+   "id": "l05",
+   "spoken": "She adds, \"Thread it after the feature.\"",
+   "caption": "Thread after **feature**",
+   "scene": false
+  },
+  {
+   "id": "l06",
+   "spoken": "She warns, \"Don't watch the screen. Watch the gate.\"",
+   "caption": "watch screen **gate**",
+   "scene": false
+  },
+  {
+   "id": "l07",
+   "spoken": "She taps the doorframe twice. Vanishes down the hall.",
+   "caption": "taps the doorframe **twice**",
+   "scene": false
+  },
+  {
+   "id": "l08",
+   "spoken": "You load the unlabeled can. White tape reads HOUSE.",
+   "caption": "load can **HOUSE**",
+   "scene": false
+  },
+  {
+   "id": "l09",
+   "spoken": "Film spools. The lobby appears. You stand at the concession counter.",
+   "caption": "lobby appears **concession**",
+   "scene": false
+  },
+  {
+   "id": "l10",
+   "spoken": "You pour a Coke. You never poured it in real life.",
+   "caption": "pour Coke **never**",
+   "scene": false
+  },
+  {
+   "id": "l11",
+   "spoken": "The image cuts. The auditorium. Row J center. A silhouette sits.",
+   "caption": "auditorium Row **silhouette**",
+   "scene": false
+  },
+  {
+   "id": "l12",
+   "spoken": "The monitor shows an empty seat. Then the cue dot blooms.",
+   "caption": "empty seat **cue**",
+   "scene": false
+  },
+  {
+   "id": "l13",
+   "spoken": "The cue dot blinks. Once. Like a human eye.",
+   "caption": "dot blinks **eye**",
+   "scene": false
+  },
+  {
+   "id": "l14",
+   "spoken": "The projector shudders. Film screams. You slam the dowser shut.",
+   "caption": "projector shudders **dowser**",
+   "scene": false
+  },
+  {
+   "id": "l15",
+   "spoken": "You pry the gate. A melted frame sticks. Your face stares back.",
+   "caption": "pry gate **face**",
+   "scene": false
+  },
+  {
+   "id": "l16",
+   "spoken": "House lights stay dead. Credits roll over black.",
+   "caption": "lights dead **black**",
+   "scene": false
+  },
+  {
+   "id": "l17",
+   "spoken": "You run to the front doors. Chains bite. A new padlock gleams.",
+   "caption": "front doors **chains**",
+   "scene": true
+  },
+  {
+   "id": "l18",
+   "spoken": "A lighter clicks in the dark. Flame steady in draftless air.",
+   "caption": "lighter clicks **flame**",
+   "scene": false
+  },
+  {
+   "id": "l19",
+   "spoken": "A voice from Row J whispers, \"You missed the changeover.\"",
+   "caption": "Row J **changeover**",
+   "scene": false
+  },
+  {
+   "id": "l20",
+   "spoken": "Your pulse hammers. The booth grows cold. The screen glows with the next frame.",
+   "caption": "pulse hammers **frame**",
+   "scene": false
+  },
+  {
+   "id": "l21",
+   "spoken": "The port glass reflects the booth. From behind you.",
+   "caption": "port glass **behind**",
+   "scene": false
+  },
+  {
+   "id": "l22",
+   "spoken": "Your phone buzzes. Text reads: \"Unknown: You're next.\"",
+   "caption": "phone buzzes **next**",
+   "scene": false
+  },
+  {
+   "id": "l23",
+   "spoken": "The analog clock reads eleven fifty‑nine. Red second hand sweeps.",
+   "caption": "clock reads **sweeps**",
+   "scene": false
+  },
+  {
+   "id": "l24",
+   "spoken": "You grip the headlamp. Beam cuts dust. Reel keeps turning.",
+   "caption": "grip headlamp **reel**",
+   "scene": false
+  },
+  {
+   "id": "l25",
+   "spoken": "Film continues. Hallway scene. Exit sign flickers.",
+   "caption": "hallway scene **flickers**",
+   "scene": false
+  },
+  {
+   "id": "l26",
+   "spoken": "Footsteps on stairs. Heavy. Approaching the booth.",
+   "caption": "footsteps stairs **booth**",
+   "scene": false
+  },
+  {
+   "id": "l27",
+   "spoken": "Port glass slides. A figure steps through into the booth.",
+   "caption": "port glass **figure**",
+   "scene": true
+  },
+  {
+   "id": "l28",
+   "spoken": "Left glove stitched to sleeve. He sits on the spare stool.",
+   "caption": "glove stitched **sits**",
+   "scene": false
+  },
+  {
+   "id": "l29",
+   "spoken": "He says, \"Name's Eli. Ran this booth in eighty‑seven.\"",
+   "caption": "Name Eli **eighty‑seven**",
+   "scene": false
+  },
+  {
+   "id": "l30",
+   "spoken": "He shows the splice log. Your reel is on platter two right now.",
+   "caption": "splice log **platter**",
+   "scene": false
+  },
+  {
+   "id": "l31",
+   "spoken": "Marlene's voice crackles over the intercom. \"Management requires a double feature, honey.\"",
+   "caption": "intercom crackles **double**",
+   "scene": false
+  },
+  {
+   "id": "l32",
+   "spoken": "Port glass widens. Screen shows the booth from behind you.",
+   "caption": "port glass **behind**",
+   "scene": false
+  },
+  {
+   "id": "l33",
+   "spoken": "Eli whispers, \"Don't turn around. The third act starts when you do.\"",
+   "caption": "Eli whispers **turn**",
+   "scene": false
+  },
+  {
+   "id": "l34",
+   "spoken": "You freeze. Projector whirs. Xenon bulb flares. The story refuses to end.",
+   "caption": "freeze projector **end**",
+   "scene": false
+  }
+ ]
+}
