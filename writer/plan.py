@@ -101,6 +101,8 @@ def check_plan(b, story, part, total_parts):
     order = [L['id'] for L in lines]
     bgs = set(story.get('backgrounds', {})) | set(story.get('inserts', {})) | set((b.get('new_backgrounds') or {}).keys())
     cast = set(story.get('cast', {}))
+    if any(L.get('id') == 'l00' for L in b.get('lines') or []):
+        return ['lines must be numbered from l01: l00 is the recap, which goes in "recap", not in "lines".']
     if not shots: return ['plan.shots is empty: every line needs shots.']
     have = {s.get('line') for s in shots}
     for L in lines:
