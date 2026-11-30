@@ -1,0 +1,111 @@
+{
+ "you": {
+  "front": "front.png",
+  "three_quarter": "three_quarter.png",
+  "side": "side.png",
+  "neutral": "neutral.png",
+  "scared": "scared.png",
+  "_points": {
+   "neutral": {
+    "eyes": [
+     [
+      0.73,
+      0.198,
+      0.82,
+      0.235
+     ],
+     [
+      0.55,
+      0.198,
+      0.66,
+      0.235
+     ]
+    ],
+    "mouth": [
+     0.63,
+     0.28,
+     0.72,
+     0.305
+    ]
+   },
+   "scared": {
+    "eyes": [
+     [
+      0.442,
+      0.158,
+      0.542,
+      0.19
+     ],
+     [
+      0.282,
+      0.15,
+      0.372,
+      0.182
+     ]
+    ],
+    "mouth": [
+     0.322,
+     0.246,
+     0.412,
+     0.278
+    ]
+   }
+  }
+ },
+ "doris": {
+  "front": "front.png",
+  "side": "side.png",
+  "three_quarter": "three_quarter.png",
+  "scared": "scared.png",
+  "angry": "angry.png",
+  "_points": {
+   "scared": {
+    "eyes": [
+     [
+      0.56,
+      0.148,
+      0.646,
+      0.182
+     ],
+     [
+      0.364,
+      0.148,
+      0.45,
+      0.182
+     ]
+    ],
+    "mouth": [
+     0.446,
+     0.228,
+     0.564,
+     0.256
+    ]
+   },
+   "angry": {
+    "eyes": [
+     [
+      0.442,
+      0.21,
+      0.54,
+      0.252
+     ],
+     [
+      0.198,
+      0.21,
+      0.302,
+      0.252
+     ]
+    ],
+    "mouth": [
+     0.312,
+     0.33,
+     0.442,
+     0.36
+    ]
+   }
+  }
+ },
+ "grey": {
+  "_points": {}
+ }
+}

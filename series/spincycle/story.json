@@ -1,0 +1,33 @@
+{
+ "title": "Spin Cycle",
+ "ambience": "rain",
+ "grade": "night",
+ "music": "drone",
+ "cast": {
+  "you": {
+   "look": "college senior, medium build, dark hair in a messy low bun, oversized charcoal hoodie with a faint bleach stain on the left cuff, canvas apron with deep pockets over it, wired earbuds draped around neck, chipped black nail polish, worn canvas sneakers"
+  },
+  "doris": {
+   "look": "woman in her late fifties, compact frame, short grey-streaked hair, polyester floral blouse in muted mauve, beige slacks, white orthopedic sneakers, clipboard chained to wrist, keys on a retractable reel at her hip",
+   "name": "Doris"
+  },
+  "grey": {
+   "look": "man in his fifties, slumped posture, faded heather grey crewneck pilled at the elbows, matching heather grey joggers, white Velcro sneakers with no socks visible, holds a folded newspaper dated 1994",
+   "name": "The Man in the Grey Sweatsuit"
+  }
+ },
+ "backgrounds": {
+  "sc_main": "main floor of a 24-hour laundromat, six front-load washers along the left wall, six stacked dryers along the right, three folding tables down the center, harsh 4000K fluorescent panels buzzing overhead, linoleum floor scuffed dull",
+  "sc_office": "cramped back office, schedule whiteboard with red-pen addendum, bank of CCTV monitors showing empty aisles, drip coffee maker on a side table, employee manual binder cracked open, single desk chair",
+  "sc_window": "plate glass storefront facing a sodium-lit parking lot, rain streaking the glass in vertical lines, reflection of the fluorescent interior superimposed on the wet asphalt",
+  "sc_lost": "lost-and-found bin behind the counter, overflowing with single socks, faded t-shirts, a child's mitten, a paperback novel, handwritten tags pinned to each item, dim light from the counter overhang",
+  "sc_change": "change machine and card reader mounted on the wall, detergent vending dispenser beside it, thermal receipt printer curling a fresh strip, chipped laminate countertop",
+  "sc_unit13": "industrial triple-loader in the far corner, larger than the others, control panel glowing amber, an OUT OF ORDER sign peeled half-off the door revealing sticky residue, floor beneath it darker",
+  "sc_control": "close-up of Unit 13 control panel, cycle selector locked on HEAVY DUTY, digital timer reading 180:00, temperature indicator at EXTRA HOT, start button pulsing",
+  "sc_lint": "lint trap pulled halfway out of a dryer, grey fuzz matted into the shape of a fingerprint, dry and light as ash",
+  "sc_basket": "white plastic laundry basket on a folding table, a folded charcoal hoodie on top with a faint bleach stain on the cuff, nothing else inside",
+  "sc_receipt": "thermal receipt paper close-up, printed text: UNIT 13 — CYCLE INITIATED — ATTENDANT: [YOUR NAME] — 02:00 AM, paper edges curling from heat",
+  "sc_paper": "newsprint close-up, obituary column circled in red ballpoint, the name obscured by a thumbprint smudge, date at the top reads October 14, 1994"
+ },
+ "style_suffix": ", graphic novel comic art background, heavy black ink shadows, bold shapes, limited muted color palette, cinematic composition, empty scene, no people, no text, no lettering"
+}
