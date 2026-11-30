@@ -204,6 +204,7 @@ def check_brief(b, series, part, total_parts):
     shots = b.get('shots') or []
     story_p = os.path.join(ROOT, 'series', series, 'story.json')
     if os.path.exists(story_p):
+        if PLAN.vary((b.get('plan') or {}).get('shots') or []): print('  varied back-to-back shots that looked the same')
         probs += PLAN.check_plan(b, json.load(open(story_p)), part, total_parts)
         shots = None
     if shots is not None and not 24 <= len(shots) <= 60:
@@ -242,7 +243,23 @@ def brief_md(b, series, meta):
     return '\n'.join(L) + '\n'
 
 
+def draw_missing_cast(series):
+    """A graphic novel story needs every character drawn (a face and a body) before a part renders; redraw anyone the first pass missed."""
+    d = os.path.join(ROOT, 'series', series)
+    sp, ip = os.path.join(d, 'story.json'), os.path.join(d, 'assets', 'cast', 'index.json')
+    if not os.path.exists(sp) or not os.path.exists(ip): return
+    st, idx = json.load(open(sp)), json.load(open(ip))
+    faces, body = {'neutral', 'scared', 'sad', 'angry'}, {'front', 'three_quarter', 'side', 'back'}
+    gaps = [w for w, v in (st.get('cast') or {}).items() if v.get('look') and (not faces & set(idx.get(w, {})) or not body & set(idx.get(w, {})))]
+    if gaps:
+        import subprocess
+        print('drawing cast the first pass missed:', gaps)
+        subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'cast_sheets.py'), series, *gaps], check=False)
+        subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'face_points.py'), series], check=False)
+
+
 def write_part(series, part, dry):
+    if not dry: draw_missing_cast(series)
     meta = json.load(open(os.path.join(ROOT, 'series', series, 'series.json')))
     bible = rd('series', series, 'BIBLE.md')
     style = rd('series', series, 'STYLE_LOCK.md') if os.path.exists(os.path.join(ROOT, 'series', series, 'STYLE_LOCK.md')) else ''
@@ -264,7 +281,7 @@ def write_part(series, part, dry):
             f'Write Part {part} of {meta["parts"]} of "{meta["title"]}", following the outline for Part {part}.')
     msgs = [{'role': 'system', 'content': sys_msg}, {'role': 'user', 'content': user}]
     edited = False
-    for attempt in range(1, 6):
+    for attempt in range(1, 8):
         print(f'writing {series} part {part}, attempt {attempt}')
         text = chat(msgs)
         try:
@@ -295,7 +312,7 @@ def write_part(series, part, dry):
         print('  problems:\n   - ' + '\n   - '.join(probs))
         msgs += [{'role': 'assistant', 'content': text},
                  {'role': 'user', 'content': 'The checker found these problems. Fix all of them and return the full corrected JSON:\n- ' + '\n- '.join(probs)}]
-    print('giving up after 5 attempts; nothing written')
+    print('giving up after 7 attempts; nothing written')
     return False
 
 
@@ -306,10 +323,13 @@ def new_series(cfg, dry):
     for s in cfg['series_order']:
         taken.append(json.load(open(os.path.join(ROOT, 'series', s, 'series.json')))['title'])
     example = rd('series', 'overdue', 'BIBLE.md')
+    used = sorted({k for s in os.listdir(os.path.join(ROOT, 'series')) if os.path.exists(os.path.join(ROOT, 'series', s, 'story.json'))
+                   for k in (json.load(open(os.path.join(ROOT, 'series', s, 'story.json'))).get('cast') or {}) if k != 'you'})
     sys_msg = ('You plan serialized animated horror stories for a TikTok channel ("Stories from the Library"). '
                'Each story is three parts of about two minutes, second person ("you"), drawn in a graphic novel style.')
     user = (f'Here is an example story bible (match its quality, structure and section headings):\n\n{example}\n\n'
             f'Stories already made: {", ".join(taken)}. Plan a NEW story in a different setting with a different kind of threat.\n'
+            f'Character names already used (pick fresh first names): {", ".join(n.title() for n in used)}.\n'
             'Requirements: eerie, grounded horror with clear rules the viewer can follow (like the example: a place that keeps its own rules, '
             'something that copies voices, a schedule that must not be broken). An ordinary job or errand at night where something is wrong. '
             'The scary thing is shown, not just hinted, and it gets scarier each part; a reveal midway through each part and a cliffhanger at the end. '

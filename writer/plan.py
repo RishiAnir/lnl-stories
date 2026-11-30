@@ -57,6 +57,24 @@ def plan_rules_for(story):
 def _norm(s): return re.sub(r"[^a-z0-9']", '', s.lower())
 
 
+NEXT_SIZE = {'medium': 'close', 'close': 'medium', 'wide': 'medium', 'far': 'wide'}
+
+
+def vary(shots):
+    """Fix back-to-back shots that would look identical: tighten or loosen the framing, or push the camera. Returns how many it changed."""
+    sig = lambda s: (s.get('bg'), s.get('insert'), tuple((m.get('who'), m.get('size')) for m in s.get('cast') or []), json.dumps(s.get('card'), sort_keys=True), json.dumps(s.get('cam'), sort_keys=True))
+    n = 0
+    for a, c in zip(shots, shots[1:]):
+        if sig(a) == sig(c) and a.get('line') != c.get('line'):
+            cast = c.get('cast') or []
+            if cast:
+                cast[0]['size'] = NEXT_SIZE.get(cast[0].get('size', 'medium'), 'medium')
+            else:
+                c['cam'] = {'z0': 1.0, 'z1': 1.18} if (a.get('cam') or {}).get('z1', 1) <= 1.1 else {'z0': 1.15, 'z1': 1.0}
+            n += 1
+    return n
+
+
 def check_plan(b, story, part, total_parts):
     probs = []
     plan = b.get('plan') or {}
