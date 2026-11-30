@@ -205,6 +205,7 @@ def check_brief(b, series, part, total_parts):
     story_p = os.path.join(ROOT, 'series', series, 'story.json')
     if os.path.exists(story_p):
         if PLAN.vary((b.get('plan') or {}).get('shots') or []): print('  varied back-to-back shots that looked the same')
+        if PLAN.show_props(b): print('  put named props in hand')
         probs += PLAN.check_plan(b, json.load(open(story_p)), part, total_parts)
         shots = None
     if shots is not None and not 24 <= len(shots) <= 60:

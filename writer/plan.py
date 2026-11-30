@@ -75,6 +75,23 @@ def vary(shots):
     return n
 
 
+def show_props(b):
+    """A line that names a phone, radio, logbook or card should show it: put it in the hand of whoever is in that line's first shot."""
+    shots = (b.get('plan') or {}).get('shots') or []
+    n = 0
+    for L in b.get('lines') or []:
+        low = L.get('spoken', '').lower()
+        for wd in ('phone', 'radio', 'logbook', 'card'):
+            if not re.search(rf'\b{wd}s?\b', low): continue
+            ss = [x for x in shots if x.get('line') == L.get('id')]
+            if any(x.get('insert') or x.get('card') or any(m.get('hold') == wd or m.get('pose') == wd for m in x.get('cast') or []) for x in ss): continue
+            for x in ss:
+                cast = [m for m in x.get('cast') or [] if not m.get('hold')]
+                if cast:
+                    me = next((m for m in cast if m.get('who') == 'you'), cast[0]); me['hold'] = wd; n += 1; break
+    return n
+
+
 def check_plan(b, story, part, total_parts):
     probs = []
     plan = b.get('plan') or {}
