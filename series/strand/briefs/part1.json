@@ -1,0 +1,1508 @@
+{
+  "part": 1,
+  "title": "First Feature",
+  "days": "Day 1",
+  "recap": "You run the last show at the Strand; a mysterious house reel traps you.",
+  "summary": "Projectionist threads an unlabeled house reel. The film shows the lobby with you at the concession, then the auditorium with a silhouette in Row J. The cue dot blinks like an eye, the projector jams, and a melted frame reveals your own face. House lights stay dead, front doors are chained, a lighter clicks, and a voice from Row J whispers you missed the changeover. Eli appears through the port glass, reveals he was the 1987 projectionist, and warns the third act starts when you turn around.",
+  "new_assets": [],
+  "numbers_on_screen": [
+    "11:59",
+    "12:45"
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "scene": true,
+      "spoken": "The projector hums steady. Night shift begins.",
+      "caption": "projector hums **night**"
+    },
+    {
+      "id": "l02",
+      "scene": false,
+      "spoken": "You check the platter. The feature rolls on.",
+      "caption": "check platter **feature**"
+    },
+    {
+      "id": "l03",
+      "scene": false,
+      "spoken": "Marlene appears at the booth door. Her keys jingle.",
+      "caption": "Marlene appears **keys**"
+    },
+    {
+      "id": "l04",
+      "scene": false,
+      "spoken": "She says, \"House reel on platter two.\"",
+      "caption": "House reel **platter**"
+    },
+    {
+      "id": "l05",
+      "scene": false,
+      "spoken": "She adds, \"Thread it after the feature.\"",
+      "caption": "Thread after **feature**"
+    },
+    {
+      "id": "l06",
+      "scene": false,
+      "spoken": "She warns, \"Don't watch the screen. Watch the gate.\"",
+      "caption": "watch screen **gate**"
+    },
+    {
+      "id": "l07",
+      "scene": false,
+      "spoken": "She taps the doorframe twice. Vanishes down the hall.",
+      "caption": "taps the doorframe **twice**"
+    },
+    {
+      "id": "l08",
+      "scene": false,
+      "spoken": "You load the unlabeled can. White tape reads HOUSE.",
+      "caption": "load can **HOUSE**"
+    },
+    {
+      "id": "l09",
+      "scene": false,
+      "spoken": "Film spools. The lobby appears. You stand at the concession counter.",
+      "caption": "lobby appears **concession**"
+    },
+    {
+      "id": "l10",
+      "scene": false,
+      "spoken": "You pour a Coke. You never poured it in real life.",
+      "caption": "pour Coke **never**"
+    },
+    {
+      "id": "l11",
+      "scene": false,
+      "spoken": "The image cuts. The auditorium. Row J center. A silhouette sits.",
+      "caption": "auditorium Row **silhouette**"
+    },
+    {
+      "id": "l12",
+      "scene": false,
+      "spoken": "The monitor shows an empty seat. Then the cue dot blooms.",
+      "caption": "empty seat **cue**"
+    },
+    {
+      "id": "l13",
+      "scene": false,
+      "spoken": "The cue dot blinks. Once. Like a human eye.",
+      "caption": "dot blinks **eye**"
+    },
+    {
+      "id": "l14",
+      "scene": false,
+      "spoken": "The projector shudders. Film screams. You slam the dowser shut.",
+      "caption": "projector shudders **dowser**"
+    },
+    {
+      "id": "l15",
+      "scene": false,
+      "spoken": "You pry the gate. A melted frame sticks. Your face stares back.",
+      "caption": "pry gate **face**"
+    },
+    {
+      "id": "l16",
+      "scene": false,
+      "spoken": "House lights stay dead. Credits roll over black.",
+      "caption": "lights dead **black**"
+    },
+    {
+      "id": "l17",
+      "scene": true,
+      "spoken": "You run to the front doors. Chains bite. A new padlock gleams.",
+      "caption": "front doors **chains**"
+    },
+    {
+      "id": "l18",
+      "scene": false,
+      "spoken": "A lighter clicks in the dark. Flame steady in draftless air.",
+      "caption": "lighter clicks **flame**"
+    },
+    {
+      "id": "l19",
+      "scene": false,
+      "spoken": "A voice from Row J whispers, \"You missed the changeover.\"",
+      "caption": "Row J **changeover**"
+    },
+    {
+      "id": "l20",
+      "scene": false,
+      "spoken": "Your pulse hammers. The booth grows cold. The screen glows with the next frame.",
+      "caption": "pulse hammers **frame**"
+    },
+    {
+      "id": "l21",
+      "scene": false,
+      "spoken": "The port glass reflects the booth. From behind you.",
+      "caption": "port glass **behind**"
+    },
+    {
+      "id": "l22",
+      "scene": false,
+      "spoken": "Your phone buzzes. Text reads: \"Unknown: You're next.\"",
+      "caption": "phone buzzes **next**"
+    },
+    {
+      "id": "l23",
+      "scene": false,
+      "spoken": "The analog clock reads eleven fifty‑nine. Red second hand sweeps.",
+      "caption": "clock reads **sweeps**"
+    },
+    {
+      "id": "l24",
+      "scene": false,
+      "spoken": "You grip the headlamp. Beam cuts dust. Reel keeps turning.",
+      "caption": "grip headlamp **reel**"
+    },
+    {
+      "id": "l25",
+      "scene": false,
+      "spoken": "Film continues. Hallway scene. Exit sign flickers.",
+      "caption": "hallway scene **flickers**"
+    },
+    {
+      "id": "l26",
+      "scene": false,
+      "spoken": "Footsteps on stairs. Heavy. Approaching the booth.",
+      "caption": "footsteps stairs **booth**"
+    },
+    {
+      "id": "l27",
+      "scene": true,
+      "spoken": "Port glass slides. A figure steps through into the booth.",
+      "caption": "port glass **figure**"
+    },
+    {
+      "id": "l28",
+      "scene": false,
+      "spoken": "Left glove stitched to sleeve. He sits on the spare stool.",
+      "caption": "glove stitched **sits**"
+    },
+    {
+      "id": "l29",
+      "scene": false,
+      "spoken": "He says, \"Name's Eli. Ran this booth in eighty‑seven.\"",
+      "caption": "Name Eli **eighty‑seven**"
+    },
+    {
+      "id": "l30",
+      "scene": false,
+      "spoken": "He shows the splice log. Your reel is on platter two right now.",
+      "caption": "splice log **platter**"
+    },
+    {
+      "id": "l31",
+      "scene": false,
+      "spoken": "Marlene's voice crackles over the intercom. \"Management requires a double feature, honey.\"",
+      "caption": "intercom crackles **double**"
+    },
+    {
+      "id": "l32",
+      "scene": false,
+      "spoken": "Port glass widens. Screen shows the booth from behind you.",
+      "caption": "port glass **behind**"
+    },
+    {
+      "id": "l33",
+      "scene": false,
+      "spoken": "Eli whispers, \"Don't turn around. The third act starts when you do.\"",
+      "caption": "Eli whispers **turn**"
+    },
+    {
+      "id": "l34",
+      "scene": false,
+      "spoken": "You freeze. Projector whirs. Xenon bulb flares. The story refuses to end.",
+      "caption": "freeze projector **end**"
+    }
+  ],
+  "new_backgrounds": {},
+  "plan": {
+    "shots": [
+      {
+        "line": "l00",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [
+          {
+            "who": "you",
+            "size": "wide",
+            "x": 540,
+            "pose": "stand",
+            "expr": "worried",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [],
+        "sfx": [
+          {
+            "type": "buzz",
+            "at": "run"
+          }
+        ],
+        "tense": false,
+        "chip": {
+          "time": "10:30",
+          "ampm": "PM",
+          "line": "PART 1 · FIRST FEATURE"
+        }
+      },
+      {
+        "line": "l01",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.02,
+          "z1": 1.07,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [
+          {
+            "who": "you",
+            "size": "medium",
+            "x": 540,
+            "pose": "stand",
+            "expr": "neutral",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [],
+        "sfx": [
+          {
+            "type": "buzz",
+            "at": "hums"
+          }
+        ],
+        "tense": false
+      },
+      {
+        "line": "l02",
+        "bg": "fc_platter",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "reach",
+            "expr": "worried",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [],
+        "sfx": [
+          {
+            "type": "buzz",
+            "at": "rolls"
+          }
+        ],
+        "tense": false
+      },
+      {
+        "line": "l03",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [
+          {
+            "who": "marlene",
+            "size": "medium",
+            "x": 300,
+            "pose": "stand",
+            "expr": "smile",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          },
+          {
+            "who": "you",
+            "size": "medium",
+            "x": 770,
+            "pose": "stand",
+            "expr": "neutral",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [],
+        "sfx": [
+          {
+            "type": "chime",
+            "at": "jingle"
+          }
+        ],
+        "tense": false
+      },
+      {
+        "line": "l04",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [
+          {
+            "who": "marlene",
+            "size": "close",
+            "x": 540,
+            "pose": "stand",
+            "expr": "stern",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "quote",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [],
+        "sfx": [],
+        "tense": false
+      },
+      {
+        "line": "l05",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [
+          {
+            "who": "marlene",
+            "size": "medium",
+            "x": 540,
+            "pose": "stand",
+            "expr": "stern",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "quote",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [],
+        "sfx": [],
+        "tense": false
+      },
+      {
+        "line": "l06",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [
+          {
+            "who": "marlene",
+            "size": "close",
+            "x": 540,
+            "pose": "point",
+            "expr": "stern",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "quote",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [],
+        "sfx": [],
+        "tense": false
+      },
+      {
+        "line": "l07",
+        "bg": "fc_hallway",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [
+          {
+            "who": "marlene",
+            "size": "wide",
+            "x": 540,
+            "pose": "walk",
+            "expr": "neutral",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": true,
+            "walk": [
+              540,
+              200
+            ]
+          }
+        ],
+        "fx": [],
+        "sfx": [
+          {
+            "type": "step",
+            "at": "vanishes"
+          }
+        ],
+        "tense": false
+      },
+      {
+        "line": "l08",
+        "bg": "fc_can",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "hold",
+            "expr": "worried",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [],
+        "sfx": [
+          {
+            "type": "clank",
+            "at": "load"
+          }
+        ],
+        "tense": false
+      },
+      {
+        "line": "l09",
+        "bg": "fc_monitor",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [
+          {
+            "who": "you",
+            "size": "medium",
+            "x": 540,
+            "pose": "stand",
+            "expr": "shocked",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [
+          {
+            "type": "flicker",
+            "x": 540,
+            "y": 300,
+            "at": "appears",
+            "off": "concession"
+          }
+        ],
+        "sfx": [
+          {
+            "type": "buzz",
+            "at": "spools"
+          }
+        ],
+        "tense": true
+      },
+      {
+        "line": "l10",
+        "bg": "fc_lobby",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "dusk",
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "hold",
+            "expr": "shocked",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [],
+        "sfx": [
+          {
+            "type": "rustle",
+            "at": "pour"
+          }
+        ],
+        "tense": true
+      },
+      {
+        "line": "l11",
+        "bg": "fc_auditorium",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [
+          {
+            "who": "you",
+            "size": "wide",
+            "x": 540,
+            "pose": "stand",
+            "expr": "shocked",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [],
+        "sfx": [],
+        "tense": true
+      },
+      {
+        "line": "l12",
+        "bg": "fc_monitor",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [
+          {
+            "who": "you",
+            "size": "medium",
+            "x": 540,
+            "pose": "stand",
+            "expr": "worried",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [
+          {
+            "type": "blink",
+            "x": 790,
+            "y": 860,
+            "at": "blooms",
+            "off": "eye"
+          }
+        ],
+        "sfx": [
+          {
+            "type": "beep",
+            "at": "blooms"
+          }
+        ],
+        "tense": true
+      },
+      {
+        "line": "l13",
+        "bg": "fc_cigaretteburn",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [],
+        "fx": [
+          {
+            "type": "blink",
+            "x": 540,
+            "y": 300,
+            "at": "blinks",
+            "off": "eye"
+          }
+        ],
+        "sfx": [
+          {
+            "type": "sting",
+            "at": "blinks"
+          }
+        ],
+        "tense": true
+      },
+      {
+        "line": "l14",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "reach",
+            "expr": "scared",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [],
+        "sfx": [
+          {
+            "type": "clank",
+            "at": "shudders"
+          },
+          {
+            "type": "sting",
+            "at": "screams"
+          },
+          {
+            "type": "thud",
+            "at": "slam"
+          }
+        ],
+        "tense": true
+      },
+      {
+        "line": "l15",
+        "bg": "fc_gate",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "dawn",
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "reach",
+            "expr": "shocked",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [],
+        "sfx": [
+          {
+            "type": "scrape",
+            "at": "pry"
+          },
+          {
+            "type": "sting",
+            "at": "stares"
+          }
+        ],
+        "tense": true,
+        "hold": 1.0
+      },
+      {
+        "line": "l16",
+        "bg": "fc_auditorium",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [
+          {
+            "who": "you",
+            "size": "wide",
+            "x": 540,
+            "pose": "stand",
+            "expr": "scared",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [],
+        "sfx": [],
+        "tense": true
+      },
+      {
+        "line": "l17",
+        "bg": "fc_doors",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "dusk",
+        "cast": [
+          {
+            "who": "you",
+            "size": "medium",
+            "x": 540,
+            "pose": "reach",
+            "expr": "scared",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [],
+        "sfx": [
+          {
+            "type": "clank",
+            "at": "chains"
+          },
+          {
+            "type": "clank",
+            "at": "padlock"
+          }
+        ],
+        "tense": true
+      },
+      {
+        "line": "l18",
+        "bg": "fc_zippo",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [],
+        "fx": [
+          {
+            "type": "flicker",
+            "x": 540,
+            "y": 300,
+            "at": "clicks",
+            "off": "steady"
+          }
+        ],
+        "sfx": [
+          {
+            "type": "clank",
+            "at": "clicks"
+          }
+        ],
+        "tense": true
+      },
+      {
+        "line": "l19",
+        "bg": "fc_auditorium",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [
+          {
+            "who": "eli",
+            "size": "medium",
+            "x": 540,
+            "pose": "stand",
+            "expr": "creep",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "quote",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [],
+        "sfx": [
+          {
+            "type": "breath",
+            "at": "whispers"
+          }
+        ],
+        "tense": true,
+        "hold": 1.0
+      },
+      {
+        "line": "l20",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "stand",
+            "expr": "scared",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [],
+        "sfx": [
+          {
+            "type": "thud",
+            "at": "hammers"
+          }
+        ],
+        "tense": true
+      },
+      {
+        "line": "l21",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [
+          {
+            "who": "you",
+            "size": "medium",
+            "x": 540,
+            "pose": "stand",
+            "expr": "shocked",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [
+          {
+            "type": "flicker",
+            "x": 540,
+            "y": 300,
+            "at": "reflects",
+            "off": "behind"
+          }
+        ],
+        "sfx": [],
+        "tense": true
+      },
+      {
+        "line": "l22",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "hold",
+            "expr": "worried",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "phone",
+            "back": false
+          }
+        ],
+        "fx": [],
+        "sfx": [
+          {
+            "type": "buzz",
+            "at": "buzzes"
+          }
+        ],
+        "tense": true
+      },
+      {
+        "line": "l23",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [
+          {
+            "who": "you",
+            "size": "medium",
+            "x": 540,
+            "pose": "stand",
+            "expr": "worried",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [],
+        "sfx": [
+          {
+            "type": "beep",
+            "at": "sweeps"
+          }
+        ],
+        "tense": true,
+        "chip": {
+          "time": "11:59",
+          "ampm": "PM",
+          "line": "CLOCK CHECK"
+        }
+      },
+      {
+        "line": "l24",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "hold",
+            "expr": "worried",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [],
+        "sfx": [
+          {
+            "type": "clank",
+            "at": "grip"
+          }
+        ],
+        "tense": true
+      },
+      {
+        "line": "l25",
+        "bg": "fc_hallway",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [
+          {
+            "who": "you",
+            "size": "wide",
+            "x": 540,
+            "pose": "stand",
+            "expr": "worried",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [
+          {
+            "type": "flicker",
+            "x": 540,
+            "y": 300,
+            "at": "flickers",
+            "off": "sign"
+          }
+        ],
+        "sfx": [
+          {
+            "type": "buzz",
+            "at": "flickers"
+          }
+        ],
+        "tense": true
+      },
+      {
+        "line": "l26",
+        "bg": "fc_hallway",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [
+          {
+            "who": "you",
+            "size": "medium",
+            "x": 540,
+            "pose": "stand",
+            "expr": "scared",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [],
+        "sfx": [
+          {
+            "type": "step",
+            "at": "footsteps"
+          }
+        ],
+        "tense": true
+      },
+      {
+        "line": "l27",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [
+          {
+            "who": "eli",
+            "size": "medium",
+            "x": 540,
+            "pose": "walk",
+            "expr": "creep",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false,
+            "walk": [
+              200,
+              540
+            ]
+          }
+        ],
+        "fx": [],
+        "sfx": [
+          {
+            "type": "whoosh",
+            "at": "slides"
+          }
+        ],
+        "tense": true
+      },
+      {
+        "line": "l28",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [
+          {
+            "who": "eli",
+            "size": "close",
+            "x": 540,
+            "pose": "sit",
+            "expr": "creep",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [],
+        "sfx": [],
+        "tense": true
+      },
+      {
+        "line": "l29",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [
+          {
+            "who": "eli",
+            "size": "medium",
+            "x": 540,
+            "pose": "sit",
+            "expr": "stern",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "quote",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [],
+        "sfx": [],
+        "tense": true
+      },
+      {
+        "line": "l30",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [
+          {
+            "who": "eli",
+            "size": "medium",
+            "x": 300,
+            "pose": "hold",
+            "expr": "stern",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          },
+          {
+            "who": "you",
+            "size": "medium",
+            "x": 770,
+            "pose": "stand",
+            "expr": "worried",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [],
+        "sfx": [
+          {
+            "type": "rustle",
+            "at": "shows"
+          }
+        ],
+        "tense": true
+      },
+      {
+        "line": "l31",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [
+          {
+            "who": "marlene",
+            "size": "medium",
+            "x": 540,
+            "pose": "stand",
+            "expr": "smile",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "quote",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [],
+        "sfx": [
+          {
+            "type": "static",
+            "at": "crackles"
+          }
+        ],
+        "tense": true
+      },
+      {
+        "line": "l32",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "stand",
+            "expr": "shocked",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [
+          {
+            "type": "flicker",
+            "x": 540,
+            "y": 300,
+            "at": "widens",
+            "off": "behind"
+          }
+        ],
+        "sfx": [],
+        "tense": true
+      },
+      {
+        "line": "l33",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.15,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [
+          {
+            "who": "eli",
+            "size": "close",
+            "x": 540,
+            "pose": "sit",
+            "expr": "creep",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "quote",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [],
+        "sfx": [
+          {
+            "type": "breath",
+            "at": "whispers"
+          }
+        ],
+        "tense": true,
+        "hold": 1.5
+      },
+      {
+        "line": "l34",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "stand",
+            "expr": "scared",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [],
+        "sfx": [
+          {
+            "type": "buzz",
+            "at": "whirs"
+          },
+          {
+            "type": "boom",
+            "at": "flares"
+          }
+        ],
+        "tense": true
+      }
+    ],
+    "end": {
+      "title": "PART 2",
+      "hook": "Will you turn around?"
+    },
+    "reveal": "l33"
+  },
+  "end_card": {
+    "title": "PART 2",
+    "hook": "Will you turn around?"
+  },
+  "continuity_out": "Day 1, 11:59 PM. You are in the booth, house reel threading, front doors chained, Eli present, Marlene on intercom, your reel on platter two, headlamp on, phone shows unknown text. The projector still runs, the port glass shows the booth from behind."
+}
