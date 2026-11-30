@@ -4,19 +4,22 @@ writes series/<s>/assets/bg/<key>.jpg for every key that has no image yet. A bla
 import json, os, sys, base64, time, io, urllib.request, urllib.error
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEY = os.environ.get('NVIDIA_API_KEY', '')
+DEADLINE = time.time() + 60 * float(os.environ.get('BG_MINUTES') or 25)   # never hold up a render for hours if the image API stalls
 HDR = {'Authorization': 'Bearer ' + KEY, 'Accept': 'application/json'}
 
 def gen(prompt, model='flux.1-schnell', w=768, h=1344):
     body = {'prompt': prompt, 'width': w, 'height': h, 'steps': 4}
     req = urllib.request.Request(f'https://ai.api.nvidia.com/v1/genai/black-forest-labs/{model}', data=json.dumps(body).encode(), headers=dict(HDR, **{'Content-Type': 'application/json'}))
     for attempt in range(3):
+        if time.time() > DEADLINE: return None
+        resp = {}
         try:
-            with urllib.request.urlopen(req, timeout=240) as r:
+            with urllib.request.urlopen(req, timeout=90) as r:
                 if r.status == 202:
                     rid = r.headers.get('NVCF-REQID')
-                    for _ in range(60):
+                    for _ in range(36):
                         time.sleep(5)
-                        with urllib.request.urlopen(urllib.request.Request(f'https://api.nvcf.nvidia.com/v2/nvcf/pexec/status/{rid}', headers=HDR), timeout=120) as r2:
+                        with urllib.request.urlopen(urllib.request.Request(f'https://api.nvcf.nvidia.com/v2/nvcf/pexec/status/{rid}', headers=HDR), timeout=60) as r2:
                             if r2.status == 200: resp = json.load(r2); break
                 else: resp = json.load(r)
             arts = resp.get('artifacts') or []
@@ -42,8 +45,9 @@ def main(s):
     for k, p in {**st.get('backgrounds', {}), **st.get('inserts', {})}.items():
         out = os.path.join(d, 'assets', 'bg', f'{k}.jpg')
         if os.path.exists(out): continue
+        if time.time() > DEADLINE: print('  out of time; skipping the rest'); break
         for prompt in (p + suf, 'a painted scene: ' + p + ', warm and cool light, detailed' + suf):
-            print('generating', k); data = gen(prompt)
+            print('generating', k, flush=True); data = gen(prompt)
             if data and not dark(data): open(out, 'wb').write(data); made += 1; break
             print('  empty or black result, retrying')
     print(f'{s}: {made} new background(s)')

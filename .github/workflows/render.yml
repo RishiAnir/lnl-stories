@@ -66,7 +66,7 @@ jobs:
           for sp in ${{ steps.todo.outputs.list }}; do
             s=${sp%/*}; n=${sp#*/}
             echo "::group::$s part $n"
-            if [ -f series/$s/story.json ]; then python scripts/scaffold.py $s $n >/dev/null; python scripts/gen_bg.py $s; fi
+            if [ -f series/$s/story.json ]; then python scripts/scaffold.py $s $n >/dev/null; python -u scripts/gen_bg.py $s; fi
             sh series/$s/part$n/build.sh > build.log 2>&1; code=$?
             tail -25 build.log
             echo "::endgroup::"
