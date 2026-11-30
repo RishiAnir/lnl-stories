@@ -75,7 +75,10 @@ def near(want, got):
     """Last-try check: the line sounds right even if Whisper spelled it differently (1258 / twelve fifty-eight,
     name tag / nametag, U / you, shudder / shutter). Compares the letters with spaces and numbers dropped."""
     import difflib
-    flat = lambda ws: ''.join(w for w in ws if not any(ch.isdigit() for ch in w))
+    nums = set('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen '
+               'eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand oh'.split())
+    isnum = lambda w: any(ch.isdigit() for ch in w) or w in nums or any(w == a + b for a in nums for b in nums)
+    flat = lambda ws: ''.join(w for w in ws if not isnum(w))
     a, b = flat(_words(want)), flat(SOUNDALIKE.get(w, w) for w in _words(got))
     return difflib.SequenceMatcher(None, a, b).ratio() >= 0.95
 
