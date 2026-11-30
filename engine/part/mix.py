@@ -147,13 +147,13 @@ def ringtone(d):   # a plain phone ringtone: a three-note marimba figure, twice,
         t0 += 2.0
     return out * 0.5
 for e_ in [e for e in EV if e['type'] == 'ring']:
-    r_ = ringtone(e_['t1'] - e_['t'])
+    r_ = ringtone(e_.get('t1', e_['t'] + 4.0) - e_['t'])
     if e_.get('far'): r_ = lp(r_, 1400) * 0.45                     # through a door, a car away
     r_ *= np.clip(np.arange(len(r_)) / SR / 0.02, 0, 1) * np.clip((len(r_) / SR - np.arange(len(r_)) / SR) / 0.03, 0, 1)
     place(fx, r_, e_['t'], 0.5, -0.2 if e_.get('far') else 0.15)
 def buzz(d):   # the phone vibrating in your pocket: low pulses
     tt_ = t_(d); return np.sin(2 * np.pi * 165 * tt_) * (np.floor(tt_ * 1.4) % 2 == 0) * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 22 * tt_))) * 0.35
-for e_ in [e for e in EV if e['type'] == 'buzz']: place(fx, lp(buzz(e_['t1'] - e_['t']), 900), e_['t'], 0.4)
+for e_ in [e for e in EV if e['type'] == 'buzz']: place(fx, lp(buzz(e_.get('t1', e_['t'] + 1.6) - e_['t']), 900), e_['t'], 0.4)
 def sting(d=2.4):   # a thin high shimmer
     tt_ = t_(d); return sum(np.sin(2 * np.pi * f * tt_) for f in (1760, 2637, 3520)) / 3 * np.clip(tt_ / 0.3, 0, 1) * np.exp(-tt_ / 0.8) * 0.25
 for c_ in ats('sting'): place(fx, sting(), c_, 0.35)

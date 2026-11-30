@@ -1,16 +1,32 @@
 """Make any missing painted background for a story-engine series with NVIDIA's hosted FLUX (secret NVIDIA_API_KEY).
   python scripts/gen_bg.py <series>      reads series/<s>/story.json "backgrounds" {key: prompt} (+ "style_suffix"),
 writes series/<s>/assets/bg/<key>.jpg for every key that has no image yet. A black (filtered) result is retried with a reworded prompt."""
-import json, os, sys, base64, time, io, urllib.request, urllib.error
+import json, os, re, sys, base64, time, io, urllib.request, urllib.error
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEY = os.environ.get('NVIDIA_API_KEY', '')
 DEADLINE = time.time() + 60 * float(os.environ.get('BG_MINUTES') or 25)   # never hold up a render for hours if the image API stalls
 HDR = {'Authorization': 'Bearer ' + KEY, 'Accept': 'application/json'}
 
-def gen(prompt, model='flux.1-schnell', w=768, h=1344):
-    body = {'prompt': prompt, 'width': w, 'height': h, 'steps': 4}
-    req = urllib.request.Request(f'https://ai.api.nvidia.com/v1/genai/black-forest-labs/{model}', data=json.dumps(body).encode(), headers=dict(HDR, **{'Content-Type': 'application/json'}))
-    for attempt in range(3):
+# tried in order; a model that times out is dropped for the rest of the run (flux.1-schnell stalled for hours on 2026-11-30)
+MODELS = [('black-forest-labs/flux.1-schnell', {'width': 768, 'height': 1344, 'steps': 4}),
+          ('black-forest-labs/flux.1-dev', {'width': 768, 'height': 1344, 'steps': 30}),
+          ('stabilityai/stable-diffusion-3-medium', {'aspect_ratio': '9:16', 'steps': 40, 'cfg_scale': 5}),
+          ('stabilityai/stable-diffusion-xl', {'height': 1344, 'width': 768, 'steps': 25})]
+DEAD = set()
+
+def gen(prompt):
+    for model, extra in MODELS:
+        if model in DEAD or time.time() > DEADLINE: continue
+        data = gen1(prompt, model, extra)
+        if data: return data
+    return None
+
+def gen1(prompt, model, extra):
+    body = dict(extra, prompt=prompt)
+    if 'stable-diffusion-xl' in model: body = {'text_prompts': [{'text': prompt}], **{k: v for k, v in extra.items()}}
+    req = urllib.request.Request(f'https://ai.api.nvidia.com/v1/genai/{model}', data=json.dumps(body).encode(), headers=dict(HDR, **{'Content-Type': 'application/json'}))
+    timeouts = 0
+    for attempt in range(2):
         if time.time() > DEADLINE: return None
         resp = {}
         try:
@@ -23,13 +39,26 @@ def gen(prompt, model='flux.1-schnell', w=768, h=1344):
                             if r2.status == 200: resp = json.load(r2); break
                 else: resp = json.load(r)
             arts = resp.get('artifacts') or []
-            if arts and arts[0].get('base64'): return base64.b64decode(arts[0]['base64'])
+            if arts and arts[0].get('base64'): print('  made with', model); return base64.b64decode(arts[0]['base64'])
+            if resp.get('image'): print('  made with', model); return base64.b64decode(resp['image'])
         except urllib.error.HTTPError as e:
             print('  http', e.code, e.read()[:200]); 
         except Exception as e:
-            print('  error', e)
+            print('  error', model, e)
+            if 'timed out' in str(e):
+                timeouts += 1
+                if timeouts >= 2: DEAD.add(model); print('  dropping', model, 'for this run'); return None
         time.sleep(5)
     return None
+
+def cloudinary(s, k, out):
+    """A background made by hand in Cloudinary (public id lnl/bg/<series>/<key>) is used before generating one."""
+    m = re.match(r'cloudinary://[^@]+@(\w+)', os.environ.get('CLOUDINARY_URL', ''))
+    if not m: return False
+    try:
+        with urllib.request.urlopen(f'https://res.cloudinary.com/{m[1]}/image/upload/c_fill,w_768,h_1344/lnl/bg/{s}/{k}.jpg', timeout=60) as r:
+            open(out, 'wb').write(r.read()); print('  from Cloudinary:', k); return True
+    except Exception: return False
 
 def dark(data):
     try:
@@ -45,6 +74,7 @@ def main(s):
     for k, p in {**st.get('backgrounds', {}), **st.get('inserts', {})}.items():
         out = os.path.join(d, 'assets', 'bg', f'{k}.jpg')
         if os.path.exists(out): continue
+        if cloudinary(s, k, out): made += 1; continue
         if time.time() > DEADLINE: print('  out of time; skipping the rest'); break
         for prompt in (p + suf, 'a painted scene: ' + p + ', warm and cool light, detailed' + suf):
             print('generating', k, flush=True); data = gen(prompt)

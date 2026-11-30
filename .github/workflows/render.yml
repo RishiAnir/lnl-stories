@@ -61,6 +61,7 @@ jobs:
         if: steps.todo.outputs.list != ''
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          CLOUDINARY_URL: ${{ secrets.CLOUDINARY_URL }}
         run: |
           set +e; ok=""
           for sp in ${{ steps.todo.outputs.list }}; do
@@ -70,6 +71,8 @@ jobs:
             sh series/$s/part$n/build.sh > build.log 2>&1; code=$?
             tail -25 build.log
             echo "::endgroup::"
+            miss=$(python -c "import json,os,sys; s=sys.argv[1]; p=f'series/{s}/story.json'; st=json.load(open(p)) if os.path.exists(p) else {}; print(' '.join(k for k in {**st.get('backgrounds',{}),**st.get('inserts',{})} if not os.path.exists(f'series/{s}/assets/bg/{k}.jpg')))" $s)
+            if [ -n "$miss" ]; then echo "::error::$s part $n has no painted background for: $miss (not posting it bare)"; code=1; fi
             if [ $code = 0 ] && grep -q "audio check: all passed" build.log; then
               mkdir -p renders/$s previews/$s
               cp series/$s/part$n/$s-part$n.mp4 renders/$s/part$n.mp4; cp series/$s/part$n/$s-part$n.mp4 previews/$s/part$n.mp4
