@@ -27,7 +27,9 @@ jobs:
         with: {python-version: '3.11'}
       - run: pip install -q pillow numpy scipy
       - name: write
+        timeout-minutes: 160   # stop writing in time to save whatever was finished
         env:
+          PYTHONUNBUFFERED: '1'
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
         run: |
           if [ -n "${{ inputs.series }}" ] && [ -n "${{ inputs.part }}" ]; then
@@ -36,6 +38,7 @@ jobs:
             python writer/write.py
           fi
       - name: save
+        if: always()
         run: |
           git config user.name "lnl-stories bot"
           git config user.email "actions@users.noreply.github.com"
@@ -43,6 +46,7 @@ jobs:
           git commit -m "Writer: new brief" || echo "nothing new"
           git pull --rebase -q origin main && git push
       - name: voice what was written
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run voice.yml || true   # pushes made by the bot don't start other workflows on their own
