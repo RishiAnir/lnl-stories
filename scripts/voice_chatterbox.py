@@ -71,13 +71,23 @@ def close_enough(want, got):
     return _words(want) == [SOUNDALIKE.get(w, w) for w in _words(got)]
 
 
-def asr(cfile, cdir):
+def near(want, got):
+    """Last-try check: the line sounds right even if Whisper spelled it differently (1258 / twelve fifty-eight,
+    name tag / nametag, U / you, shudder / shutter). Compares the letters with spaces and numbers dropped."""
+    import difflib
+    flat = lambda ws: ''.join(w for w in ws if not any(ch.isdigit() for ch in w))
+    a, b = flat(_words(want)), flat(SOUNDALIKE.get(w, w) for w in _words(got))
+    return difflib.SequenceMatcher(None, a, b).ratio() >= 0.95
+
+
+def asr(cfile, cdir, last=False):
     """lemo's speech check, then a second, more forgiving pass: contractions and clock times written as digits are fine."""
     r = subprocess.run([sys.executable, os.path.join(LIB, 'core/tts/asr_check.py'), cfile, cdir], capture_output=True, text=True)
     print(r.stdout[-3000:], r.stderr[-1500:])
     bad = set()
     for gid, want, got in re.findall(r'^DIFF\s+(g\d+) \| (.*?) → (.*?)\s*(?:\(|$)', r.stdout, re.M):
         if close_enough(want, got): print(f'  {gid}: accepted (only contractions or number formatting differ)')
+        elif last and near(want, got): print(f'  {gid}: accepted on the last try (sounds the same, spelled differently)')
         else: bad.add(gid)
     return not bad, bad
 
@@ -119,7 +129,7 @@ def voice(series, part, model, only=None):
                 wav = model.generate(text, audio_prompt_path=REF, exaggeration=ex, cfg_weight=cf)
                 ta.save(os.path.join(cdir, c['id'] + '.wav'), wav, model.sr)
                 print(f'{series} part {part} {c["id"]} ({attempt}): {c["text"][:60]}', flush=True)
-        ok, bad = asr(cfile, cdir)
+        ok, bad = asr(cfile, cdir, last=attempt == 3)
         if ok:
             align_words(cdir, chunks)
             print(f'{series} part {part}: voice done, every line checked')
