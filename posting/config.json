@@ -6,8 +6,7 @@
     "bulkway",
     "nighttrain",
     "lookout",
-    "overdue",
-    "valeline"
+    "overdue"
   ],
   "cloudinary_folder": "lnl-stories",
   "paused": [],
@@ -17,5 +16,10 @@
       1
     ]
   },
-  "hold": []
+  "hold": [],
+  "post_times": [
+    "19:23",
+    "21:23"
+  ],
+  "posts_per_run": 2
 }

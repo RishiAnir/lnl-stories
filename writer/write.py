@@ -253,7 +253,7 @@ def write_part(series, part, dry):
         schema = BRIEF_SCHEMA.replace('''  "shots": [{"n": 1, "line": "l01", "set": "<set name>", "lighting": "FULL|GEN|DARK|other", "frame": "<what is in frame>", "action": "<the one movement in the shot>", "card": "<UI card shown, or empty>", "sound": "<effect, or empty>"}],''', '  ' + PLAN.PLAN_SCHEMA + ',')
         style = PLAN.plan_rules_for(story)
         sys_msg = ('You write serialized animated horror and mystery stories for a TikTok channel ("Stories from the Library"). '
-                   'Each story is three parts of about two and a half minutes, narrated in second person over painted backgrounds with simple round-faced characters.\n\n'
+                   'Each story is three parts of about two and a half minutes, narrated in second person over drawn backgrounds with animated characters.\n\n'
                    + rules + '\n\n' + schema)
     else:
         sys_msg = ('You write serialized animated stories (survival, mystery and horror) for a TikTok channel ("Stories from the Library"). '
@@ -305,15 +305,17 @@ def new_series(cfg, dry):
     taken = []
     for s in cfg['series_order']:
         taken.append(json.load(open(os.path.join(ROOT, 'series', s, 'series.json')))['title'])
-    example = rd('series', 'bulkway', 'BIBLE.md')
-    sys_msg = ('You plan serialized animated survival stories for a TikTok channel ("Stories from the Library"). '
-               'Each story is three parts of about two and a half minutes, second person ("you"), flat vector cartoon style.')
-    user = (f'Here is an example story bible:\n\n{example}\n\n'
-            f'Stories already made: {", ".join(taken)}. Plan a NEW story in a different setting.\n'
-            'Requirements: an ordinary, believable situation (a normal storm, breakdown, outage, getting stranded or locked in), '
-            'not a monster, zombie or apocalypse. One main location that can be drawn as 5 to 7 reusable sets. '
-            'Three to five characters plus "you", each with a clear visual signature. Three parts: part 1 sets it up and ends on a hook, part 2 escalates and ends on a cliffhanger, '
-            'part 3 resolves it. Same section headings as the example.\n\n'
+    example = rd('series', 'overdue', 'BIBLE.md')
+    sys_msg = ('You plan serialized animated horror stories for a TikTok channel ("Stories from the Library"). '
+               'Each story is three parts of about two minutes, second person ("you"), drawn in a graphic novel style.')
+    user = (f'Here is an example story bible (match its quality, structure and section headings):\n\n{example}\n\n'
+            f'Stories already made: {", ".join(taken)}. Plan a NEW story in a different setting with a different kind of threat.\n'
+            'Requirements: eerie, grounded horror with clear rules the viewer can follow (like the example: a place that keeps its own rules, '
+            'something that copies voices, a schedule that must not be broken). An ordinary job or errand at night where something is wrong. '
+            'The scary thing is shown, not just hinted, and it gets scarier each part; a reveal midway through each part and a cliffhanger at the end. '
+            'One main location that can be drawn as 6 to 10 reusable places and close-ups. Two or three characters plus "you" (who is never named), '
+            'each with a plain, specific outfit and look. Part 1 sets up the rule and ends on a hook, part 2 escalates and ends on a cliffhanger, '
+            'part 3 resolves it with a final twist. No gore, no real brands, nothing from an existing film or game.\n\n'
             'Return a ```json block with {"slug": "<one lowercase word>", "title": "<story title>", '
             '"hashtags": "<4 hashtags>", "bible": "<the full markdown bible>"}')
     for attempt in range(1, 4):
@@ -333,6 +335,8 @@ def new_series(cfg, dry):
         story = design_story(j['title'], j['bible'])
         json.dump(story, open(os.path.join(d, 'story.json'), 'w'), indent=1, ensure_ascii=False)
         import subprocess; subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'scaffold.py'), slug], check=False)
+        for sc in ('cast_sheets.py', 'face_points.py'):   # draw the cast once, in the story's art style, before any part renders
+            subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', sc), slug], check=False)
         cfg['series_order'].append(slug)
         json.dump(cfg, open(os.path.join(ROOT, 'posting/config.json'), 'w'), indent=2)
         print(f'new series: {slug} ({j["title"]})')
@@ -342,31 +346,33 @@ def new_series(cfg, dry):
 
 STORY_SCHEMA = '''Return ONLY a ```json block: {
   "ambience": "room|rain|wind|street|forest|train|none",
-  "grade": "night|warm|dusk|lantern|dawn",
+  "grade": "night|warm|dusk|lantern|dawn|none",
   "music": "musicbox (old, eerie, nostalgic) | piano (slow felt piano, lonely indoor places) | drone (dark ambient, outdoors and wilderness)",
-  "cast": {"you": {"skin": "#hex", "top": "#hex", "legs": "#hex", "shoe": "#hex", "hair": "short|bob|long|bald|curly|bun|messy|ponytail", "hairColor": "#hex", "acc": "glasses|beanie|scarf|cap|hood|headphones|none", "accColor": "#hex", "tall": 1, "wide": 1},
-           "<lowercase first name of each other character>": {... same keys ..., "name": "<Name as said in the story>"}},
-  "backgrounds": {"<short_key>": "<one painted place or close-up of a thing: setting, objects, light, mood; no people, no text>"}
+  "cast": {"you": {"look": "<age, build, hair, every piece of clothing with its colour, shoes; one line>"},
+           "<lowercase first name of each other character>": {"look": "<same>", "name": "<Name as said in the story>"}},
+  "backgrounds": {"<short_key>": "<one place or close-up of a thing: setting, objects, light, mood; no people, no text, no signs>"}
 }
-Rules: every character in the bible's Characters list gets a cast entry with a clear colour signature (one strong colour each, never two people alike).
+Rules: every character in the bible's Characters list gets a cast entry. Looks are plain and specific (a man in his forties with a gray beard,
+a yellow raincoat over a navy sweater, black rubber boots) with one strong colour each, never two people alike; no logos, no text on clothes.
 8 to 12 backgrounds: the main places (wide views a person can stand in, eye level), plus close-ups of the important objects (a door, a phone on a table, a radio, a note).
 Keys are lowercase with underscores, starting with a 2-letter prefix for the story.'''
-DEFAULT_YOU = {'skin': '#E2C4A8', 'top': '#4E5E7A', 'legs': '#2C3240', 'shoe': '#E6E8EE', 'hair': 'short', 'hairColor': '#3A2A22', 'acc': 'none'}
+DEFAULT_YOU = {'look': 'a young man around twenty with short dark hair, a dark green hoodie, black jeans, white sneakers'}
+GN_BG = ', graphic novel comic art background, heavy black ink shadows, bold shapes, limited muted color palette, cinematic composition, empty scene, no people, no text, no lettering'
 
 
 def design_story(title, bible):
-    """story.json for the engine: cast specs and the painted backgrounds, from the bible."""
+    """story.json for the engine: drawn cast (looks for the cast sheets) and backgrounds, in the graphic novel style."""
     for attempt in range(1, 4):
         try:
-            j = extract_json(chat([{'role': 'system', 'content': 'You are the art director for an animated TikTok horror series: painted backgrounds, simple round-faced characters.'},
+            j = extract_json(chat([{'role': 'system', 'content': 'You are the art director for an animated TikTok horror series drawn as a graphic novel: heavy black ink shadows, muted colours.'},
                                    {'role': 'user', 'content': f'Story: {title}\n\n{bible}\n\n{STORY_SCHEMA}'}], max_tokens=6000))
-            assert 'you' in j['cast'] and 6 <= len(j['backgrounds']) <= 16
+            assert 'you' in j['cast'] and all(v.get('look') for v in j['cast'].values()) and 6 <= len(j['backgrounds']) <= 16
             break
         except Exception as e:
             print(f'  story design rejected: {e}'); j = None
     j = j or {'cast': {'you': DEFAULT_YOU}, 'backgrounds': {}}
-    return {'title': title, 'ambience': j.get('ambience', 'room'), 'grade': j.get('grade', 'night'), 'music': (j.get('music') or 'piano').split()[0], 'cast': j['cast'], 'backgrounds': j['backgrounds'],
-            'style_suffix': ', moody cinematic digital painting, painterly illustration, soft volumetric light, rich detailed environment, vertical composition, empty scene, no people, no text, no lettering, no signs'}
+    return {'title': title, 'ambience': j.get('ambience', 'room'), 'grade': j.get('grade', 'none'), 'music': (j.get('music') or 'piano').split()[0],
+            'cast': j['cast'], 'backgrounds': j['backgrounds'], 'style_suffix': GN_BG}
 
 
 # ---------- what to do today ----------
@@ -412,7 +418,13 @@ if __name__ == '__main__':
     elif a.new_series:
         ok = new_series(cfg, a.dry_run)
     else:
-        step = plan(cfg)
-        print('plan:', step)
-        ok = True if step[0] == 'wait' else write_part(step[1], step[2], a.dry_run) if step[0] == 'part' else new_series(cfg, a.dry_run)
+        ok = True
+        for _ in range(int(os.environ.get('WRITE_STEPS', 4))):   # several steps a run, so two stories stay stocked for two posts a night
+            cfg = json.load(open(os.path.join(ROOT, 'posting/config.json')))
+            step = plan(cfg)
+            print('plan:', step)
+            if step[0] == 'wait' or a.dry_run and _: break
+            r = write_part(step[1], step[2], a.dry_run) if step[0] == 'part' else new_series(cfg, a.dry_run)
+            ok = ok and r
+            if not r or a.dry_run: break
     sys.exit(0 if ok else 1)

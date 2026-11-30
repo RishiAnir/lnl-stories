@@ -54,11 +54,11 @@ duck = 1 - 0.55 * np.clip(sm, 0, 1)
 # ---------------- music: the original score (music/score.py): music box over a string pad; 'tense' spans add a heartbeat;
 # everything drops out before the reveal. Ducked under the voice.
 sys.path.insert(0, os.path.join(HERE, '..', 'music'))
-from score import score
+from score import score, intensity
 tense = [(e['t'], e['t1']) for e in EV if e['type'] == 'tense']
 _story = os.path.join(HERE, '..', 'story.json')
 MUSIC = json.load(open(_story, encoding='utf-8')).get('music', 'musicbox') if os.path.exists(_story) else 'musicbox'
-sc = score(DUR + 1, SR, tense=tense, out=[revT] if 'reveal' in [e['type'] for e in EV] else [silT], style=MUSIC)
+sc = score(DUR + 1, SR, tense=tense, out=[revT] if 'reveal' in [e['type'] for e in EV] else [silT], style=MUSIC, seed=int(''.join(c for c in os.path.basename(HERE) if c.isdigit()) or 0))
 sc = np.pad(sc, ((0, max(0, N - len(sc))), (0, 0)))[:N]
 sc /= (np.abs(sc).max() or 1)
 music = sc * 0.5 * (0.45 + 0.55 * duck)[:, None]
@@ -67,6 +67,7 @@ music = sc * 0.5 * (0.45 + 0.55 * duck)[:, None]
 _l = [e for e in EV if e['type'] == 'line']
 introT = (_l[0]['t1'] + 1.0) if _l else 6.0
 lvl = np.interp(T, [0, introT, introT + 2.5], [1.0, 1.0, 0.5])
+lvl = np.maximum(lvl, 0.5 + 0.4 * intensity(T, tense, DUR))   # tense scenes bring the music back up instead of sitting at the settled level
 
 for d_, l_ in zip(ats('dark'), ats('light') + [DUR + 1]):
     music *= envelope([(0, 1), (d_ - 0.02, 1), (d_ + 0.02, 0), (l_ + 0.6, 0), (l_ + 2.0, 1), (DUR + 2, 1)])[:, None]

@@ -64,15 +64,18 @@ def cloudinary_upload(path, public_id):
 
 
 def post_time():
-    """GitHub's daily schedule often runs hours late, so Buffer does the timing: the post is set for the next 7:23 PM Eastern.
-    Run within six hours after 7:23 PM (a late run, or by hand that evening) and it goes out now instead."""
+    """Buffer does the timing: each post takes the next free evening slot (posting/config.json "post_times", Eastern),
+    so two stories a night go out at fixed times and a late or repeated run never double-books a slot."""
     from zoneinfo import ZoneInfo
     tz = ZoneInfo('America/New_York'); now = datetime.datetime.now(tz)
-    target = now.replace(hour=19, minute=23, second=0, microsecond=0)
-    if now >= target:
-        if now - target < datetime.timedelta(hours=6): return None
-        target += datetime.timedelta(days=1)
-    return target.isoformat(timespec='seconds')
+    taken = {p.get('due') for p in state['posted'] if p.get('due')}
+    for day in range(0, 14):
+        for hm in cfg.get('post_times', ['19:23', '21:23']):
+            h, m = map(int, hm.split(':'))
+            target = (now + datetime.timedelta(days=day)).replace(hour=h, minute=m, second=0, microsecond=0)
+            iso = target.isoformat(timespec='seconds')
+            if target > now + datetime.timedelta(minutes=10) and iso not in taken: return iso
+    return None
 
 
 def buffer_post(text, video_url):
@@ -85,7 +88,7 @@ def buffer_post(text, video_url):
         ... on MutationError { message }
       }
     }'''
-    when = post_time()
+    when = DUE
     variables = {'input': {'text': text, 'channelId': cfg['buffer_channel_id'], 'schedulingType': cfg.get('scheduling', 'notification'),
                            **({'mode': 'customScheduled', 'dueAt': when} if when else {'mode': 'shareNow'}), 'assets': [{'video': {'url': video_url, 'metadata': {'thumbnailOffset': 1500}}}]}}
     req = urllib.request.Request('https://api.buffer.com', data=json.dumps({'query': q, 'variables': variables}).encode(),
@@ -104,24 +107,30 @@ def buffer_post(text, video_url):
 if not DRY and not (os.environ.get('CLOUDINARY_URL') and os.environ.get('BUFFER_API_KEY')):
     print('CLOUDINARY_URL or BUFFER_API_KEY secret is not set yet; not posting')
     sys.exit(0)
-nxt = next_part()
-if not nxt:
-    print('nothing to post today (next part not rendered yet, or every series is finished)')
-    sys.exit(0)
-series, n, meta, path = nxt
-caption = f"{cfg['caption_prefix']}: {meta['title']}, " + ('Final Part' if n == meta.get('parts') else f'Part {n}')
-if n > 1:
-    caption += '. Part 1 is in the playlist'
-caption += f". {meta['hashtags']}"
-public_id = f"{cfg['cloudinary_folder']}/{series}__part{n}"
-print(f'posting {series} part {n}: {caption}')
-if DRY:
-    print('DRY_RUN: not uploading or posting')
-    sys.exit(0)
-url = cloudinary_upload(path, public_id)
-print('cloudinary:', url)
-post_id = buffer_post(caption, url)
-print('buffer post:', post_id)
-state['posted'].append({'series': series, 'part': n, 'buffer_post_id': post_id, 'video_url': url,
-                        'posted_at': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')})
-json.dump(state, open(state_path, 'w'), indent=2)
+PER_RUN = int(cfg.get('posts_per_run', 2))
+made = 0
+while made < PER_RUN:
+    nxt = next_part()
+    if not nxt:
+        print('nothing more to post (next part not rendered yet, or every series is finished)')
+        break
+    series, n, meta, path = nxt
+    caption = f"{cfg['caption_prefix']}: {meta['title']}, " + ('Final Part' if n == meta.get('parts') else f'Part {n}')
+    if n > 1:
+        caption += '. Part 1 is in the playlist'
+    caption += f". {meta['hashtags']}"
+    public_id = f"{cfg['cloudinary_folder']}/{series}__part{n}"
+    DUE = post_time()
+    print(f'posting {series} part {n} for {DUE}: {caption}')
+    if DRY:
+        print('DRY_RUN: not uploading or posting')
+        done.add((series, n)); state['posted'].append({'series': series, 'part': n, 'due': DUE}); made += 1; continue
+    url = cloudinary_upload(path, public_id)
+    print('cloudinary:', url)
+    post_id = buffer_post(caption, url)
+    print('buffer post:', post_id)
+    state['posted'].append({'series': series, 'part': n, 'buffer_post_id': post_id, 'video_url': url, 'due': DUE,
+                            'posted_at': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')})
+    done.add((series, n))
+    json.dump(state, open(state_path, 'w'), indent=2)
+    made += 1
