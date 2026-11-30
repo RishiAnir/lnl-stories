@@ -26,7 +26,7 @@ segs, _ = m.transcribe(wav, language='en', beam_size=5, word_timestamps=False)
 heard = ' '.join(s.text.strip() for s in segs)
 heard = re.sub(r'(?i)fold it up', 'folded up', heard)   # Whisper hears "folded up" as "fold it up" (l29)
 want = ' '.join(l['spoken'] for l in S['lines'])
-SAME = {'isle': 'aisle', 'root': 'route', '3rd': 'third', 'needle': 'needles', 'rule': 'rules', '7s': 'sevens', 'creep': 'creak', 'creeps': 'creaks'}   # sound-alikes Whisper may write for a script word (route/root sound the same; "lists stops" runs the s together; the per-line check heard both clearly)
+SAME = {'q': 'cue', 'queue': 'cue', 'isle': 'aisle', 'root': 'route', '3rd': 'third', 'needle': 'needles', 'rule': 'rules', '7s': 'sevens', 'creep': 'creak', 'creeps': 'creaks'}   # sound-alikes Whisper may write for a script word (route/root sound the same; "lists stops" runs the s together; the per-line check heard both clearly)
 # Chatterbox reads some contractions in full and Whisper writes clock times as digits (1058): neither is a misread
 CONTRACT = {"door's": 'door is'}
 for k_, v_ in CONTRACT.items(): want = want.replace(k_, v_).replace(k_.capitalize(), v_.capitalize())
@@ -60,7 +60,7 @@ abbr = [x for x in abbr if x != 'g']   # "the loops on the g's" (l15)
 _inits = {m.lower() for m in re.findall(r"\b([A-Z])\.", ' '.join(L['spoken'] for L in json.load(open(os.path.join(HERE, 'lines.json'), encoding='utf-8'))['lines']))}
 abbr = [x for x in abbr if x not in _inits]
 _lone = set(re.findall(r"\b([a-z])\b", ' '.join(L['spoken'] for L in json.load(open(os.path.join(HERE, 'lines.json'), encoding='utf-8'))['lines']).lower()))
-abbr = [x for x in abbr if x not in _lone]   # letters the script says on their own ("Row J")   # initials the script itself uses ("J. Avery")
+abbr = [x for x in abbr if x not in _lone and SAME.get(x, x) == x]   # letters the script says on their own ("Row J")   # initials the script itself uses ("J. Avery")
 if abbr: fail.append(f'abbreviation/letters heard: {abbr}')
 else: print('2. no spelled-out abbreviations or stray letters')
 
