@@ -1,0 +1,979 @@
+{
+ "shots": [
+  {
+   "line": "l00",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "grey",
+     "size": "medium",
+     "x": 540,
+     "pose": "sit",
+     "expr": "neutral",
+     "look": [
+      0,
+      -20
+     ],
+     "hold": "book"
+    },
+    {
+     "who": "you",
+     "size": "wide",
+     "x": 800,
+     "pose": "stand",
+     "expr": "scared",
+     "look": [
+      540,
+      960
+     ]
+    }
+   ],
+   "chip": {
+    "time": "1:02",
+    "ampm": "AM",
+    "line": "PART 2 · THE ATTENDANT"
+   },
+   "tense": true
+  },
+  {
+   "line": "l01",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "grey",
+     "size": "close",
+     "x": 540,
+     "pose": "sit",
+     "expr": "neutral",
+     "look": [
+      0,
+      -20
+     ],
+     "hold": "book"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l02",
+   "insert": "sc_paper",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.15,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "grey",
+     "size": "close",
+     "x": 540,
+     "pose": "hold",
+     "expr": "neutral",
+     "look": [
+      0,
+      0
+     ],
+     "hold": "book"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l03",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "scared",
+     "look": [
+      540,
+      960
+     ]
+    }
+   ],
+   "tense": true,
+   "shake": {
+    "at": "freeze"
+   }
+  },
+  {
+   "line": "l04",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "grey",
+     "size": "medium",
+     "x": 540,
+     "pose": "sit",
+     "expr": "stern",
+     "look": [
+      0,
+      -20
+     ],
+     "talk": "quote",
+     "hold": "book"
+    },
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "shocked",
+     "look": [
+      540,
+      960
+     ]
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l05",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "grey",
+     "size": "medium",
+     "x": 540,
+     "pose": "sit",
+     "expr": "stern",
+     "look": [
+      0,
+      -20
+     ],
+     "talk": "quote",
+     "hold": "book"
+    },
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "shocked",
+     "look": [
+      540,
+      960
+     ]
+    }
+   ],
+   "tense": true,
+   "sfx": [
+    {
+     "type": "sting",
+     "at": "load"
+    }
+   ]
+  },
+  {
+   "line": "l06",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "grey",
+     "size": "medium",
+     "x": 540,
+     "pose": "sit",
+     "expr": "stern",
+     "look": [
+      0,
+      -20
+     ],
+     "talk": "quote",
+     "hold": "book"
+    },
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "shocked",
+     "look": [
+      540,
+      960
+     ]
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l07",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "scared",
+     "look": [
+      540,
+      960
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "clank",
+     "at": "catches"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l08",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "angry",
+     "look": [
+      540,
+      960
+     ],
+     "talk": "quote"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l09",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "grey",
+     "size": "medium",
+     "x": 540,
+     "pose": "sit",
+     "expr": "suspicious",
+     "look": [
+      0,
+      -20
+     ],
+     "talk": "quote",
+     "hold": "book"
+    },
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "worried",
+     "look": [
+      540,
+      960
+     ]
+    }
+   ],
+   "tense": true,
+   "sfx": [
+    {
+     "type": "sting",
+     "at": "clean"
+    }
+   ]
+  },
+  {
+   "line": "l10",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "grey",
+     "size": "medium",
+     "x": 540,
+     "pose": "sit",
+     "expr": "stern",
+     "look": [
+      0,
+      -20
+     ],
+     "talk": "quote",
+     "hold": "book"
+    },
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "worried",
+     "look": [
+      540,
+      960
+     ]
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l11",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "grey",
+     "size": "close",
+     "x": 540,
+     "pose": "sit",
+     "expr": "stern",
+     "look": [
+      0,
+      -20
+     ],
+     "talk": "quote",
+     "hold": "book"
+    },
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "worried",
+     "look": [
+      540,
+      960
+     ]
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l12",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "grey",
+     "size": "medium",
+     "x": 540,
+     "pose": "sit",
+     "expr": "stern",
+     "look": [
+      0,
+      -20
+     ],
+     "talk": "quote",
+     "hold": "book"
+    },
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "worried",
+     "look": [
+      540,
+      960
+     ]
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l13",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "scared",
+     "look": [
+      540,
+      960
+     ],
+     "talk": "quote"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l14",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "grey",
+     "size": "medium",
+     "x": 540,
+     "pose": "sit",
+     "expr": "sad",
+     "look": [
+      0,
+      -20
+     ],
+     "talk": "quote",
+     "hold": "book"
+    },
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "shocked",
+     "look": [
+      540,
+      960
+     ]
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l15",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "worried",
+     "look": [
+      540,
+      960
+     ],
+     "hold": "phone"
+    }
+   ],
+   "card": {
+    "kind": "phone",
+    "text": "Missed call: Mom"
+   },
+   "sfx": [
+    {
+     "type": "buzz",
+     "at": "buzzes"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l16",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "grey",
+     "size": "medium",
+     "x": 540,
+     "pose": "sit",
+     "expr": "stern",
+     "look": [
+      0,
+      -20
+     ],
+     "talk": "quote",
+     "hold": "book"
+    },
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "worried",
+     "look": [
+      540,
+      960
+     ]
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l17",
+   "bg": "sc_lost",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "wide",
+     "x": 540,
+     "pose": "walk",
+     "expr": "scared",
+     "look": [
+      0,
+      0
+     ],
+     "walk": [
+      300,
+      540
+     ]
+    }
+   ],
+   "tense": true,
+   "sfx": [
+    {
+     "type": "step",
+     "at": "walk"
+    }
+   ]
+  },
+  {
+   "line": "l18",
+   "bg": "sc_lost",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "shocked",
+     "look": [
+      0,
+      0
+     ]
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l19",
+   "bg": "sc_lost",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "shocked",
+     "look": [
+      0,
+      0
+     ]
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l20",
+   "bg": "sc_lost",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "shocked",
+     "look": [
+      0,
+      0
+     ]
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l21",
+   "bg": "sc_lost",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.15,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "shocked",
+     "look": [
+      0,
+      0
+     ]
+    }
+   ],
+   "tense": true,
+   "sfx": [
+    {
+     "type": "sting",
+     "at": "stops"
+    }
+   ]
+  },
+  {
+   "line": "l22",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "grey",
+     "size": "medium",
+     "x": 540,
+     "pose": "sit",
+     "expr": "stern",
+     "look": [
+      0,
+      -20
+     ],
+     "talk": "quote",
+     "hold": "book"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l23",
+   "insert": "sc_control",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.15,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "worried",
+     "look": [
+      540,
+      960
+     ]
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l24",
+   "insert": "sc_control",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.15,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [],
+   "sfx": [
+    {
+     "type": "beep",
+     "at": "seventy-nine"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l25",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "shocked",
+     "look": [
+      540,
+      960
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "pops"
+    }
+   ],
+   "tense": true,
+   "shake": {
+    "at": "pops"
+   }
+  },
+  {
+   "line": "l26",
+   "insert": "sc_lint",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.15,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [],
+   "sfx": [
+    {
+     "type": "rustle",
+     "at": "spills"
+    },
+    {
+     "type": "static",
+     "at": "rasp"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l27",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "shocked",
+     "look": [
+      540,
+      960
+     ]
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l28",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "wide",
+     "x": 540,
+     "pose": "stand",
+     "expr": "worried",
+     "look": [
+      540,
+      960
+     ]
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l29",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "worried",
+     "look": [
+      0,
+      0
+     ]
+    }
+   ],
+   "tense": true,
+   "sfx": [
+    {
+     "type": "buzz",
+     "at": "deepens"
+    }
+   ]
+  },
+  {
+   "line": "l30",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "wide",
+     "x": 540,
+     "pose": "stand",
+     "expr": "worried",
+     "look": [
+      540,
+      960
+     ]
+    }
+   ],
+   "tense": true
+  }
+ ],
+ "end": {
+  "title": "FINAL PART",
+  "hook": "Whose cycle just finished?"
+ },
+ "reveal": "l26"
+}
