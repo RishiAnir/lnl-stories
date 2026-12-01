@@ -1,0 +1,243 @@
+{
+ "voice": "chatterbox",
+ "exaggeration": 0.5,
+ "cfg": 0.5,
+ "lead": 0.8,
+ "pause": 0.2,
+ "scenePause": 0.4,
+ "chunks": [
+  [
+   "l00"
+  ],
+  [
+   "l01"
+  ],
+  [
+   "l02"
+  ],
+  [
+   "l03"
+  ],
+  [
+   "l04"
+  ],
+  [
+   "l05"
+  ],
+  [
+   "l06"
+  ],
+  [
+   "l07"
+  ],
+  [
+   "l08"
+  ],
+  [
+   "l09"
+  ],
+  [
+   "l10"
+  ],
+  [
+   "l11"
+  ],
+  [
+   "l12"
+  ],
+  [
+   "l13"
+  ],
+  [
+   "l14"
+  ],
+  [
+   "l15"
+  ],
+  [
+   "l16"
+  ],
+  [
+   "l17"
+  ],
+  [
+   "l18"
+  ],
+  [
+   "l19"
+  ],
+  [
+   "l20"
+  ],
+  [
+   "l21"
+  ],
+  [
+   "l22"
+  ],
+  [
+   "l23"
+  ],
+  [
+   "l24"
+  ],
+  [
+   "l25"
+  ],
+  [
+   "l26"
+  ],
+  [
+   "l27"
+  ]
+ ],
+ "lines": [
+  {
+   "id": "l00",
+   "spoken": "You're back in the booth. Marlene demands a double feature. The film shows your unfinished past.",
+   "caption": "You're back in the booth.",
+   "scene": true,
+   "hold": 0.6
+  },
+  {
+   "id": "l01",
+   "spoken": "The padlock hits pavement. Marlene appears in the booth door.",
+   "caption": "padlock hits **pavement**",
+   "scene": true
+  },
+  {
+   "id": "l02",
+   "spoken": "You freeze. The house reel just ended. She smiles, popcorn-yellow nails catching light. Her keys hang silent at her belt.",
+   "caption": "you freeze **smiles**"
+  },
+  {
+   "id": "l03",
+   "spoken": "Your throat tightens. The Strand doesn't let you quit. Every fiber screams to run.",
+   "caption": "throat tightens **quit**"
+  },
+  {
+   "id": "l04",
+   "spoken": "She says, \"Management requires a double feature, honey.\"",
+   "caption": "double feature **honey**"
+  },
+  {
+   "id": "l05",
+   "spoken": "You ask, \"What about Saturday? I'm not scheduled.\"",
+   "caption": "Saturday scheduled **ask**"
+  },
+  {
+   "id": "l06",
+   "spoken": "She taps the doorframe twice. \"The schedule is absolute.\"",
+   "caption": "taps doorframe **absolute**"
+  },
+  {
+   "id": "l07",
+   "spoken": "She loads a fresh can on platter two. White tape reads YOUR TURN.",
+   "caption": "loads can **YOUR TURN**"
+  },
+  {
+   "id": "l08",
+   "spoken": "The projector whirs. Xenon bulb strikes, blinding white through the port.",
+   "caption": "projector whirs **blinding**",
+   "scene": true
+  },
+  {
+   "id": "l09",
+   "spoken": "On screen, a title card. Your handwriting bleeds into emulsion: The Long Drive. Part Two.",
+   "caption": "title card **Part Two**"
+  },
+  {
+   "id": "l10",
+   "spoken": "Eli's voice whispers from the spare stool. \"You didn't finish.\"",
+   "caption": "voice whispers **finish**"
+  },
+  {
+   "id": "l11",
+   "spoken": "You spin around. The stool is empty. Only the cold Zippo remains. Dust motes dance in the beam.",
+   "caption": "spin around **empty**"
+  },
+  {
+   "id": "l12",
+   "spoken": "The Zippo flint sparks. No flame catches. Metal clicks, hollow in the quiet.",
+   "caption": "flint sparks **no flame**"
+  },
+  {
+   "id": "l13",
+   "spoken": "The film rolls. Car interior. Rain hammers the windshield. Your brother screams.",
+   "caption": "film rolls **screams**"
+  },
+  {
+   "id": "l14",
+   "spoken": "This time your hand reaches across the seat. You grab his wrist.",
+   "caption": "hand reaches **grab**"
+  },
+  {
+   "id": "l15",
+   "spoken": "The frame holds. Emulsion freezes on your fingers clasped tight. Time stops inside the projector gate.",
+   "caption": "frame holds **clasped**"
+  },
+  {
+   "id": "l16",
+   "spoken": "The screen glow paints your face. You watch yourself save him. Relief floods you, sharp and sudden.",
+   "caption": "screen glow **save**"
+  },
+  {
+   "id": "l17",
+   "spoken": "You breathe. The projector clatters. Tail out approaches.",
+   "caption": "projector clatters **tail out**"
+  },
+  {
+   "id": "l18",
+   "spoken": "You splice white leader. Scratch THE END in jagged letters with grease pencil.",
+   "caption": "splice leader **THE END**"
+  },
+  {
+   "id": "l19",
+   "spoken": "Film burns through the gate. The bulb pops. Darkness swallows the booth.",
+   "caption": "film burns **darkness**",
+   "scene": true
+  },
+  {
+   "id": "l20",
+   "spoken": "Your ears ring. The silence presses against your eardrums. You swallow, throat dry and raw.",
+   "caption": "ears ring **silence**"
+  },
+  {
+   "id": "l21",
+   "spoken": "Chains rattle outside. Padlock hits pavement. Front doors swing wide.",
+   "caption": "chains rattle **wide**",
+   "scene": true
+  },
+  {
+   "id": "l22",
+   "spoken": "Dawn light bleeds through the port glass. The incoming rack glows.",
+   "caption": "dawn bleeds **glows**",
+   "scene": true
+  },
+  {
+   "id": "l23",
+   "spoken": "A second sticky note appears on the can: Be here.",
+   "caption": "sticky note **Be here**"
+  },
+  {
+   "id": "l24",
+   "spoken": "The yellow paper flutters in a draft that shouldn't exist. Cold air slips through the port.",
+   "caption": "paper flutters **draft**"
+  },
+  {
+   "id": "l25",
+   "spoken": "Your phone buzzes. Calendar alert: Saturday Midnight. Shift starts in five hours.",
+   "caption": "phone buzzes **shift starts**"
+  },
+  {
+   "id": "l26",
+   "spoken": "You stare at the port glass. Your reflection wears a headlamp strapped to its wrist. The same grease stain marks its thumb.",
+   "caption": "stare reflection **headlamp**"
+  },
+  {
+   "id": "l27",
+   "spoken": "The projector hums steady. Night shift begins again.",
+   "caption": "projector hums **begins**"
+  }
+ ]
+}

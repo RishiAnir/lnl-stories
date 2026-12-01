@@ -1,0 +1,304 @@
+{
+ "voice": "chatterbox",
+ "exaggeration": 0.5,
+ "cfg": 0.5,
+ "lead": 0.8,
+ "pause": 0.2,
+ "scenePause": 0.4,
+ "chunks": [
+  [
+   "l00"
+  ],
+  [
+   "l01"
+  ],
+  [
+   "l02"
+  ],
+  [
+   "l03"
+  ],
+  [
+   "l04"
+  ],
+  [
+   "l05"
+  ],
+  [
+   "l06"
+  ],
+  [
+   "l07"
+  ],
+  [
+   "l08"
+  ],
+  [
+   "l09"
+  ],
+  [
+   "l10"
+  ],
+  [
+   "l11"
+  ],
+  [
+   "l12"
+  ],
+  [
+   "l13"
+  ],
+  [
+   "l14"
+  ],
+  [
+   "l15"
+  ],
+  [
+   "l16"
+  ],
+  [
+   "l17"
+  ],
+  [
+   "l18"
+  ],
+  [
+   "l19"
+  ],
+  [
+   "l20"
+  ],
+  [
+   "l21"
+  ],
+  [
+   "l22"
+  ],
+  [
+   "l23"
+  ],
+  [
+   "l24"
+  ],
+  [
+   "l25"
+  ],
+  [
+   "l26"
+  ],
+  [
+   "l27"
+  ],
+  [
+   "l28"
+  ],
+  [
+   "l29"
+  ],
+  [
+   "l30"
+  ],
+  [
+   "l31"
+  ]
+ ],
+ "lines": [
+  {
+   "id": "l00",
+   "spoken": "You're alone in the laundromat at three in the morning, your cycle running, the grey man gone, and your hoodie tagged for tonight.",
+   "caption": "You're alone in the laundromat",
+   "scene": true,
+   "hold": 0.6
+  },
+  {
+   "id": "l01",
+   "spoken": "The dryer's death rattle still rings in your ears.",
+   "caption": "**dryer's death rattle** rings",
+   "scene": false
+  },
+  {
+   "id": "l02",
+   "spoken": "You watch the lint fingerprint smear across the metal floor.",
+   "caption": "**lint fingerprint** smear",
+   "scene": false
+  },
+  {
+   "id": "l03",
+   "spoken": "The newspaper on the folding table twitches in a draft that doesn't exist.",
+   "caption": "**newspaper twitches** draft",
+   "scene": false
+  },
+  {
+   "id": "l04",
+   "spoken": "You snatch it up. The red-circled obituary stares back, the name smudged under a thumbprint.",
+   "caption": "**snatch it up** obituary",
+   "scene": false
+  },
+  {
+   "id": "l05",
+   "spoken": "Your phone screen lights up. A text from Mom: \"Where are you?\"",
+   "caption": "**phone screen** lights",
+   "scene": false
+  },
+  {
+   "id": "l06",
+   "spoken": "You type 'I'm not done,' then delete it. The screen goes dark.",
+   "caption": "**type delete** screen dark",
+   "scene": false
+  },
+  {
+   "id": "l07",
+   "spoken": "Unit thirteen's panel ticks down. One seventy-two minutes left.",
+   "caption": "**panel ticks** minutes left",
+   "scene": false
+  },
+  {
+   "id": "l08",
+   "spoken": "Your psychology textbook sits open on the counter. Every page is blank.",
+   "caption": "**textbook sits** blank pages",
+   "scene": false
+  },
+  {
+   "id": "l09",
+   "spoken": "Blank. You've been turning the same page for three semesters.",
+   "caption": "**Blank turning** same page",
+   "scene": false
+  },
+  {
+   "id": "l10",
+   "spoken": "Degree half-finished. Mom's voicemails stacking up. Dad's funeral you drove past.",
+   "caption": "**Degree half-finished** voicemails stacking",
+   "scene": false
+  },
+  {
+   "id": "l11",
+   "spoken": "The weight settles on your chest, wet and hot as steam.",
+   "caption": "**weight settles** chest",
+   "scene": false
+  },
+  {
+   "id": "l12",
+   "spoken": "The man in grey said you could let it finish. Become the next ghost in a grey sweatsuit.",
+   "caption": "**man grey said** ghost",
+   "scene": false
+  },
+  {
+   "id": "l13",
+   "spoken": "Or crack the door mid-cycle and haul the weight back.",
+   "caption": "**crack door** haul weight",
+   "scene": false
+  },
+  {
+   "id": "l14",
+   "spoken": "You choose the weight.",
+   "caption": "**choose the weight**",
+   "scene": false
+  },
+  {
+   "id": "l15",
+   "spoken": "You wrench Unit thirteen open at one seventy-two.",
+   "caption": "**wrench Unit thirteen** open",
+   "scene": true,
+   "hold": 1.0
+  },
+  {
+   "id": "l16",
+   "spoken": "Steam geysers out, scalding your face, your arms.",
+   "caption": "**Steam geysers** scalding",
+   "scene": false
+  },
+  {
+   "id": "l17",
+   "spoken": "You shove your arm in, fingers clamping on something dry.",
+   "caption": "**shove arm** clamping dry",
+   "scene": false
+  },
+  {
+   "id": "l18",
+   "spoken": "A high school jersey. Number fourteen. Yours.",
+   "caption": "**high school jersey** Yours",
+   "scene": false
+  },
+  {
+   "id": "l19",
+   "spoken": "You yank it on over the hoodie. It reeks of old detergent and rain.",
+   "caption": "**yank it on** reeks",
+   "scene": false
+  },
+  {
+   "id": "l20",
+   "spoken": "The machine shrieks. Like canvas tearing.",
+   "caption": "**machine shrieks** canvas tearing",
+   "scene": false,
+   "hold": 1.0
+  },
+  {
+   "id": "l21",
+   "spoken": "Every fluorescent tube pops at once. Glass hails down.",
+   "caption": "**Every tube pops** Glass hails",
+   "scene": false
+  },
+  {
+   "id": "l22",
+   "spoken": "Pitch black. Only the cherry exit signs bleed light.",
+   "caption": "**Pitch black** exit signs",
+   "scene": false
+  },
+  {
+   "id": "l23",
+   "spoken": "Dawn hammers through the plate glass.",
+   "caption": "**Dawn hammers** plate glass",
+   "scene": true
+  },
+  {
+   "id": "l24",
+   "spoken": "You're folding laundry. The rhythm is steady. Familiar.",
+   "caption": "**folding laundry** steady Familiar",
+   "scene": false
+  },
+  {
+   "id": "l25",
+   "spoken": "The front door chimes. Doris unlocks it, steps in.",
+   "caption": "**front door chimes** Doris",
+   "scene": true
+  },
+  {
+   "id": "l26",
+   "spoken": "She stops. \"You're still here.\"",
+   "caption": "**stops You're still**",
+   "scene": false
+  },
+  {
+   "id": "l27",
+   "spoken": "You smile, folding a grey sweatshirt. \"Someone has to tend the machines.\"",
+   "caption": "**smile folding** tend machines",
+   "scene": false
+  },
+  {
+   "id": "l28",
+   "spoken": "She nods, clipboard clicking. \"Cycle complete.\"",
+   "caption": "**nods clipboard clicking** Cycle",
+   "scene": false
+  },
+  {
+   "id": "l29",
+   "spoken": "You glance at the lost-and-found bin. A grey crewneck sits on top, freshly folded.",
+   "caption": "**glance lost-and-found** crewneck folded",
+   "scene": false,
+   "hold": 1.0
+  },
+  {
+   "id": "l30",
+   "spoken": "No tag. No name. Just the ghost of menthol rub.",
+   "caption": "**No tag** ghost menthol",
+   "scene": false
+  },
+  {
+   "id": "l31",
+   "spoken": "The machine hums low. A new cycle starts.",
+   "caption": "**machine hums** new cycle",
+   "scene": false
+  }
+ ]
+}

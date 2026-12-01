@@ -1,0 +1,268 @@
+{
+ "voice": "chatterbox",
+ "exaggeration": 0.5,
+ "cfg": 0.5,
+ "lead": 0.8,
+ "pause": 0.2,
+ "scenePause": 0.4,
+ "chunks": [
+  [
+   "l00"
+  ],
+  [
+   "l01"
+  ],
+  [
+   "l02"
+  ],
+  [
+   "l03"
+  ],
+  [
+   "l04"
+  ],
+  [
+   "l05"
+  ],
+  [
+   "l06"
+  ],
+  [
+   "l07"
+  ],
+  [
+   "l08"
+  ],
+  [
+   "l09"
+  ],
+  [
+   "l10"
+  ],
+  [
+   "l11"
+  ],
+  [
+   "l12"
+  ],
+  [
+   "l13"
+  ],
+  [
+   "l14"
+  ],
+  [
+   "l15"
+  ],
+  [
+   "l16"
+  ],
+  [
+   "l17"
+  ],
+  [
+   "l18"
+  ],
+  [
+   "l19"
+  ],
+  [
+   "l20"
+  ],
+  [
+   "l21"
+  ],
+  [
+   "l22"
+  ],
+  [
+   "l23"
+  ],
+  [
+   "l24"
+  ],
+  [
+   "l25"
+  ],
+  [
+   "l26"
+  ],
+  [
+   "l27"
+  ],
+  [
+   "l28"
+  ],
+  [
+   "l29"
+  ],
+  [
+   "l30"
+  ]
+ ],
+ "lines": [
+  {
+   "id": "l00",
+   "spoken": "Your hoodie sits in the lost-and-found tagged with tonight's date. A receipt names you for the 2 AM cycle.",
+   "caption": "Your hoodie sits in the",
+   "scene": true,
+   "hold": 0.6
+  },
+  {
+   "id": "l01",
+   "spoken": "The man in grey was not there a minute ago.",
+   "caption": "**man in grey** not there",
+   "scene": true
+  },
+  {
+   "id": "l02",
+   "spoken": "He sits at the folding table, faded crewneck, pilled elbows, matching joggers, white Velcro sneakers.",
+   "caption": "**sits at** folding table"
+  },
+  {
+   "id": "l03",
+   "spoken": "A newspaper rests in his hands, dated October fourteen, nineteen ninety-four, folded to the obituaries.",
+   "caption": "**newspaper dated** ninety-four"
+  },
+  {
+   "id": "l04",
+   "spoken": "You freeze. Apron strings bite your fist.",
+   "caption": "**You freeze** apron strings"
+  },
+  {
+   "id": "l05",
+   "spoken": "He doesn't look up. \"She didn't tend her load,\" he says.",
+   "caption": "**She didn't** tend load"
+  },
+  {
+   "id": "l06",
+   "spoken": "\"Now she is the load.\" Voice dry as lint.",
+   "caption": "**Now she** is load"
+  },
+  {
+   "id": "l07",
+   "spoken": "You step back. Heel catches a dryer vent.",
+   "caption": "**You step** back heel"
+  },
+  {
+   "id": "l08",
+   "spoken": "\"What load? What are you talking about?\"",
+   "caption": "**What load** talking about"
+  },
+  {
+   "id": "l09",
+   "spoken": "He turns a page. \"This place runs cycles for what people didn't clean up.\"",
+   "caption": "**place runs** cycles for"
+  },
+  {
+   "id": "l10",
+   "spoken": "\"Regrets. Secrets. Calls not made. The cycle washes it clean.\"",
+   "caption": "**Regrets Secrets** calls",
+   "hold": 1.0
+  },
+  {
+   "id": "l11",
+   "spoken": "\"Open the door mid-cycle and the weight transfers to you.\"",
+   "caption": "**Open door** weight transfers"
+  },
+  {
+   "id": "l12",
+   "spoken": "\"Let it finish empty and the clean version walks out hollow.\"",
+   "caption": "**finish empty** walks hollow"
+  },
+  {
+   "id": "l13",
+   "spoken": "You swallow hard. \"Doris just left. She didn't...\"",
+   "caption": "**You swallow** hard Doris"
+  },
+  {
+   "id": "l14",
+   "spoken": "He nods once. \"She didn't make it to her car.\"",
+   "caption": "**He nods** didn't make"
+  },
+  {
+   "id": "l15",
+   "spoken": "Your phone buzzes. No message. Missed call from Mom.",
+   "caption": "**phone buzzes** missed call"
+  },
+  {
+   "id": "l16",
+   "spoken": "He gestures to the lost-and-found bin. \"Look.\"",
+   "caption": "**gestures** lost-and-found bin"
+  },
+  {
+   "id": "l17",
+   "spoken": "You walk over. Legs stiff. The bin overflows with tagged items.",
+   "caption": "**walk over** bin overflows",
+   "scene": true
+  },
+  {
+   "id": "l18",
+   "spoken": "Every tag bears a name and a date of death in red ink.",
+   "caption": "**Every tag** name date"
+  },
+  {
+   "id": "l19",
+   "spoken": "A child's mitten. A paperback novel. A single sock. All labeled.",
+   "caption": "**child's mitten** paperback novel"
+  },
+  {
+   "id": "l20",
+   "spoken": "Your eyes catch a charcoal hoodie folded neat on top. Your hoodie.",
+   "caption": "**eyes catch** charcoal hoodie"
+  },
+  {
+   "id": "l21",
+   "spoken": "The tag bears your name and tonight's date. Your breath stops.",
+   "caption": "**tag bears** name tonight",
+   "hold": 1.0
+  },
+  {
+   "id": "l22",
+   "spoken": "\"That one's yours,\" he says from the table. \"You have to tend it.\"",
+   "caption": "**That one's** yours tend",
+   "scene": true
+  },
+  {
+   "id": "l23",
+   "spoken": "You turn. Unit thirteen's panel changes. Attendant: your name. Cycle: Heavy Duty. One eighty minutes.",
+   "caption": "**panel changes** your name"
+  },
+  {
+   "id": "l24",
+   "spoken": "The timer reads one eighty. Counting down. One seventy-nine. One seventy-eight.",
+   "caption": "**timer reads** one eighty"
+  },
+  {
+   "id": "l25",
+   "spoken": "A dryer next to you pops. The lint trap falls open.",
+   "caption": "**dryer pops** lint trap"
+  },
+  {
+   "id": "l26",
+   "spoken": "Grey fuzz spills out, shaped like a fingerprint. A dry rasp: \"Cycle complete.\"",
+   "caption": "**Grey fuzz** fingerprint spills",
+   "hold": 1.5
+  },
+  {
+   "id": "l27",
+   "spoken": "You stare at the lint, then at the man. He is gone.",
+   "caption": "**stare at** lint man"
+  },
+  {
+   "id": "l28",
+   "spoken": "The folding table empty. Newspaper left behind, obituary circled in red.",
+   "caption": "**table empty** newspaper obituary"
+  },
+  {
+   "id": "l29",
+   "spoken": "Your hoodie tag glows faint. The machine hum deepens.",
+   "caption": "**hoodie tag** glows faint"
+  },
+  {
+   "id": "l30",
+   "spoken": "Three hours until dawn. Your cycle has barely started.",
+   "caption": "**Three hours** until dawn"
+  }
+ ]
+}

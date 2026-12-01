@@ -1,0 +1,294 @@
+{
+ "voice": "chatterbox",
+ "exaggeration": 0.5,
+ "cfg": 0.5,
+ "lead": 0.8,
+ "pause": 0.2,
+ "scenePause": 0.4,
+ "chunks": [
+  [
+   "l00"
+  ],
+  [
+   "l01"
+  ],
+  [
+   "l02"
+  ],
+  [
+   "l03"
+  ],
+  [
+   "l04"
+  ],
+  [
+   "l05"
+  ],
+  [
+   "l06"
+  ],
+  [
+   "l07"
+  ],
+  [
+   "l08"
+  ],
+  [
+   "l09"
+  ],
+  [
+   "l10"
+  ],
+  [
+   "l11"
+  ],
+  [
+   "l12"
+  ],
+  [
+   "l13"
+  ],
+  [
+   "l14"
+  ],
+  [
+   "l15"
+  ],
+  [
+   "l16"
+  ],
+  [
+   "l17"
+  ],
+  [
+   "l18"
+  ],
+  [
+   "l19"
+  ],
+  [
+   "l20"
+  ],
+  [
+   "l21"
+  ],
+  [
+   "l22"
+  ],
+  [
+   "l23"
+  ],
+  [
+   "l24"
+  ],
+  [
+   "l25"
+  ],
+  [
+   "l26"
+  ],
+  [
+   "l27"
+  ],
+  [
+   "l28"
+  ],
+  [
+   "l29"
+  ],
+  [
+   "l30"
+  ]
+ ],
+ "lines": [
+  {
+   "id": "l00",
+   "spoken": "The house reel shows your unfinished film. Eli warns: don't turn around.",
+   "caption": "The house reel shows your",
+   "scene": true,
+   "hold": 0.6
+  },
+  {
+   "id": "l01",
+   "spoken": "Your muscles lock. The screen reflects the booth from behind you.",
+   "caption": "screen reflects **booth**",
+   "scene": false
+  },
+  {
+   "id": "l02",
+   "spoken": "Eli sits beside you. His glove stitches catch the xenon light.",
+   "caption": "glove stitches **xenon**",
+   "scene": false
+  },
+  {
+   "id": "l03",
+   "spoken": "He says, \"The Strand shows what you didn't finish.\"",
+   "caption": "Strand shows **finish**",
+   "scene": false
+  },
+  {
+   "id": "l04",
+   "spoken": "You whisper, \"My film school short. The one I quit.\"",
+   "caption": "film school **quit**",
+   "scene": false
+  },
+  {
+   "id": "l05",
+   "spoken": "He nods. \"Your reel is on platter two. Threading now.\"",
+   "caption": "reel platter **threading**",
+   "scene": false
+  },
+  {
+   "id": "l06",
+   "spoken": "The projector clatters. Sprockets catch. The brain feeds fresh frames.",
+   "caption": "projector clatters **brain**",
+   "scene": false
+  },
+  {
+   "id": "l07",
+   "spoken": "On screen, a title card: handwritten letters bleed into emulsion.",
+   "caption": "title card **handwritten**",
+   "scene": false
+  },
+  {
+   "id": "l08",
+   "spoken": "It reads: The Long Drive. Your handwriting. Your brother's name.",
+   "caption": "The Long Drive **brother's name**",
+   "scene": false
+  },
+  {
+   "id": "l09",
+   "spoken": "Your breath hitches. The film rolls. A car interior. Night.",
+   "caption": "film rolls **night**",
+   "scene": false
+  },
+  {
+   "id": "l10",
+   "spoken": "You see your younger hands on the wheel. Rain hammers windshield.",
+   "caption": "younger hands **rain**",
+   "scene": false
+  },
+  {
+   "id": "l11",
+   "spoken": "Eli says, \"Watch. The bulb burns memory, not electricity.\"",
+   "caption": "bulb burns **memory**",
+   "scene": false
+  },
+  {
+   "id": "l12",
+   "spoken": "The analog clock ticks to twelve fifteen. Red hand jumps.",
+   "caption": "clock ticks **twelve**",
+   "scene": true
+  },
+  {
+   "id": "l13",
+   "spoken": "Marlene's voice crackles over the intercom. \"Double feature, honey. Management insists.\"",
+   "caption": "double feature **management**",
+   "scene": false
+  },
+  {
+   "id": "l14",
+   "spoken": "On the monitor, the film room appears. She loads another can.",
+   "caption": "film room **loads**",
+   "scene": false
+  },
+  {
+   "id": "l15",
+   "spoken": "Her nails flash popcorn yellow. She smiles at the camera.",
+   "caption": "nails flash **camera**",
+   "scene": false
+  },
+  {
+   "id": "l16",
+   "spoken": "You turn to Eli. \"She never left. She's been here all along.\"",
+   "caption": "never left **along**",
+   "scene": false
+  },
+  {
+   "id": "l17",
+   "spoken": "He says, \"The day manager never leaves. She manages the cut.\"",
+   "caption": "day manager **cut**",
+   "scene": false
+  },
+  {
+   "id": "l18",
+   "spoken": "The film cuts. The car swerves. Headlights blind. Metal screams.",
+   "caption": "car swerves **screams**",
+   "scene": false
+  },
+  {
+   "id": "l19",
+   "spoken": "You flinch. The frame freezes. Your brother's face, illuminated.",
+   "caption": "The frame freezes **brother's face**",
+   "scene": false
+  },
+  {
+   "id": "l20",
+   "spoken": "Eli leans close. \"The ending you didn't write. Write it now.\"",
+   "caption": "ending write **now**",
+   "scene": false
+  },
+  {
+   "id": "l21",
+   "spoken": "Your fingers find the splicing block. Cement. Tape. Grease pencil.",
+   "caption": "fingers splicing **pencil**",
+   "scene": false
+  },
+  {
+   "id": "l22",
+   "spoken": "You scratch white leader. THE END in jagged letters.",
+   "caption": "scratch leader **END**",
+   "scene": false
+  },
+  {
+   "id": "l23",
+   "spoken": "The film feeds into the gate. The bulb flares brighter.",
+   "caption": "film feeds **brighter**",
+   "scene": false
+  },
+  {
+   "id": "l24",
+   "spoken": "The melted frame from earlier shudders. Emulsion bubbles.",
+   "caption": "melted frame **bubbles**",
+   "scene": false
+  },
+  {
+   "id": "l25",
+   "spoken": "Your face on screen turns. It looks at you. It smiles.",
+   "caption": "face turns **smiles**",
+   "scene": false
+  },
+  {
+   "id": "l26",
+   "spoken": "The projector whines. The xenon bulb pops. Darkness floods the booth.",
+   "caption": "bulb pops **darkness**",
+   "scene": false,
+   "hold": 1.0
+  },
+  {
+   "id": "l27",
+   "spoken": "Chains rattle at the front doors. The padlock hits pavement.",
+   "caption": "chains rattle **pavement**",
+   "scene": false
+  },
+  {
+   "id": "l28",
+   "spoken": "Eli's Zippo sits on the block. Empty. No flame.",
+   "caption": "Zippo empty **flame**",
+   "scene": false
+  },
+  {
+   "id": "l29",
+   "spoken": "Dawn light bleeds through the port glass. The reel runs out.",
+   "caption": "dawn light **reel**",
+   "scene": false
+  },
+  {
+   "id": "l30",
+   "spoken": "A new can appears on the incoming rack. Sticky note: Saturday Midnight.",
+   "caption": "new can **Saturday**",
+   "scene": false,
+   "hold": 1.0
+  }
+ ]
+}
