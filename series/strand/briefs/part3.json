@@ -1,0 +1,978 @@
+{
+  "part": 3,
+  "title": "Final Cut",
+  "days": "Day 1, 2:00 AM to Dawn",
+  "recap": "You're back in the booth. Marlene demands a double feature. The film shows your unfinished past.",
+  "summary": "Marlene returns at the booth door, insisting on a double feature. She loads a can labeled YOUR TURN. The projector strikes, screening The Long Drive Part Two — your handwriting. Eli's voice whispers you didn't finish. The film replays the car crash; this time you reach your brother and the frame freezes. You splice an ending, the bulb pops, chains fall, doors open. Dawn reveals a second sticky note: Be here. Your phone alerts a Saturday midnight shift. The projector hums steady as the cycle begins again.",
+  "new_assets": [
+    {
+      "type": "set",
+      "name": "fc_incoming",
+      "description": "Incoming rack close-up: metal shelf with film cans, one can with a yellow sticky note reading Saturday Midnight. Dim dawn light."
+    }
+  ],
+  "numbers_on_screen": [
+    "2:00",
+    "6:00"
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "scene": true,
+      "spoken": "The padlock hits pavement. Marlene appears in the booth door.",
+      "caption": "padlock hits **pavement**"
+    },
+    {
+      "id": "l02",
+      "spoken": "You freeze. The house reel just ended. She smiles, popcorn-yellow nails catching light. Her keys hang silent at her belt.",
+      "caption": "you freeze **smiles**"
+    },
+    {
+      "id": "l03",
+      "spoken": "Your throat tightens. The Strand doesn't let you quit. Every fiber screams to run.",
+      "caption": "throat tightens **quit**"
+    },
+    {
+      "id": "l04",
+      "spoken": "She says, \"Management requires a double feature, honey.\"",
+      "caption": "double feature **honey**"
+    },
+    {
+      "id": "l05",
+      "spoken": "You ask, \"What about Saturday? I'm not scheduled.\"",
+      "caption": "Saturday scheduled **ask**"
+    },
+    {
+      "id": "l06",
+      "spoken": "She taps the doorframe twice. \"The schedule is absolute.\"",
+      "caption": "taps doorframe **absolute**"
+    },
+    {
+      "id": "l07",
+      "spoken": "She loads a fresh can on platter two. White tape reads YOUR TURN.",
+      "caption": "loads can **YOUR TURN**"
+    },
+    {
+      "id": "l08",
+      "scene": true,
+      "spoken": "The projector whirs. Xenon bulb strikes, blinding white through the port.",
+      "caption": "projector whirs **blinding**"
+    },
+    {
+      "id": "l09",
+      "spoken": "On screen, a title card. Your handwriting bleeds into emulsion: The Long Drive. Part Two.",
+      "caption": "title card **Part Two**"
+    },
+    {
+      "id": "l10",
+      "spoken": "Eli's voice whispers from the spare stool. \"You didn't finish.\"",
+      "caption": "voice whispers **finish**"
+    },
+    {
+      "id": "l11",
+      "spoken": "You spin around. The stool is empty. Only the cold Zippo remains. Dust motes dance in the beam.",
+      "caption": "spin around **empty**"
+    },
+    {
+      "id": "l12",
+      "spoken": "The Zippo flint sparks. No flame catches. Metal clicks, hollow in the quiet.",
+      "caption": "flint sparks **no flame**"
+    },
+    {
+      "id": "l13",
+      "spoken": "The film rolls. Car interior. Rain hammers the windshield. Your brother screams.",
+      "caption": "film rolls **screams**"
+    },
+    {
+      "id": "l14",
+      "spoken": "This time your hand reaches across the seat. You grab his wrist.",
+      "caption": "hand reaches **grab**"
+    },
+    {
+      "id": "l15",
+      "spoken": "The frame holds. Emulsion freezes on your fingers clasped tight. Time stops inside the projector gate.",
+      "caption": "frame holds **clasped**"
+    },
+    {
+      "id": "l16",
+      "spoken": "The screen glow paints your face. You watch yourself save him. Relief floods you, sharp and sudden.",
+      "caption": "screen glow **save**"
+    },
+    {
+      "id": "l17",
+      "spoken": "You breathe. The projector clatters. Tail out approaches.",
+      "caption": "projector clatters **tail out**"
+    },
+    {
+      "id": "l18",
+      "spoken": "You splice white leader. Scratch THE END in jagged letters with grease pencil.",
+      "caption": "splice leader **THE END**"
+    },
+    {
+      "id": "l19",
+      "scene": true,
+      "spoken": "Film burns through the gate. The bulb pops. Darkness swallows the booth.",
+      "caption": "film burns **darkness**"
+    },
+    {
+      "id": "l20",
+      "spoken": "Your ears ring. The silence presses against your eardrums. You swallow, throat dry and raw.",
+      "caption": "ears ring **silence**"
+    },
+    {
+      "id": "l21",
+      "scene": true,
+      "spoken": "Chains rattle outside. Padlock hits pavement. Front doors swing wide.",
+      "caption": "chains rattle **wide**"
+    },
+    {
+      "id": "l22",
+      "scene": true,
+      "spoken": "Dawn light bleeds through the port glass. The incoming rack glows.",
+      "caption": "dawn bleeds **glows**"
+    },
+    {
+      "id": "l23",
+      "spoken": "A second sticky note appears on the can: Be here.",
+      "caption": "sticky note **Be here**"
+    },
+    {
+      "id": "l24",
+      "spoken": "The yellow paper flutters in a draft that shouldn't exist. Cold air slips through the port.",
+      "caption": "paper flutters **draft**"
+    },
+    {
+      "id": "l25",
+      "spoken": "Your phone buzzes. Calendar alert: Saturday Midnight. Shift starts in five hours.",
+      "caption": "phone buzzes **shift starts**"
+    },
+    {
+      "id": "l26",
+      "spoken": "You stare at the port glass. Your reflection wears a headlamp strapped to its wrist. The same grease stain marks its thumb.",
+      "caption": "stare reflection **headlamp**"
+    },
+    {
+      "id": "l27",
+      "spoken": "The projector hums steady. Night shift begins again.",
+      "caption": "projector hums **begins**"
+    }
+  ],
+  "new_backgrounds": {
+    "fc_incoming": "Incoming rack close-up: metal shelf with film cans, one can with a yellow sticky note reading Saturday Midnight. Dim dawn light."
+  },
+  "plan": {
+    "shots": [
+      {
+        "line": "l00",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "dawn",
+        "cast": [
+          {
+            "who": "you",
+            "size": "wide",
+            "x": 540,
+            "pose": "stand",
+            "expr": "worried",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "chip": {
+          "time": "2:00",
+          "ampm": "AM",
+          "line": "PART 3 · FINAL CUT"
+        }
+      },
+      {
+        "line": "l01",
+        "at": "padlock",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.05,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "dawn",
+        "cast": [
+          {
+            "who": "you",
+            "size": "medium",
+            "x": 300,
+            "pose": "stand",
+            "expr": "shocked",
+            "look": [
+              1,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          },
+          {
+            "who": "marlene",
+            "size": "medium",
+            "x": 770,
+            "pose": "stand",
+            "expr": "smile",
+            "look": [
+              -1,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "sfx": [
+          {
+            "type": "thud",
+            "at": "pavement"
+          }
+        ]
+      },
+      {
+        "line": "l02",
+        "at": "freeze",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.1,
+          "z1": 1.15,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "dawn",
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "stand",
+            "expr": "shocked",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "sfx": [
+          {
+            "type": "breath",
+            "at": "freeze"
+          }
+        ]
+      },
+      {
+        "line": "l03",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.1,
+          "z1": 1.15,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "dawn",
+        "cast": [
+          {
+            "who": "you",
+            "size": "medium",
+            "x": 540,
+            "pose": "stand",
+            "expr": "worried",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ]
+      },
+      {
+        "line": "l04",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.1,
+          "z1": 1.15,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "dawn",
+        "cast": [
+          {
+            "who": "marlene",
+            "size": "close",
+            "x": 540,
+            "pose": "stand",
+            "expr": "smile",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "quote",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "tense": true
+      },
+      {
+        "line": "l05",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.1,
+          "z1": 1.15,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "dawn",
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "stand",
+            "expr": "shocked",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "quote",
+            "hold": "",
+            "back": false
+          }
+        ]
+      },
+      {
+        "line": "l06",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.1,
+          "z1": 1.15,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "dawn",
+        "cast": [
+          {
+            "who": "marlene",
+            "size": "medium",
+            "x": 540,
+            "pose": "point",
+            "expr": "stern",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "quote",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "sfx": [
+          {
+            "type": "knock",
+            "at": "taps"
+          }
+        ]
+      },
+      {
+        "line": "l07",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.1,
+          "z1": 1.15,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "dawn",
+        "cast": [
+          {
+            "who": "marlene",
+            "size": "close",
+            "x": 540,
+            "pose": "reach",
+            "expr": "smile",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "quote",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "sfx": [
+          {
+            "type": "clank",
+            "at": "loads"
+          }
+        ]
+      },
+      {
+        "line": "l08",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.1,
+          "z1": 1.2,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "emergency",
+        "cast": [
+          {
+            "who": "you",
+            "size": "wide",
+            "x": 540,
+            "pose": "stand",
+            "expr": "shocked",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [
+          "flicker"
+        ],
+        "sfx": [
+          {
+            "type": "whoosh",
+            "at": "whirs"
+          },
+          {
+            "type": "sting",
+            "at": "strikes"
+          }
+        ],
+        "tense": true,
+        "shake": {
+          "at": "strikes"
+        }
+      },
+      {
+        "line": "l09",
+        "insert": "fc_titlecard",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "emergency",
+        "cast": []
+      },
+      {
+        "line": "l10",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.1,
+          "z1": 1.15,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "emergency",
+        "cast": [
+          {
+            "who": "you",
+            "size": "medium",
+            "x": 540,
+            "pose": "stand",
+            "expr": "scared",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "sfx": [
+          {
+            "type": "static",
+            "at": "whispers"
+          }
+        ],
+        "tense": true
+      },
+      {
+        "line": "l11",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.1,
+          "z1": 1.15,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "emergency",
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "stand",
+            "expr": "shocked",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "sfx": [
+          {
+            "type": "scrape",
+            "at": "spin"
+          }
+        ]
+      },
+      {
+        "line": "l12",
+        "insert": "fc_zippo",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "emergency",
+        "cast": [],
+        "sfx": [
+          {
+            "type": "scrape",
+            "at": "sparks"
+          }
+        ]
+      },
+      {
+        "line": "l13",
+        "bg": "fc_auditorium",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [],
+        "sfx": [
+          {
+            "type": "rustle",
+            "at": "Rain"
+          },
+          {
+            "type": "sting",
+            "at": "screams"
+          }
+        ]
+      },
+      {
+        "line": "l14",
+        "bg": "fc_auditorium",
+        "cam": {
+          "z0": 1.05,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [],
+        "sfx": [
+          {
+            "type": "breath",
+            "at": "reaches"
+          }
+        ]
+      },
+      {
+        "line": "l15",
+        "insert": "fc_gate",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "emergency",
+        "cast": []
+      },
+      {
+        "line": "l16",
+        "bg": "fc_auditorium",
+        "cam": {
+          "z0": 1.05,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [],
+        "sfx": [
+          {
+            "type": "buzz",
+            "at": "glow"
+          }
+        ]
+      },
+      {
+        "line": "l17",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.1,
+          "z1": 1.15,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "emergency",
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "stand",
+            "expr": "worried",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "sfx": [
+          {
+            "type": "clank",
+            "at": "clatters"
+          }
+        ]
+      },
+      {
+        "line": "l18",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.1,
+          "z1": 1.15,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "emergency",
+        "cast": [
+          {
+            "who": "you",
+            "size": "medium",
+            "x": 540,
+            "pose": "reach",
+            "expr": "stern",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "sfx": [
+          {
+            "type": "scrape",
+            "at": "Scratch"
+          }
+        ]
+      },
+      {
+        "line": "l19",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.1,
+          "z1": 1.2,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "emergency",
+        "cast": [
+          {
+            "who": "you",
+            "size": "wide",
+            "x": 540,
+            "pose": "stand",
+            "expr": "shocked",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "fx": [
+          "dark"
+        ],
+        "sfx": [
+          {
+            "type": "boom",
+            "at": "pops"
+          },
+          {
+            "type": "boom",
+            "at": "Darkness"
+          }
+        ],
+        "shake": {
+          "at": "pops"
+        }
+      },
+      {
+        "line": "l20",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.1,
+          "z1": 1.15,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "emergency",
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "cover",
+            "expr": "scared",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "sfx": [
+          {
+            "type": "ring",
+            "at": "ring"
+          }
+        ]
+      },
+      {
+        "line": "l21",
+        "bg": "fc_doors",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "dawn",
+        "cast": [],
+        "sfx": [
+          {
+            "type": "clank",
+            "at": "rattle"
+          },
+          {
+            "type": "thud",
+            "at": "hits"
+          }
+        ]
+      },
+      {
+        "line": "l22",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "dawn",
+        "cast": [
+          {
+            "who": "you",
+            "size": "wide",
+            "x": 540,
+            "pose": "stand",
+            "expr": "worried",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "chip": {
+          "time": "6:00",
+          "ampm": "AM",
+          "line": "PART 3 · FINAL CUT"
+        }
+      },
+      {
+        "line": "l23",
+        "insert": "fc_incoming",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "dawn",
+        "cast": [],
+        "card": {
+          "kind": "page",
+          "text": "Be here"
+        }
+      },
+      {
+        "line": "l24",
+        "insert": "fc_incoming",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "dawn",
+        "cast": [],
+        "sfx": [
+          {
+            "type": "rustle",
+            "at": "flutters"
+          }
+        ]
+      },
+      {
+        "line": "l25",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.1,
+          "z1": 1.15,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "dawn",
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "phone",
+            "expr": "shocked",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "card": {
+          "kind": "phone",
+          "time": "6:00 AM",
+          "alert": "Saturday Midnight Shift starts in five hours"
+        },
+        "sfx": [
+          {
+            "type": "buzz",
+            "at": "buzzes"
+          }
+        ]
+      },
+      {
+        "line": "l26",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.1,
+          "z1": 1.15,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "dawn",
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "stand",
+            "expr": "worried",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ]
+      },
+      {
+        "line": "l27",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.1,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "dawn",
+        "cast": [
+          {
+            "who": "you",
+            "size": "wide",
+            "x": 540,
+            "pose": "stand",
+            "expr": "neutral",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false
+          }
+        ],
+        "sfx": [
+          {
+            "type": "buzz",
+            "at": "hums"
+          }
+        ]
+      }
+    ],
+    "end": {
+      "title": "THE END",
+      "hook": "Will you answer the Saturday midnight call?"
+    },
+    "reveal": "l27"
+  },
+  "end_card": {
+    "title": "THE END",
+    "hook": "Will you answer the Saturday midnight call?"
+  },
+  "continuity_out": "Day 1, 6:00 AM. The house reel has finished. The xenon bulb is dead. Front doors are unchained. Eli's Zippo is empty on the splicing block. A new can labeled 'Saturday Midnight' with a sticky note 'Be here' sits on the incoming rack. Your phone shows a calendar alert for a Saturday midnight shift. You are alone in the booth. The projector hums steady. The Strand's rule persists."
+}

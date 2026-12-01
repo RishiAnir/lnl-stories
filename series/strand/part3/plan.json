@@ -1,0 +1,810 @@
+{
+ "shots": [
+  {
+   "line": "l00",
+   "bg": "fc_booth",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": [
+    {
+     "who": "you",
+     "size": "wide",
+     "x": 540,
+     "pose": "stand",
+     "expr": "worried",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "",
+     "hold": "",
+     "back": false
+    }
+   ],
+   "chip": {
+    "time": "2:00",
+    "ampm": "AM",
+    "line": "PART 3 · FINAL CUT"
+   }
+  },
+  {
+   "line": "l01",
+   "at": "padlock",
+   "bg": "fc_booth",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "shocked",
+     "look": [
+      1,
+      0
+     ],
+     "talk": "",
+     "hold": "",
+     "back": false
+    },
+    {
+     "who": "marlene",
+     "size": "medium",
+     "x": 770,
+     "pose": "stand",
+     "expr": "smile",
+     "look": [
+      -1,
+      0
+     ],
+     "talk": "",
+     "hold": "",
+     "back": false
+    }
+   ],
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "pavement"
+    }
+   ]
+  },
+  {
+   "line": "l02",
+   "at": "freeze",
+   "bg": "fc_booth",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.15,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "shocked",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "",
+     "hold": "",
+     "back": false
+    }
+   ],
+   "sfx": [
+    {
+     "type": "breath",
+     "at": "freeze"
+    }
+   ]
+  },
+  {
+   "line": "l03",
+   "bg": "fc_booth",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.15,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "worried",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "",
+     "hold": "",
+     "back": false
+    }
+   ]
+  },
+  {
+   "line": "l04",
+   "bg": "fc_booth",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.15,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": [
+    {
+     "who": "marlene",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "smile",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "quote",
+     "hold": "",
+     "back": false
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l05",
+   "bg": "fc_booth",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.15,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "shocked",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "quote",
+     "hold": "",
+     "back": false
+    }
+   ]
+  },
+  {
+   "line": "l06",
+   "bg": "fc_booth",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.15,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": [
+    {
+     "who": "marlene",
+     "size": "medium",
+     "x": 540,
+     "pose": "point",
+     "expr": "stern",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "quote",
+     "hold": "",
+     "back": false
+    }
+   ],
+   "sfx": [
+    {
+     "type": "knock",
+     "at": "taps"
+    }
+   ]
+  },
+  {
+   "line": "l07",
+   "bg": "fc_booth",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.15,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": [
+    {
+     "who": "marlene",
+     "size": "close",
+     "x": 540,
+     "pose": "reach",
+     "expr": "smile",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "quote",
+     "hold": "",
+     "back": false
+    }
+   ],
+   "sfx": [
+    {
+     "type": "clank",
+     "at": "loads"
+    }
+   ]
+  },
+  {
+   "line": "l08",
+   "bg": "fc_booth",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.2,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "wide",
+     "x": 540,
+     "pose": "stand",
+     "expr": "shocked",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "",
+     "hold": "",
+     "back": false
+    }
+   ],
+   "fx": [
+    "flicker"
+   ],
+   "sfx": [
+    {
+     "type": "whoosh",
+     "at": "whirs"
+    },
+    {
+     "type": "sting",
+     "at": "strikes"
+    }
+   ],
+   "tense": true,
+   "shake": {
+    "at": "strikes"
+   }
+  },
+  {
+   "line": "l09",
+   "insert": "fc_titlecard",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": []
+  },
+  {
+   "line": "l10",
+   "bg": "fc_booth",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.15,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "scared",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "",
+     "hold": "",
+     "back": false
+    }
+   ],
+   "sfx": [
+    {
+     "type": "static",
+     "at": "whispers"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l11",
+   "bg": "fc_booth",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.15,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "shocked",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "",
+     "hold": "",
+     "back": false
+    }
+   ],
+   "sfx": [
+    {
+     "type": "scrape",
+     "at": "spin"
+    }
+   ]
+  },
+  {
+   "line": "l12",
+   "insert": "fc_zippo",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [],
+   "sfx": [
+    {
+     "type": "scrape",
+     "at": "sparks"
+    }
+   ]
+  },
+  {
+   "line": "l13",
+   "bg": "fc_auditorium",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [],
+   "sfx": [
+    {
+     "type": "rustle",
+     "at": "Rain"
+    },
+    {
+     "type": "sting",
+     "at": "screams"
+    }
+   ]
+  },
+  {
+   "line": "l14",
+   "bg": "fc_auditorium",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [],
+   "sfx": [
+    {
+     "type": "breath",
+     "at": "reaches"
+    }
+   ]
+  },
+  {
+   "line": "l15",
+   "insert": "fc_gate",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": []
+  },
+  {
+   "line": "l16",
+   "bg": "fc_auditorium",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [],
+   "sfx": [
+    {
+     "type": "buzz",
+     "at": "glow"
+    }
+   ]
+  },
+  {
+   "line": "l17",
+   "bg": "fc_booth",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.15,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "worried",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "",
+     "hold": "",
+     "back": false
+    }
+   ],
+   "sfx": [
+    {
+     "type": "clank",
+     "at": "clatters"
+    }
+   ]
+  },
+  {
+   "line": "l18",
+   "bg": "fc_booth",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.15,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "reach",
+     "expr": "stern",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "",
+     "hold": "",
+     "back": false
+    }
+   ],
+   "sfx": [
+    {
+     "type": "scrape",
+     "at": "Scratch"
+    }
+   ]
+  },
+  {
+   "line": "l19",
+   "bg": "fc_booth",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.2,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "wide",
+     "x": 540,
+     "pose": "stand",
+     "expr": "shocked",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "",
+     "hold": "",
+     "back": false
+    }
+   ],
+   "fx": [
+    "dark"
+   ],
+   "sfx": [
+    {
+     "type": "boom",
+     "at": "pops"
+    },
+    {
+     "type": "boom",
+     "at": "Darkness"
+    }
+   ],
+   "shake": {
+    "at": "pops"
+   }
+  },
+  {
+   "line": "l20",
+   "bg": "fc_booth",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.15,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "cover",
+     "expr": "scared",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "",
+     "hold": "",
+     "back": false
+    }
+   ],
+   "sfx": [
+    {
+     "type": "ring",
+     "at": "ring"
+    }
+   ]
+  },
+  {
+   "line": "l21",
+   "bg": "fc_doors",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": [],
+   "sfx": [
+    {
+     "type": "clank",
+     "at": "rattle"
+    },
+    {
+     "type": "thud",
+     "at": "hits"
+    }
+   ]
+  },
+  {
+   "line": "l22",
+   "bg": "fc_booth",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": [
+    {
+     "who": "you",
+     "size": "wide",
+     "x": 540,
+     "pose": "stand",
+     "expr": "worried",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "",
+     "hold": "",
+     "back": false
+    }
+   ],
+   "chip": {
+    "time": "6:00",
+    "ampm": "AM",
+    "line": "PART 3 · FINAL CUT"
+   }
+  },
+  {
+   "line": "l23",
+   "insert": "fc_incoming",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": [],
+   "card": {
+    "kind": "page",
+    "text": "Be here"
+   }
+  },
+  {
+   "line": "l24",
+   "insert": "fc_incoming",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": [],
+   "sfx": [
+    {
+     "type": "rustle",
+     "at": "flutters"
+    }
+   ]
+  },
+  {
+   "line": "l25",
+   "bg": "fc_booth",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.15,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "phone",
+     "expr": "shocked",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "",
+     "hold": "",
+     "back": false
+    }
+   ],
+   "card": {
+    "kind": "phone",
+    "time": "6:00 AM",
+    "alert": "Saturday Midnight Shift starts in five hours"
+   },
+   "sfx": [
+    {
+     "type": "buzz",
+     "at": "buzzes"
+    }
+   ]
+  },
+  {
+   "line": "l26",
+   "bg": "fc_booth",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.15,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "worried",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "",
+     "hold": "",
+     "back": false
+    }
+   ]
+  },
+  {
+   "line": "l27",
+   "bg": "fc_booth",
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": [
+    {
+     "who": "you",
+     "size": "wide",
+     "x": 540,
+     "pose": "stand",
+     "expr": "neutral",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "",
+     "hold": "",
+     "back": false
+    }
+   ],
+   "sfx": [
+    {
+     "type": "buzz",
+     "at": "hums"
+    }
+   ]
+  }
+ ],
+ "end": {
+  "title": "THE END",
+  "hook": "Will you answer the Saturday midnight call?"
+ },
+ "reveal": "l27"
+}
