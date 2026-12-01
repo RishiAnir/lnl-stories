@@ -1,0 +1,1315 @@
+{
+  "part": 2,
+  "title": "Second Feature",
+  "days": "Night 1, 11:59 PM – 1:00 AM",
+  "recap": "The house reel shows your unfinished film. Eli warns: don't turn around.",
+  "summary": "Frozen in the booth, you watch the screen reflect the room from behind. Eli explains the Strand's rule: it screens what you didn't finish. Your film school short about your brother's death is threading on platter two. The xenon bulb burns memory, not electricity. Marlene appears on the film room monitor loading another can — she never left. The film reaches the accident; the frame freezes on your brother's face. Eli hands you the splicing block. You scratch THE END onto white leader. The bulb pops, chains fall, dawn arrives. A new can appears labeled Saturday Midnight.",
+  "new_assets": [],
+  "numbers_on_screen": [
+    "12:15",
+    "1:00"
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "scene": false,
+      "spoken": "Your muscles lock. The screen reflects the booth from behind you.",
+      "caption": "screen reflects **booth**"
+    },
+    {
+      "id": "l02",
+      "scene": false,
+      "spoken": "Eli sits beside you. His glove stitches catch the xenon light.",
+      "caption": "glove stitches **xenon**"
+    },
+    {
+      "id": "l03",
+      "scene": false,
+      "spoken": "He says, \"The Strand shows what you didn't finish.\"",
+      "caption": "Strand shows **finish**"
+    },
+    {
+      "id": "l04",
+      "scene": false,
+      "spoken": "You whisper, \"My film school short. The one I quit.\"",
+      "caption": "film school **quit**"
+    },
+    {
+      "id": "l05",
+      "scene": false,
+      "spoken": "He nods. \"Your reel is on platter two. Threading now.\"",
+      "caption": "reel platter **threading**"
+    },
+    {
+      "id": "l06",
+      "scene": false,
+      "spoken": "The projector clatters. Sprockets catch. The brain feeds fresh frames.",
+      "caption": "projector clatters **brain**"
+    },
+    {
+      "id": "l07",
+      "scene": false,
+      "spoken": "On screen, a title card: handwritten letters bleed into emulsion.",
+      "caption": "title card **handwritten**"
+    },
+    {
+      "id": "l08",
+      "scene": false,
+      "spoken": "It reads: The Long Drive. Your handwriting. Your brother's name.",
+      "caption": "The Long Drive **brother's name**"
+    },
+    {
+      "id": "l09",
+      "scene": false,
+      "spoken": "Your breath hitches. The film rolls. A car interior. Night.",
+      "caption": "film rolls **night**"
+    },
+    {
+      "id": "l10",
+      "scene": false,
+      "spoken": "You see your younger hands on the wheel. Rain hammers windshield.",
+      "caption": "younger hands **rain**"
+    },
+    {
+      "id": "l11",
+      "scene": false,
+      "spoken": "Eli says, \"Watch. The bulb burns memory, not electricity.\"",
+      "caption": "bulb burns **memory**"
+    },
+    {
+      "id": "l12",
+      "scene": true,
+      "spoken": "The analog clock ticks to twelve fifteen. Red hand jumps.",
+      "caption": "clock ticks **twelve**"
+    },
+    {
+      "id": "l13",
+      "scene": false,
+      "spoken": "Marlene's voice crackles over the intercom. \"Double feature, honey. Management insists.\"",
+      "caption": "double feature **management**"
+    },
+    {
+      "id": "l14",
+      "scene": false,
+      "spoken": "On the monitor, the film room appears. She loads another can.",
+      "caption": "film room **loads**"
+    },
+    {
+      "id": "l15",
+      "scene": false,
+      "spoken": "Her nails flash popcorn yellow. She smiles at the camera.",
+      "caption": "nails flash **camera**"
+    },
+    {
+      "id": "l16",
+      "scene": false,
+      "spoken": "You turn to Eli. \"She never left. She's been here all along.\"",
+      "caption": "never left **along**"
+    },
+    {
+      "id": "l17",
+      "scene": false,
+      "spoken": "He says, \"The day manager never leaves. She manages the cut.\"",
+      "caption": "day manager **cut**"
+    },
+    {
+      "id": "l18",
+      "scene": false,
+      "spoken": "The film cuts. The car swerves. Headlights blind. Metal screams.",
+      "caption": "car swerves **screams**"
+    },
+    {
+      "id": "l19",
+      "scene": false,
+      "spoken": "You flinch. The frame freezes. Your brother's face, illuminated.",
+      "caption": "The frame freezes **brother's face**"
+    },
+    {
+      "id": "l20",
+      "scene": false,
+      "spoken": "Eli leans close. \"The ending you didn't write. Write it now.\"",
+      "caption": "ending write **now**"
+    },
+    {
+      "id": "l21",
+      "scene": false,
+      "spoken": "Your fingers find the splicing block. Cement. Tape. Grease pencil.",
+      "caption": "fingers splicing **pencil**"
+    },
+    {
+      "id": "l22",
+      "scene": false,
+      "spoken": "You scratch white leader. THE END in jagged letters.",
+      "caption": "scratch leader **END**"
+    },
+    {
+      "id": "l23",
+      "scene": false,
+      "spoken": "The film feeds into the gate. The bulb flares brighter.",
+      "caption": "film feeds **brighter**"
+    },
+    {
+      "id": "l24",
+      "scene": false,
+      "spoken": "The melted frame from earlier shudders. Emulsion bubbles.",
+      "caption": "melted frame **bubbles**"
+    },
+    {
+      "id": "l25",
+      "scene": false,
+      "spoken": "Your face on screen turns. It looks at you. It smiles.",
+      "caption": "face turns **smiles**"
+    },
+    {
+      "id": "l26",
+      "scene": false,
+      "spoken": "The projector whines. The xenon bulb pops. Darkness floods the booth.",
+      "caption": "bulb pops **darkness**",
+      "hold": 1.0
+    },
+    {
+      "id": "l27",
+      "scene": false,
+      "spoken": "Chains rattle at the front doors. The padlock hits pavement.",
+      "caption": "chains rattle **pavement**"
+    },
+    {
+      "id": "l28",
+      "scene": false,
+      "spoken": "Eli's Zippo sits on the block. Empty. No flame.",
+      "caption": "Zippo empty **flame**"
+    },
+    {
+      "id": "l29",
+      "scene": false,
+      "spoken": "Dawn light bleeds through the port glass. The reel runs out.",
+      "caption": "dawn light **reel**"
+    },
+    {
+      "id": "l30",
+      "scene": false,
+      "spoken": "A new can appears on the incoming rack. Sticky note: Saturday Midnight.",
+      "caption": "new can **Saturday**",
+      "hold": 1.0
+    }
+  ],
+  "new_backgrounds": {
+    "fc_keypad": "Analog clock panel with red second hand, alarm keypad with worn numbers, warm tungsten light.",
+    "fc_titlecard": "Extreme close-up of a 35mm film frame showing a handwritten title card: 'The Long Drive' in white grease pencil on black emulsion, letters bleeding at edges."
+  },
+  "plan": {
+    "shots": [
+      {
+        "line": "l00",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [
+          {
+            "who": "you",
+            "size": "medium",
+            "x": 300,
+            "pose": "stand",
+            "expr": "scared",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false,
+            "walk": null
+          },
+          {
+            "who": "eli",
+            "size": "medium",
+            "x": 770,
+            "pose": "stand",
+            "expr": "suspicious",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false,
+            "walk": null
+          }
+        ],
+        "card": null,
+        "fx": [],
+        "sfx": [],
+        "tense": true,
+        "shake": null,
+        "chip": {
+          "time": "11:59",
+          "ampm": "PM",
+          "line": "PART 2 · SECOND FEATURE"
+        }
+      },
+      {
+        "line": "l01",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.05,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "stand",
+            "expr": "shocked",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false,
+            "walk": null
+          }
+        ],
+        "card": null,
+        "fx": [
+          {
+            "type": "blink",
+            "x": 790,
+            "y": 860,
+            "at": "reflects",
+            "off": "you"
+          }
+        ],
+        "sfx": [
+          {
+            "type": "sting",
+            "at": "lock"
+          }
+        ],
+        "tense": true,
+        "shake": null,
+        "chip": null
+      },
+      {
+        "line": "l02",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.05,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [
+          {
+            "who": "eli",
+            "size": "close",
+            "x": 540,
+            "pose": "sit",
+            "expr": "creep",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false,
+            "walk": null
+          }
+        ],
+        "card": null,
+        "fx": [],
+        "sfx": [
+          {
+            "type": "creak",
+            "at": "sits"
+          }
+        ],
+        "tense": true,
+        "shake": null,
+        "chip": null
+      },
+      {
+        "line": "l03",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.05,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [
+          {
+            "who": "eli",
+            "size": "medium",
+            "x": 540,
+            "pose": "sit",
+            "expr": "stern",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "quote",
+            "hold": "",
+            "back": false,
+            "walk": null
+          }
+        ],
+        "card": null,
+        "fx": [],
+        "sfx": [],
+        "tense": true,
+        "shake": null,
+        "chip": null
+      },
+      {
+        "line": "l04",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.05,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [
+          {
+            "who": "you",
+            "size": "medium",
+            "x": 540,
+            "pose": "stand",
+            "expr": "worried",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "quote",
+            "hold": "",
+            "back": false,
+            "walk": null
+          }
+        ],
+        "card": null,
+        "fx": [],
+        "sfx": [],
+        "tense": true,
+        "shake": null,
+        "chip": null
+      },
+      {
+        "line": "l05",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.05,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [
+          {
+            "who": "eli",
+            "size": "medium",
+            "x": 540,
+            "pose": "sit",
+            "expr": "neutral",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "quote",
+            "hold": "",
+            "back": false,
+            "walk": null
+          }
+        ],
+        "card": null,
+        "fx": [],
+        "sfx": [],
+        "tense": true,
+        "shake": null,
+        "chip": null
+      },
+      {
+        "line": "l06",
+        "insert": "fc_platter",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [],
+        "card": null,
+        "fx": [],
+        "sfx": [
+          {
+            "type": "clank",
+            "at": "clatters"
+          },
+          {
+            "type": "buzz",
+            "at": "feeds"
+          }
+        ],
+        "tense": true,
+        "shake": null,
+        "chip": null
+      },
+      {
+        "line": "l07",
+        "insert": "fc_titlecard",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.15,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [],
+        "card": {
+          "kind": "page",
+          "text": "The Long Drive"
+        },
+        "fx": [
+          {
+            "type": "flicker",
+            "x": 540,
+            "y": 500,
+            "at": "bleed",
+            "off": "emulsion"
+          }
+        ],
+        "sfx": [
+          {
+            "type": "static",
+            "at": "bleed"
+          }
+        ],
+        "tense": true,
+        "shake": null,
+        "chip": null
+      },
+      {
+        "line": "l08",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.05,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "stand",
+            "expr": "shocked",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false,
+            "walk": null
+          }
+        ],
+        "card": null,
+        "fx": [],
+        "sfx": [],
+        "tense": true,
+        "shake": null,
+        "chip": null
+      },
+      {
+        "line": "l09",
+        "bg": "fc_auditorium",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [],
+        "card": null,
+        "fx": [
+          {
+            "type": "rain",
+            "x": 0,
+            "y": 0,
+            "at": "Night",
+            "off": "windshield"
+          }
+        ],
+        "sfx": [
+          {
+            "type": "rustle",
+            "at": "Night"
+          }
+        ],
+        "tense": true,
+        "shake": null,
+        "chip": null
+      },
+      {
+        "line": "l10",
+        "bg": "fc_auditorium",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.18
+        },
+        "grade": "night",
+        "cast": [],
+        "card": null,
+        "fx": [
+          {
+            "type": "rain",
+            "x": 0,
+            "y": 0,
+            "at": "Rain",
+            "off": "windshield"
+          }
+        ],
+        "sfx": [
+          {
+            "type": "rustle",
+            "at": "Rain"
+          }
+        ],
+        "tense": true,
+        "shake": null,
+        "chip": null
+      },
+      {
+        "line": "l11",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.05,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [
+          {
+            "who": "eli",
+            "size": "close",
+            "x": 540,
+            "pose": "sit",
+            "expr": "stern",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "quote",
+            "hold": "",
+            "back": false,
+            "walk": null
+          }
+        ],
+        "card": null,
+        "fx": [],
+        "sfx": [],
+        "tense": true,
+        "shake": null,
+        "chip": null
+      },
+      {
+        "line": "l12",
+        "insert": "fc_keypad",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [],
+        "card": null,
+        "fx": [],
+        "sfx": [
+          {
+            "type": "chime",
+            "at": "ticks"
+          }
+        ],
+        "tense": true,
+        "shake": null,
+        "chip": {
+          "time": "12:15",
+          "ampm": "AM",
+          "line": "PART 2 · SECOND FEATURE"
+        }
+      },
+      {
+        "line": "l13",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.05,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [
+          {
+            "who": "marlene",
+            "size": "medium",
+            "x": 540,
+            "pose": "stand",
+            "expr": "smile",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "quote",
+            "hold": "",
+            "back": false,
+            "walk": null
+          }
+        ],
+        "card": {
+          "kind": "radio",
+          "text": "Double feature, honey. Management insists."
+        },
+        "fx": [],
+        "sfx": [
+          {
+            "type": "static",
+            "at": "crackles"
+          }
+        ],
+        "tense": true,
+        "shake": null,
+        "chip": null
+      },
+      {
+        "line": "l14",
+        "insert": "fc_monitor",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [
+          {
+            "who": "marlene",
+            "size": "medium",
+            "x": 540,
+            "pose": "stand",
+            "expr": "smile",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false,
+            "walk": null
+          }
+        ],
+        "card": null,
+        "fx": [],
+        "sfx": [],
+        "tense": true,
+        "shake": null,
+        "chip": null
+      },
+      {
+        "line": "l15",
+        "insert": "fc_monitor",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [
+          {
+            "who": "marlene",
+            "size": "close",
+            "x": 540,
+            "pose": "stand",
+            "expr": "creep",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false,
+            "walk": null
+          }
+        ],
+        "card": null,
+        "fx": [],
+        "sfx": [],
+        "tense": true,
+        "shake": null,
+        "chip": null
+      },
+      {
+        "line": "l16",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.05,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [
+          {
+            "who": "you",
+            "size": "medium",
+            "x": 300,
+            "pose": "stand",
+            "expr": "worried",
+            "look": [
+              1,
+              0
+            ],
+            "talk": "quote",
+            "hold": "",
+            "back": false,
+            "walk": null
+          },
+          {
+            "who": "eli",
+            "size": "medium",
+            "x": 770,
+            "pose": "sit",
+            "expr": "suspicious",
+            "look": [
+              -1,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false,
+            "walk": null
+          }
+        ],
+        "card": null,
+        "fx": [],
+        "sfx": [
+          {
+            "type": "creak",
+            "at": "turn"
+          }
+        ],
+        "tense": true,
+        "shake": null,
+        "chip": null
+      },
+      {
+        "line": "l17",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.05,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "warm",
+        "cast": [
+          {
+            "who": "eli",
+            "size": "medium",
+            "x": 770,
+            "pose": "sit",
+            "expr": "stern",
+            "look": [
+              -1,
+              0
+            ],
+            "talk": "quote",
+            "hold": "",
+            "back": false,
+            "walk": null
+          }
+        ],
+        "card": null,
+        "fx": [],
+        "sfx": [],
+        "tense": true,
+        "shake": null,
+        "chip": null
+      },
+      {
+        "line": "l18",
+        "bg": "fc_auditorium",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [],
+        "card": null,
+        "fx": [
+          {
+            "type": "lightning",
+            "x": 540,
+            "y": 300,
+            "at": "Headlights",
+            "off": "screams"
+          }
+        ],
+        "sfx": [
+          {
+            "type": "boom",
+            "at": "swerves"
+          },
+          {
+            "type": "scrape",
+            "at": "screams"
+          }
+        ],
+        "tense": true,
+        "shake": {
+          "at": "swerves"
+        }
+      },
+      {
+        "line": "l19",
+        "bg": "fc_auditorium",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "stand",
+            "expr": "shocked",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false,
+            "walk": null
+          }
+        ],
+        "card": null,
+        "fx": [
+          {
+            "type": "blink",
+            "x": 540,
+            "y": 500,
+            "at": "freezes",
+            "off": "illuminated"
+          }
+        ],
+        "sfx": [
+          {
+            "type": "sting",
+            "at": "freezes"
+          }
+        ],
+        "tense": true,
+        "shake": null,
+        "chip": null
+      },
+      {
+        "line": "l20",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.05,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [
+          {
+            "who": "eli",
+            "size": "close",
+            "x": 540,
+            "pose": "sit",
+            "expr": "stern",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "quote",
+            "hold": "",
+            "back": false,
+            "walk": null
+          }
+        ],
+        "card": null,
+        "fx": [],
+        "sfx": [],
+        "tense": true,
+        "shake": null,
+        "chip": null
+      },
+      {
+        "line": "l21",
+        "insert": "fc_gate",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "reach",
+            "expr": "worried",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false,
+            "walk": null
+          }
+        ],
+        "card": null,
+        "fx": [],
+        "sfx": [],
+        "tense": true,
+        "shake": null,
+        "chip": null
+      },
+      {
+        "line": "l22",
+        "insert": "fc_gate",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [
+          {
+            "who": "you",
+            "size": "medium",
+            "x": 540,
+            "pose": "reach",
+            "expr": "worried",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false,
+            "walk": null
+          }
+        ],
+        "card": null,
+        "fx": [],
+        "sfx": [
+          {
+            "type": "scrape",
+            "at": "scratch"
+          }
+        ],
+        "tense": true,
+        "shake": null,
+        "chip": null
+      },
+      {
+        "line": "l23",
+        "insert": "fc_platter",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [],
+        "card": null,
+        "fx": [],
+        "sfx": [
+          {
+            "type": "buzz",
+            "at": "feeds"
+          }
+        ],
+        "tense": true,
+        "shake": null,
+        "chip": null
+      },
+      {
+        "line": "l24",
+        "insert": "fc_cigaretteburn",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.15,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [],
+        "card": null,
+        "fx": [
+          {
+            "type": "flicker",
+            "x": 540,
+            "y": 500,
+            "at": "shudders",
+            "off": "bubbles"
+          }
+        ],
+        "sfx": [
+          {
+            "type": "static",
+            "at": "shudders"
+          }
+        ],
+        "tense": true,
+        "shake": null,
+        "chip": null
+      },
+      {
+        "line": "l25",
+        "bg": "fc_auditorium",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "night",
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "stand",
+            "expr": "shocked",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false,
+            "walk": null
+          }
+        ],
+        "card": null,
+        "fx": [
+          {
+            "type": "blink",
+            "x": 540,
+            "y": 500,
+            "at": "turns",
+            "off": "smiles"
+          }
+        ],
+        "sfx": [
+          {
+            "type": "sting",
+            "at": "turns"
+          }
+        ],
+        "tense": true,
+        "shake": null,
+        "chip": null
+      },
+      {
+        "line": "l26",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.05,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "emergency",
+        "cast": [
+          {
+            "who": "you",
+            "size": "medium",
+            "x": 540,
+            "pose": "stand",
+            "expr": "shocked",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false,
+            "walk": null
+          }
+        ],
+        "card": null,
+        "fx": [
+          {
+            "type": "dark",
+            "x": 0,
+            "y": 0,
+            "at": "pops",
+            "off": "darkness"
+          }
+        ],
+        "sfx": [
+          {
+            "type": "thud",
+            "at": "pops"
+          }
+        ],
+        "tense": true,
+        "shake": {
+          "at": "pops"
+        },
+        "chip": null
+      },
+      {
+        "line": "l27",
+        "bg": "fc_doors",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "dawn",
+        "cast": [],
+        "card": null,
+        "fx": [],
+        "sfx": [
+          {
+            "type": "clank",
+            "at": "rattle"
+          },
+          {
+            "type": "thud",
+            "at": "hits"
+          }
+        ],
+        "tense": true,
+        "shake": null,
+        "chip": null
+      },
+      {
+        "line": "l28",
+        "insert": "fc_zippo",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "dawn",
+        "cast": [],
+        "card": null,
+        "fx": [],
+        "sfx": [],
+        "tense": true,
+        "shake": null,
+        "chip": null
+      },
+      {
+        "line": "l29",
+        "bg": "fc_booth",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "dawn",
+        "cast": [
+          {
+            "who": "you",
+            "size": "medium",
+            "x": 540,
+            "pose": "stand",
+            "expr": "worried",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "",
+            "hold": "",
+            "back": false,
+            "walk": null
+          }
+        ],
+        "card": null,
+        "fx": [],
+        "sfx": [],
+        "tense": false,
+        "shake": null,
+        "chip": null
+      },
+      {
+        "line": "l30",
+        "insert": "fc_can",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "grade": "dawn",
+        "cast": [],
+        "card": null,
+        "fx": [],
+        "sfx": [
+          {
+            "type": "chime",
+            "at": "appears"
+          }
+        ],
+        "tense": true,
+        "shake": null,
+        "chip": {
+          "time": "1:00",
+          "ampm": "AM",
+          "line": "PART 3 · FINAL CUT"
+        }
+      }
+    ],
+    "end": {
+      "title": "FINAL PART",
+      "hook": "What does Saturday Midnight hold?"
+    },
+    "reveal": "l30"
+  },
+  "end_card": {
+    "title": "FINAL PART",
+    "hook": "What does Saturday Midnight hold?"
+  },
+  "continuity_out": "Day 1, 1:00 AM. The house reel has finished. The xenon bulb is dead. Front doors are unchained. Eli's Zippo is empty on the splicing block. A new can labeled 'Saturday Midnight' sits on the incoming rack. You are alone in the booth. The Strand's rule persists."
+}
