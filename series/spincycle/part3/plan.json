@@ -1,0 +1,1281 @@
+{
+ "shots": [
+  {
+   "line": "l00",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "wide",
+     "x": 540,
+     "pose": "stand",
+     "expr": "worried",
+     "look": [
+      0,
+      0
+     ]
+    }
+   ],
+   "fx": [
+    "flicker"
+   ],
+   "sfx": [
+    {
+     "type": "buzz",
+     "at": "laundromat"
+    }
+   ],
+   "tense": true,
+   "chip": {
+    "time": "3:00",
+    "ampm": "AM",
+    "line": "PART 3 · HEAVY DUTY"
+   }
+  },
+  {
+   "line": "l01",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "scared",
+     "look": [
+      0,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "scrape",
+     "at": "rattle"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l02",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "scared",
+     "look": [
+      0,
+      -20
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rustle",
+     "at": "smear"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l03",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "worried",
+     "look": [
+      -30,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rustle",
+     "at": "twitches"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l03",
+   "at": "exist",
+   "insert": "sc_paper",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [],
+   "card": {
+    "kind": "page",
+    "text": "Obituary circled in red, name obscured by thumbprint"
+   },
+   "tense": true
+  },
+  {
+   "line": "l04",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "reach",
+     "expr": "worried",
+     "look": [
+      0,
+      -20
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rustle",
+     "at": "snatch"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l04",
+   "at": "thumbprint",
+   "insert": "sc_paper",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [],
+   "card": {
+    "kind": "page",
+    "text": "Obituary circled in red, name obscured by thumbprint"
+   },
+   "tense": true
+  },
+  {
+   "line": "l05",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "phone",
+     "expr": "shocked",
+     "look": [
+      0,
+      -30
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "beep",
+     "at": "lights"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l05",
+   "at": "Mom",
+   "insert": "sc_phone",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [],
+   "card": {
+    "kind": "text",
+    "from": "Mom",
+    "message": "Where are you?"
+   },
+   "tense": true
+  },
+  {
+   "line": "l06",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "phone",
+     "expr": "worried",
+     "look": [
+      0,
+      -30
+     ],
+     "talk": "quote"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "beep",
+     "at": "delete"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l07",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "worried",
+     "look": [
+      30,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "beep",
+     "at": "ticks"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l07",
+   "at": "panel",
+   "insert": "sc_control",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [],
+   "card": {
+    "kind": "radio",
+    "text": "HEAVY DUTY 172:00 EXTRA HOT"
+   },
+   "tense": true
+  },
+  {
+   "line": "l08",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "worried",
+     "look": [
+      -30,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "step",
+     "at": "sits"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l08",
+   "at": "counter",
+   "insert": "sc_textbook",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [],
+   "card": {
+    "kind": "page",
+    "text": "Blank pages"
+   },
+   "tense": true
+  },
+  {
+   "line": "l09",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "shocked",
+     "look": [
+      0,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "breath",
+     "at": "Blank"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l10",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "sad",
+     "look": [
+      0,
+      -20
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "breath",
+     "at": "half-finished"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l11",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "scared",
+     "look": [
+      0,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "breath",
+     "at": "settles"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l12",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "worried",
+     "look": [
+      0,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "breath",
+     "at": "grey"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l12",
+   "at": "sweatsuit",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "worried",
+     "look": [
+      0,
+      0
+     ]
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l13",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "worried",
+     "look": [
+      0,
+      0
+     ]
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l14",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "stern",
+     "look": [
+      0,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "sting",
+     "at": "choose"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l15",
+   "bg": "sc_unit13",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.15,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "wide",
+     "x": 540,
+     "pose": "reach",
+     "expr": "shocked",
+     "look": [
+      0,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "clank",
+     "at": "wrench"
+    },
+    {
+     "type": "whoosh",
+     "at": "open"
+    }
+   ],
+   "tense": true,
+   "shake": {
+    "at": "open"
+   }
+  },
+  {
+   "line": "l16",
+   "bg": "sc_unit13",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.15,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "reach",
+     "expr": "shocked",
+     "look": [
+      0,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh",
+     "at": "geysers"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l17",
+   "bg": "sc_unit13",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.15,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "reach",
+     "expr": "shocked",
+     "look": [
+      0,
+      -20
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rustle",
+     "at": "shove"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l17",
+   "at": "dry",
+   "insert": "sc_jersey",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [],
+   "card": {
+    "kind": "page",
+    "text": "High school jersey, number 14"
+   },
+   "tense": true
+  },
+  {
+   "line": "l18",
+   "bg": "sc_unit13",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "hold",
+     "expr": "shocked",
+     "look": [
+      0,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "breath",
+     "at": "Yours"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l19",
+   "bg": "sc_unit13",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "worried",
+     "look": [
+      0,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "breath",
+     "at": "yank"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l19",
+   "at": "rain",
+   "bg": "sc_unit13",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "worried",
+     "look": [
+      0,
+      0
+     ]
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l20",
+   "bg": "sc_unit13",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.2,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "wide",
+     "x": 540,
+     "pose": "stand",
+     "expr": "shocked",
+     "look": [
+      0,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "boom",
+     "at": "shrieks"
+    },
+    {
+     "type": "sting",
+     "at": "tearing"
+    }
+   ],
+   "tense": true,
+   "shake": {
+    "at": "shrieks"
+   },
+   "hold": 1.0
+  },
+  {
+   "line": "l21",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "wide",
+     "x": 540,
+     "pose": "cover",
+     "expr": "shocked",
+     "look": [
+      0,
+      20
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "clank",
+     "at": "pops"
+    },
+    {
+     "type": "scrape",
+     "at": "hails"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l22",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "emergency",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "worried",
+     "look": [
+      0,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "breath",
+     "at": "black"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l23",
+   "bg": "sc_window",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": [
+    {
+     "who": "you",
+     "size": "wide",
+     "x": 540,
+     "pose": "stand",
+     "expr": "neutral",
+     "look": [
+      0,
+      -30
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "breath",
+     "at": "hammers"
+    }
+   ],
+   "chip": {
+    "time": "5:45",
+    "ampm": "AM",
+    "line": "PART 3 · HEAVY DUTY"
+   }
+  },
+  {
+   "line": "l24",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "neutral",
+     "look": [
+      0,
+      -20
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rustle",
+     "at": "folding"
+    }
+   ],
+   "tense": false
+  },
+  {
+   "line": "l25",
+   "bg": "sc_window",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": [
+    {
+     "who": "doris",
+     "size": "wide",
+     "x": 540,
+     "pose": "walk",
+     "expr": "neutral",
+     "look": [
+      0,
+      0
+     ],
+     "walk": [
+      1080,
+      540
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "chime",
+     "at": "chimes"
+    },
+    {
+     "type": "step",
+     "at": "steps"
+    }
+   ],
+   "tense": false
+  },
+  {
+   "line": "l26",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": [
+    {
+     "who": "doris",
+     "size": "medium",
+     "x": 770,
+     "pose": "stand",
+     "expr": "neutral",
+     "look": [
+      -30,
+      0
+     ],
+     "talk": "quote"
+    },
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "neutral",
+     "look": [
+      30,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "breath",
+     "at": "stops"
+    }
+   ],
+   "tense": false
+  },
+  {
+   "line": "l27",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "smile",
+     "look": [
+      30,
+      0
+     ],
+     "talk": "quote"
+    },
+    {
+     "who": "doris",
+     "size": "medium",
+     "x": 770,
+     "pose": "stand",
+     "expr": "neutral",
+     "look": [
+      -30,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rustle",
+     "at": "folding"
+    }
+   ],
+   "tense": false
+  },
+  {
+   "line": "l27",
+   "at": "machines",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "smile",
+     "look": [
+      0,
+      0
+     ]
+    }
+   ],
+   "tense": false
+  },
+  {
+   "line": "l28",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": [
+    {
+     "who": "doris",
+     "size": "medium",
+     "x": 770,
+     "pose": "stand",
+     "expr": "neutral",
+     "look": [
+      -30,
+      0
+     ],
+     "talk": "quote"
+    },
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "neutral",
+     "look": [
+      30,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "clank",
+     "at": "clicking"
+    }
+   ],
+   "tense": false
+  },
+  {
+   "line": "l29",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "worried",
+     "look": [
+      -30,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "step",
+     "at": "glance"
+    }
+   ],
+   "tense": true,
+   "hold": 1.0
+  },
+  {
+   "line": "l29",
+   "at": "bin",
+   "insert": "sc_bin_top",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": [],
+   "card": {
+    "kind": "page",
+    "text": "Grey crewneck, no tag"
+   },
+   "tense": true
+  },
+  {
+   "line": "l30",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.15,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "worried",
+     "look": [
+      0,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "breath",
+     "at": "tag"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l31",
+   "bg": "sc_main",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": [
+    {
+     "who": "you",
+     "size": "wide",
+     "x": 540,
+     "pose": "stand",
+     "expr": "neutral",
+     "look": [
+      0,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "buzz",
+     "at": "hums"
+    },
+    {
+     "type": "beep",
+     "at": "starts"
+    }
+   ],
+   "tense": true
+  }
+ ],
+ "end": {
+  "title": "THE END",
+  "hook": "The grey sweatshirt has no tag. Who wears it next?"
+ },
+ "reveal": "l29"
+}

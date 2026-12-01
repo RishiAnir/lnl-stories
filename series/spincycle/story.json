@@ -28,7 +28,10 @@
   "sc_basket": "white plastic laundry basket on a folding table, a folded charcoal hoodie on top with a faint bleach stain on the cuff, nothing else inside",
   "sc_receipt": "thermal receipt paper close-up, printed text: UNIT 13 — CYCLE INITIATED — ATTENDANT: [YOUR NAME] — 02:00 AM, paper edges curling from heat",
   "sc_paper": "newsprint close-up, obituary column circled in red ballpoint, the name obscured by a thumbprint smudge, date at the top reads October 14, 1994",
-  "sc_phone": "close-up of a smartphone lock screen showing twelve fifty eight in the morning, rain blurred background"
+  "sc_phone": "close-up of a smartphone lock screen showing twelve fifty eight in the morning, rain blurred background",
+  "sc_textbook": "Close-up of an open psychology textbook, pages completely blank, no text or images, just white paper under fluorescent light.",
+  "sc_jersey": "Close-up of a high school basketball jersey, number 14 in faded red stitching, fabric worn but clean, held in hands.",
+  "sc_bin_top": "Top of the lost-and-found bin, a heather grey crewneck sweatshirt folded neatly on top, no tag visible, faint menthol scent implied."
  },
  "style_suffix": ", graphic novel comic art background, heavy black ink shadows, bold shapes, limited muted color palette, cinematic composition, empty scene, no people, no text, no lettering"
 }

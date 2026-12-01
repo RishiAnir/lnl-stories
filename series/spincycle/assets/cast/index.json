@@ -130,6 +130,8 @@
     ]
    }
   },
-  "neutral": "neutral.png"
+  "neutral": "neutral.png",
+  "front": "front.png",
+  "side": "side.png"
  }
 }
