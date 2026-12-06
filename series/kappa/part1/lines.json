@@ -1,0 +1,413 @@
+{
+ "voice": "chatterbox",
+ "exaggeration": 0.5,
+ "cfg": 0.5,
+ "lead": 0.8,
+ "pause": 0.2,
+ "scenePause": 0.4,
+ "chunks": [
+  [
+   "l00"
+  ],
+  [
+   "l01"
+  ],
+  [
+   "l02"
+  ],
+  [
+   "l03"
+  ],
+  [
+   "l04"
+  ],
+  [
+   "l05"
+  ],
+  [
+   "l06"
+  ],
+  [
+   "l07"
+  ],
+  [
+   "l08"
+  ],
+  [
+   "l09"
+  ],
+  [
+   "l10"
+  ],
+  [
+   "l11"
+  ],
+  [
+   "l12"
+  ],
+  [
+   "l13"
+  ],
+  [
+   "l14"
+  ],
+  [
+   "l15"
+  ],
+  [
+   "l16"
+  ],
+  [
+   "l17"
+  ],
+  [
+   "l18"
+  ],
+  [
+   "l19"
+  ],
+  [
+   "l20"
+  ],
+  [
+   "l21"
+  ],
+  [
+   "l22"
+  ],
+  [
+   "l23"
+  ],
+  [
+   "l24"
+  ],
+  [
+   "l25"
+  ],
+  [
+   "l26"
+  ],
+  [
+   "l27"
+  ],
+  [
+   "l28"
+  ],
+  [
+   "l29"
+  ],
+  [
+   "l30"
+  ],
+  [
+   "l31"
+  ],
+  [
+   "l32"
+  ],
+  [
+   "l33"
+  ],
+  [
+   "l34"
+  ],
+  [
+   "l35"
+  ],
+  [
+   "l36"
+  ],
+  [
+   "l37"
+  ],
+  [
+   "l38"
+  ],
+  [
+   "l39"
+  ],
+  [
+   "l40"
+  ],
+  [
+   "l41"
+  ],
+  [
+   "l42"
+  ],
+  [
+   "l43"
+  ],
+  [
+   "l44"
+  ],
+  [
+   "l45"
+  ],
+  [
+   "l46"
+  ],
+  [
+   "l47"
+  ],
+  [
+   "l48"
+  ]
+ ],
+ "lines": [
+  {
+   "id": "l00",
+   "spoken": "Two seventeen in the morning the shoji tears open and a webbed hand places a cucumber on your pillow carved with your name.",
+   "caption": "Two seventeen in the morning",
+   "scene": true,
+   "hold": 0.6
+  },
+  {
+   "id": "l01",
+   "spoken": "Let's go back.",
+   "caption": "**Let's go** back"
+  },
+  {
+   "id": "l02",
+   "spoken": "Kappa. The river child of rural Japan.",
+   "caption": "**Kappa** river **child**",
+   "scene": true
+  },
+  {
+   "id": "l03",
+   "spoken": "It has a water bowl on its head.",
+   "caption": "**Water bowl** head"
+  },
+  {
+   "id": "l04",
+   "spoken": "If the water spills it dies on land.",
+   "caption": "**Water spills** dies"
+  },
+  {
+   "id": "l05",
+   "spoken": "It wants your shirikodama and cucumbers.",
+   "caption": "**Wants** shirikodama **cucumbers**"
+  },
+  {
+   "id": "l06",
+   "spoken": "Bow deep and it must bow back.",
+   "caption": "**Bow deep** must **bow**"
+  },
+  {
+   "id": "l07",
+   "spoken": "Iron and fire keep it away.",
+   "caption": "**Iron fire** keep **away**"
+  },
+  {
+   "id": "l08",
+   "spoken": "Northern Yamanashi. Grandmother's farmhouse. Obon night.",
+   "caption": "**Yamanashi** farmhouse **Obon**",
+   "scene": true
+  },
+  {
+   "id": "l09",
+   "spoken": "Grandmother says \"Carve your name. Throw it upstream at dusk.\"",
+   "caption": "**Grandmother** says **carve**"
+  },
+  {
+   "id": "l10",
+   "spoken": "\"Bow three seconds. Never forget the bow.\"",
+   "caption": "**Bow three** seconds **forget**"
+  },
+  {
+   "id": "l11",
+   "spoken": "You bow. The cucumber floats upstream.",
+   "caption": "**You bow** cucumber **upstream**"
+  },
+  {
+   "id": "l12",
+   "spoken": "A second cucumber drifts down carved KAPPA.",
+   "caption": "**Second cucumber** drifts **KAPPA**"
+  },
+  {
+   "id": "l13",
+   "spoken": "Grandmother says \"Debt paid. Never turn your back at twilight.\"",
+   "caption": "**Debt paid** never **twilight**"
+  },
+  {
+   "id": "l14",
+   "spoken": "Ten at night. You wash dishes. Kenji showers.",
+   "caption": "**Ten night** wash **dishes**",
+   "scene": true
+  },
+  {
+   "id": "l15",
+   "spoken": "The shoji fogs. Wet handprints climb the paper.",
+   "caption": "**Shoji fogs** handprints **climb**"
+  },
+  {
+   "id": "l16",
+   "spoken": "You freeze. Iron sickle hangs on the strip.",
+   "caption": "**You freeze** iron **sickle**"
+  },
+  {
+   "id": "l17",
+   "spoken": "A green beaked face presses the screen.",
+   "caption": "**Green beaked** face **presses**"
+  },
+  {
+   "id": "l18",
+   "spoken": "It bows deep. Water spills from its bowl.",
+   "caption": "**It bows** water **spills**"
+  },
+  {
+   "id": "l19",
+   "spoken": "You bow back. The paper tears.",
+   "caption": "**You bow** paper **tears**"
+  },
+  {
+   "id": "l20",
+   "spoken": "The kappa stands dripping on the tatami.",
+   "caption": "**Kappa stands** dripping **tatami**"
+  },
+  {
+   "id": "l21",
+   "spoken": "It offers a pearl. \"Trade. Cucumber for treasure.\"",
+   "caption": "**Offers pearl** trade **cucumber**"
+  },
+  {
+   "id": "l22",
+   "spoken": "It vanishes resealing the screen with a lick.",
+   "caption": "**Vanishes** resealing **screen**"
+  },
+  {
+   "id": "l23",
+   "spoken": "Twelve thirty. Kenji laughs wet and high.",
+   "caption": "**Twelve thirty** Kenji **laughs**",
+   "scene": true
+  },
+  {
+   "id": "l24",
+   "spoken": "You slide the fusuma. Futon empty.",
+   "caption": "**Slide fusuma** futon **empty**"
+  },
+  {
+   "id": "l25",
+   "spoken": "Wet webbed footprints lead to the canal.",
+   "caption": "**Wet footprints** lead **canal**"
+  },
+  {
+   "id": "l26",
+   "spoken": "Phone shows Kenji moving upstream in the water.",
+   "caption": "**Phone shows** Kenji **upstream**"
+  },
+  {
+   "id": "l27",
+   "spoken": "You grab the sickle. Grandmother appears with lantern.",
+   "caption": "**Grab sickle** grandmother **lantern**"
+  },
+  {
+   "id": "l28",
+   "spoken": "Grandmother says \"He forgot his cucumber. He did not bow.\"",
+   "caption": "**Grandmother** says **forgot**"
+  },
+  {
+   "id": "l29",
+   "spoken": "One forty five. You run the canal bank.",
+   "caption": "**One forty** five **run**",
+   "scene": true
+  },
+  {
+   "id": "l30",
+   "spoken": "Kenji floats face up under the stone bridge.",
+   "caption": "**Kenji floats** face **bridge**"
+  },
+  {
+   "id": "l31",
+   "spoken": "Six kappa surface. The leader holds his ankle.",
+   "caption": "**Six kappa** leader **ankle**"
+  },
+  {
+   "id": "l32",
+   "spoken": "The leader bows. You bow. Grandmother bows.",
+   "caption": "**Leader bows** you **bow**"
+  },
+  {
+   "id": "l33",
+   "spoken": "All six bow. Water spills from their bowls.",
+   "caption": "**All six** bow **water**"
+  },
+  {
+   "id": "l34",
+   "spoken": "Kenji drops. You dive. You pull him ashore.",
+   "caption": "**Kenji drops** you **ashore**"
+  },
+  {
+   "id": "l35",
+   "spoken": "CPR. He coughs. He breathes.",
+   "caption": "**CPR** coughs **breathes**"
+  },
+  {
+   "id": "l36",
+   "spoken": "The kappa are gone. Only ripples remain.",
+   "caption": "**Kappa gone** ripples **remain**"
+  },
+  {
+   "id": "l37",
+   "spoken": "Two seventeen. You watch Kenji sleep alive.",
+   "caption": "**Two seventeen** watch **alive**",
+   "scene": true
+  },
+  {
+   "id": "l38",
+   "spoken": "The shoji bulges. Wet handprint. Sucking sound.",
+   "caption": "**Shoji bulges** handprint **sound**"
+  },
+  {
+   "id": "l39",
+   "spoken": "A voice whispers \"Sumimasen cucumber.\"",
+   "caption": "**Voice whispers** Sumimasen **cucumber**"
+  },
+  {
+   "id": "l40",
+   "spoken": "The screen tears. A webbed hand reaches through.",
+   "caption": "**Screen tears** webbed **hand**"
+  },
+  {
+   "id": "l41",
+   "spoken": "It holds your cucumber peeled perfect with your name.",
+   "caption": "**Holds cucumber** peeled **name**"
+  },
+  {
+   "id": "l42",
+   "spoken": "It places it on your futon. It bows.",
+   "caption": "**Places futon** it **bows**"
+  },
+  {
+   "id": "l43",
+   "spoken": "You bow back. It licks its thumb. Gone.",
+   "caption": "**Bow back** licks **gone**"
+  },
+  {
+   "id": "l44",
+   "spoken": "Morning. Kenji googles kappa cucumber trade.",
+   "caption": "**Morning** Kenji **googles**",
+   "scene": true
+  },
+  {
+   "id": "l45",
+   "spoken": "\"Kappa always return a debt. They remember who bowed.\"",
+   "caption": "**Kappa return** debt **bowed**"
+  },
+  {
+   "id": "l46",
+   "spoken": "A cucumber floats by carved TOKYO in your handwriting.",
+   "caption": "**Cucumber floats** TOKYO **handwriting**"
+  },
+  {
+   "id": "l47",
+   "spoken": "You did not carve that. The canal watches.",
+   "caption": "**Not carve** canal **watches**"
+  },
+  {
+   "id": "l48",
+   "spoken": "Comment the legend you want next.",
+   "caption": "**Comment legend** want **next**"
+  }
+ ]
+}
