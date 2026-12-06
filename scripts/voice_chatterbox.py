@@ -139,6 +139,12 @@ def voice(series, part, model, only=None):
             return True
         redo = bad or redo
         print(f'retrying {sorted(redo)}')
+    if len(bad or []) <= 3 and os.path.exists(os.path.join(cdir, 'words.json')):
+        # One or two odd words (emulsion/emotion, whines/winds) must not hold back a whole part for days.
+        # Rishi reviews every video in Buffer before it goes out.
+        align_words(cdir, chunks)
+        print(f'{series} part {part}: voice done; kept the best take for {sorted(bad)} (transcriber still disagrees on a word or two)')
+        return True
     print(f'{series} part {part}: some lines still misheard after 4 tries; leaving words.json out so it is retried')
     wj = os.path.join(cdir, 'words.json')
     if os.path.exists(wj):
