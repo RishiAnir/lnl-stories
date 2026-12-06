@@ -1,0 +1,69 @@
+{
+ "title": "Kappa",
+ "ambience": "forest",
+ "grade": "lantern",
+ "music": "musicbox",
+ "cast": {
+  "you": {
+   "skin": "#e8c9b8",
+   "top": "#2d3a4a",
+   "legs": "#1a1f2e",
+   "shoe": "#3d2b1f",
+   "hair": "messy",
+   "hairColor": "#2a2520",
+   "acc": "none",
+   "accColor": "#000000",
+   "tall": 1.0
+  },
+  "obasan": {
+   "name": "Obāsan",
+   "skin": "#d4b8a0",
+   "top": "#8b5a3c",
+   "legs": "#5c4033",
+   "shoe": "#3d2b1f",
+   "hair": "bun",
+   "hairColor": "#4a3d35",
+   "acc": "none",
+   "accColor": "#000000",
+   "tall": 0.85
+  },
+  "kenji": {
+   "name": "Kenji",
+   "skin": "#e0c8b0",
+   "top": "#c8a080",
+   "legs": "#1a1a2e",
+   "shoe": "#ffffff",
+   "hair": "messy",
+   "hairColor": "#a08060",
+   "acc": "headphones",
+   "accColor": "#2d3a4a",
+   "tall": 1.05
+  },
+  "kappa": {
+   "name": "Kappa",
+   "shadow": true,
+   "tall": 1.3,
+   "wide": 0.85,
+   "hair": "bald",
+   "acc": "none",
+   "eyeColor": "#8fd8a8"
+  }
+ },
+ "backgrounds": {
+  "kp_farmhouse_exterior": "century-old wooden minka farmhouse at night, peach orchards silhouetted, paper lanterns glowing along irrigation canal, Fuefuki River valley dark beyond",
+  "kp_engawa_veranda": "engawa veranda edge facing black canal water, lantern reflections rippling, wooden floorboards worn smooth, sliding shoji screens dark behind",
+  "kp_canal_night": "irrigation canal running straight and black, stone-lined banks, floating lanterns drifting upstream against current, cicada hum visible in air",
+  "kp_tatami_room": "traditional tatami room, butsudan altar glowing with incense smoke, futon laid out, family photos on walls, single lantern casting long shadows",
+  "kp_kitchen_shoji": "kitchen sink under window with shoji paper screen, magnetic knife strip holding iron sickle, wet handprint forming on paper from outside",
+  "kp_kenji_annex": "small annex room, futon rumpled empty, window slid open, wet webbed footprints leading from pillow to sill, earbuds abandoned on floor",
+  "kp_stone_bridge": "old arched stone bridge over deep pool, moss-covered railings, lantern light catching water surface, kappa territory marker rope tied to post",
+  "kp_deep_pool": "black circular pool under bridge, water perfectly still, six faint ripples forming in unison, large scarred sara reflection breaking surface",
+  "kp_canal_bank_chase": "narrow canal bank path, muddy footprints and rope drag marks, Obāsan's lantern lying on grass, wet cucumber floating downstream",
+  "kp_cucumber_carved": "close-up of cucumber peeled perfect, name carved in kanji on wet green skin, resting on wooden veranda rail, lantern light catching grooves",
+  "kp_shoji_tear": "shoji paper screen torn in perfect circle, edges damp, webbed fingers curling through gap placing cucumber on futon, thumb licked clean",
+  "kp_river_mussel_pearl": "iridescent freshwater pearl on wet tatami, river mussel shell half-open beside it, catching lantern light with rainbow sheen",
+  "kp_iron_sickle": "traditional iron sickle on magnetic strip, blade catching moonlight, wooden handle worn smooth by generations, single rust spot near tang",
+  "kp_obon_lanterns": "dozens of paper lanterns floating on Fuefuki River, each with family name brushed in ink, current carrying them slowly downstream into darkness"
+ },
+ "style_suffix": ", moody cinematic digital painting, painterly illustration, soft volumetric light, rich detailed environment, vertical composition, empty scene, no people, no text, no lettering, no signs"
+}

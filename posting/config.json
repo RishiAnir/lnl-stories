@@ -6,7 +6,8 @@
     "bulkway",
     "nighttrain",
     "lookout",
-    "overdue"
+    "overdue",
+    "kappa"
   ],
   "cloudinary_folder": "lnl-stories",
   "paused": [],
