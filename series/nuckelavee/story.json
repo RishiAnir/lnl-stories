@@ -1,0 +1,68 @@
+{
+ "title": "The Nuckelavee",
+ "ambience": "wind",
+ "grade": "night",
+ "music": "drone",
+ "cast": {
+  "you": {
+   "skin": "#e8d5c4",
+   "top": "#2a7f8e",
+   "legs": "#3d3d3d",
+   "shoe": "#1a1a1a",
+   "hair": "messy",
+   "hairColor": "#4a4a4a",
+   "acc": "none",
+   "accColor": "#000000"
+  },
+  "dadda": {
+   "name": "Dadda",
+   "skin": "#c9b8a6",
+   "top": "#8b4513",
+   "legs": "#2d2d2d",
+   "shoe": "#1a1a1a",
+   "hair": "bald",
+   "hairColor": "#8b7355",
+   "acc": "beanie",
+   "accColor": "#3d3d3d",
+   "tall": 0.85
+  },
+  "morag": {
+   "name": "Morag",
+   "skin": "#d4c4b0",
+   "top": "#4a3d6b",
+   "legs": "#2d2d2d",
+   "shoe": "#1a1a1a",
+   "hair": "bob",
+   "hairColor": "#5d5d5d",
+   "acc": "headphones",
+   "accColor": "#2a2a2a",
+   "tall": 1.0
+  },
+  "nuckelavee": {
+   "name": "The Nuckelavee",
+   "shadow": true,
+   "tall": 1.8,
+   "wide": 1.1,
+   "hair": "bald",
+   "acc": "none",
+   "eyeColor": "#ff2e00"
+  }
+ },
+ "backgrounds": {
+  "nk_croft_kitchen": "Low flagstone-walled kitchen, peat fire glowing orange in a stone hearth, gas lamp flickering on a wooden table with three objects laid out, iron nail above door lintel, salt line on windowsill, heavy wooden door barred",
+  "nk_bedroom_dresser": "Pine dresser against stone wall, white porcelain washbasin with perfectly still water reflecting nothing recognizable, single candle guttering beside it, damp wool sweater draped over chair",
+  "nk_back_yard": "Muddy croft yard at night, dry-stone dyke windbreak, silhouette of byre roof against storm sky, stone bridge arching over dark burn in distance, horizontal rain",
+  "nk_stone_bridge": "Ancient stone bridge over Kirbister Burn, brown water roaring fast between mossy cobbles, spring tide surge visible downstream, shingle bank building at burn mouth",
+  "nk_byre_shadow": "Low stone byre with collapsing roof tiles, doorway gaping dark, something tall and fused unfolding from inside against lightning flash, no details, only wrong shape",
+  "nk_washbasin_closeup": "Extreme close porcelain basin, black water surface, reflection of skinless horse skull with one burning red eye, the water unmoved but the reflection blinks",
+  "nk_iron_nail": "Rusted horseshoe nail driven into wooden door lintel, old iron dark against pale wood, faint salt crystals scattered beneath",
+  "nk_salt_sill": "Coarse grey salt in a thick line along stone windowsill, few grains blown inward by wind, gas lamp light catching crystal edges",
+  "nk_kelp_fire": "Peat fire with twist of dried kelp smoldering, acrid yellow-green smoke curling thick and low along ceiling beams, flame tips turning blue at edges",
+  "nk_phone_screen": "Cracked phone screen at 1% battery, WhatsApp voice note from Morag showing 'Message Failed to Send', red waveform frozen mid-scream",
+  "nk_horseshoe_nail": "Palm holding rusted horseshoe nail, coarse salt jar, twist of dried kelp — three items on scarred kitchen table, gas lamp light pooling amber",
+  "nk_salt_jar": "Glass jar of coarse sea salt, lid off, wooden spoon beside it, condensation on glass catching firelight",
+  "nk_kelp_twist": "Twisted rope of dried tang kelp, black-green and leathery, one end charred from fire, brine crystals visible on fibers",
+  "nk_burn_water": "Wide view of Kirbister Burn from bridge — water suddenly glass-still, no ripple, tide-turned and dammed by shingle, reflecting stars and the shape waiting on far bank"
+ },
+ "style_suffix": ", moody cinematic digital painting, painterly illustration, soft volumetric light, rich detailed environment, vertical composition, empty scene, no people, no text, no lettering, no signs"
+}
