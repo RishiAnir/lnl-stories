@@ -24,11 +24,11 @@ def rd(*p):
     return open(os.path.join(ROOT, *p), encoding='utf-8').read()
 
 
-def chat(messages, max_tokens=16000):
+def chat(messages, max_tokens=16000, models=None):
     """OpenAI-style chat on NVIDIA's API, streamed so long generations don't hit the idle timeout."""
     key = os.environ['NVIDIA_API_KEY']
     last = None
-    for model in MODELS:
+    for model in models or MODELS:
         for attempt in range(2):
             try:
                 req = urllib.request.Request('https://integrate.api.nvidia.com/v1/chat/completions', method='POST',
@@ -173,6 +173,38 @@ LEGEND_EDITOR = """You are the story editor. Make this legend story as gripping 
 5. The ending lands after the viewer thinks you're safe, then the last line is "Comment the legend you want next."
 6. Everyday words only; nothing a voice could misread.
 Keep all the HARD rules, the legend card, and the shots matched to the lines (renumber if you add or cut lines)."""
+
+
+# ---------- Script Doctor: a second model scores the script on separate questions, then weak scripts are rewritten ----------
+# (idea from PurffleShorts, MIT: separate concrete questions give steadier scores than one overall rating)
+DOCTOR = {
+    'hook': (0.25, 'the cold open stops the scroll in two seconds: a frightening moment plus a twist that makes it impossible'),
+    'curiosity': (0.10, 'open loops that make the viewer need the next line'),
+    'pacing': (0.15, 'short plain lines, no filler, no narrator commentary, every line moves the story'),
+    'specificity': (0.10, 'concrete places, times, objects and sounds instead of vague statements'),
+    'payoff': (0.15, 'the ending twist lands after you think you are safe, and it pays off the cold open'),
+    'lore': (0.15, 'the legend is told accurately: its name, origin, look and rules match the real folklore'),
+    'rules': (0.10, 'every rule given early is tested later in the story'),
+}
+DOCTOR_PASS = 75
+
+
+def doctor(b, bible):
+    """Score a legend script 0-100 with a different model from the writer; returns (score, notes)."""
+    script = '\n'.join([f'[cold open] {b.get("recap", "")}'] + [L.get('spoken', '') for L in b.get('lines') or []])
+    legend = bible.split('## Setting')[0][:3000]
+    q = '\n'.join(f'- {k}: {d}' for k, (_, d) in DOCTOR.items())
+    msg = (f'You are a strict editor of short horror narration for TikTok. Score this script 0 to 10 on each question, '
+           f'then say in one short sentence per item what to fix (empty if it scores 9 or 10).\n\nQUESTIONS\n{q}\n\n'
+           f'THE REAL LEGEND (for the lore question)\n{legend}\n\nSCRIPT\n{script}\n\n'
+           'Return ONLY a ```json block: {"scores": {"hook": 0, ...}, "notes": {"hook": "...", ...}}')
+    try:
+        j = extract_json(chat([{'role': 'user', 'content': msg}], max_tokens=3000, models=list(reversed(MODELS))))
+        sc = {k: max(0, min(10, int(j['scores'].get(k, 0)))) for k in DOCTOR}
+        total = round(sum(DOCTOR[k][0] * v * 10 for k, v in sc.items()))
+        return total, sc, {k: v for k, v in (j.get('notes') or {}).items() if v and sc.get(k, 10) < 9}
+    except Exception as e:
+        print(f'  script doctor failed ({e}); skipping the review'); return None, {}, {}
 
 
 def prior_lines(series, part):
@@ -345,7 +377,7 @@ def write_part(series, part, dry):
             + (f'Write the full story of "{meta["title"]}", following the bible.' if meta.get('format') == 'legend' else
                f'Write Part {part} of {meta["parts"]} of "{meta["title"]}", following the outline for Part {part}.'))
     msgs = [{'role': 'system', 'content': sys_msg}, {'role': 'user', 'content': user}]
-    edited = False
+    edited, reviews, best = False, 0, None
     for attempt in range(1, 8):
         print(f'writing {series} part {part}, attempt {attempt}')
         text = chat(msgs)
@@ -360,7 +392,22 @@ def write_part(series, part, dry):
             msgs += [{'role': 'assistant', 'content': text},
                      {'role': 'user', 'content': LEGEND_EDITOR if meta.get('format') == 'legend' else EDITOR}]
             continue
+        if not probs and meta.get('format') == 'legend' and reviews < 2:
+            score, sc, notes = doctor(b, bible)
+            if score is not None:
+                reviews += 1
+                print(f'  script doctor: {score}/100 {sc}')
+                b['doctor'] = {'score': score, 'scores': sc}
+                if best is None or score > best[0]: best = (score, b, text)
+                if score < DOCTOR_PASS and reviews < 2:   # one rewrite; after a second review, keep the better of the two
+                    msgs += [{'role': 'assistant', 'content': text},
+                             {'role': 'user', 'content': f'A reviewer scored this script {score}/100 (it needs {DOCTOR_PASS}). Rewrite it to fix these, keeping every HARD rule, '
+                                                         'and return the full corrected JSON:\n- ' + '\n- '.join(f'{k} ({sc[k]}/10): {v}' for k, v in notes.items())}]
+                    continue
+        if probs and best and reviews >= 1 and attempt == 7:   # the rewrite broke a rule on the last try: keep the best reviewed draft
+            b, probs = best[1], []
         if not probs:
+            if best and (b.get('doctor') or {}).get('score', 0) < best[0]: b = best[1]
             if dry:
                 print(json.dumps(b, indent=2)[:3000]); return True
             d = os.path.join(ROOT, 'series', series, 'briefs')
