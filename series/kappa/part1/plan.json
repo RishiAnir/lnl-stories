@@ -1,0 +1,1156 @@
+{
+ "label": "A LEGEND FROM JAPAN",
+ "shots": [
+  {
+   "line": "l00",
+   "bg": "kp_farmhouse_exterior",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "wide",
+     "x": 540,
+     "pose": "stand",
+     "expr": "scared",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    }
+   ],
+   "chip": {
+    "time": "2:17",
+    "ampm": "AM",
+    "line": "PART 1 · KAPPA"
+   }
+  },
+  {
+   "line": "l01",
+   "bg": "kp_farmhouse_exterior",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": []
+  },
+  {
+   "line": "l02",
+   "bg": "kp_farmhouse_exterior",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [],
+   "card": {
+    "kind": "legend",
+    "name": "Kappa",
+    "origin": "Japan",
+    "dread": 0.9,
+    "facts": [
+     "ORIGIN: River valleys of Honshu, Kyushu, Shikoku",
+     "KNOWN FOR: Water bowl on head, cucumber trade, bowing rule",
+     "SURVIVE BY: Bow deeply, offer cucumber, carry iron"
+    ]
+   }
+  },
+  {
+   "line": "l03",
+   "bg": "kp_farmhouse_exterior",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": []
+  },
+  {
+   "line": "l04",
+   "bg": "kp_farmhouse_exterior",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.18
+   },
+   "grade": "night",
+   "cast": []
+  },
+  {
+   "line": "l05",
+   "bg": "kp_farmhouse_exterior",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": []
+  },
+  {
+   "line": "l06",
+   "bg": "kp_farmhouse_exterior",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.18
+   },
+   "grade": "night",
+   "cast": []
+  },
+  {
+   "line": "l07",
+   "bg": "kp_farmhouse_exterior",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": []
+  },
+  {
+   "line": "l08",
+   "bg": "kp_engawa_veranda",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "neutral",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    }
+   ]
+  },
+  {
+   "line": "l09",
+   "bg": "kp_engawa_veranda",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "obasan",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "stern",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "quote"
+    }
+   ]
+  },
+  {
+   "line": "l10",
+   "bg": "kp_engawa_veranda",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "obasan",
+     "size": "close",
+     "x": 300,
+     "pose": "stand",
+     "expr": "stern",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "quote"
+    }
+   ]
+  },
+  {
+   "line": "l11",
+   "bg": "kp_engawa_veranda",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "worried",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    }
+   ]
+  },
+  {
+   "line": "l12",
+   "bg": "kp_engawa_veranda",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": []
+  },
+  {
+   "line": "l13",
+   "bg": "kp_engawa_veranda",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "obasan",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "stern",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "quote"
+    }
+   ]
+  },
+  {
+   "line": "l14",
+   "bg": "kp_kitchen_shoji",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "neutral",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    }
+   ],
+   "chip": {
+    "time": "10:00",
+    "ampm": "PM",
+    "line": "PART 1 · KAPPA"
+   }
+  },
+  {
+   "line": "l15",
+   "bg": "kp_kitchen_shoji",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "scared",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    }
+   ]
+  },
+  {
+   "line": "l16",
+   "bg": "kp_kitchen_shoji",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "scared",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    }
+   ]
+  },
+  {
+   "line": "l17",
+   "bg": "kp_kitchen_shoji",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "kappa",
+     "size": "far",
+     "x": 540,
+     "pose": "stand",
+     "expr": "creep",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    }
+   ]
+  },
+  {
+   "line": "l18",
+   "bg": "kp_kitchen_shoji",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "kappa",
+     "size": "wide",
+     "x": 540,
+     "pose": "stand",
+     "expr": "creep",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    }
+   ]
+  },
+  {
+   "line": "l19",
+   "bg": "kp_kitchen_shoji",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "scared",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    }
+   ]
+  },
+  {
+   "line": "l20",
+   "bg": "kp_tatami_room",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "kappa",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "creep",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    }
+   ]
+  },
+  {
+   "line": "l21",
+   "bg": "kp_tatami_room",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "kappa",
+     "size": "close",
+     "x": 540,
+     "pose": "hold",
+     "expr": "creep",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "quote"
+    }
+   ]
+  },
+  {
+   "line": "l22",
+   "bg": "kp_tatami_room",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "kappa",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "creep",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    }
+   ]
+  },
+  {
+   "line": "l23",
+   "bg": "kp_kenji_annex",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "kenji",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "shocked",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    }
+   ],
+   "chip": {
+    "time": "12:30",
+    "ampm": "AM",
+    "line": "PART 1 · KAPPA"
+   }
+  },
+  {
+   "line": "l24",
+   "bg": "kp_kenji_annex",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "scared",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    }
+   ]
+  },
+  {
+   "line": "l25",
+   "bg": "kp_kenji_annex",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": []
+  },
+  {
+   "line": "l26",
+   "bg": "kp_kenji_annex",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "phone",
+     "expr": "scared",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    }
+   ]
+  },
+  {
+   "line": "l27",
+   "bg": "kp_kenji_annex",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "hold",
+     "expr": "scared",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    },
+    {
+     "who": "obasan",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "stern",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    }
+   ]
+  },
+  {
+   "line": "l28",
+   "bg": "kp_kenji_annex",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "obasan",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "stern",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "quote"
+    }
+   ]
+  },
+  {
+   "line": "l29",
+   "bg": "kp_canal_bank_chase",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "wide",
+     "x": 540,
+     "pose": "walk",
+     "expr": "scared",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none",
+     "walk": [
+      200,
+      800
+     ]
+    }
+   ],
+   "chip": {
+    "time": "1:45",
+    "ampm": "AM",
+    "line": "PART 1 · KAPPA"
+   }
+  },
+  {
+   "line": "l30",
+   "bg": "kp_stone_bridge",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "kenji",
+     "size": "far",
+     "x": 540,
+     "pose": "stand",
+     "expr": "shocked",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    }
+   ]
+  },
+  {
+   "line": "l31",
+   "bg": "kp_deep_pool",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "kappa",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "creep",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    }
+   ]
+  },
+  {
+   "line": "l32",
+   "bg": "kp_deep_pool",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "kappa",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "creep",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    },
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "scared",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    },
+    {
+     "who": "obasan",
+     "size": "medium",
+     "x": 770,
+     "pose": "stand",
+     "expr": "stern",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    }
+   ]
+  },
+  {
+   "line": "l33",
+   "bg": "kp_deep_pool",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "kappa",
+     "size": "wide",
+     "x": 540,
+     "pose": "stand",
+     "expr": "creep",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    }
+   ]
+  },
+  {
+   "line": "l34",
+   "bg": "kp_canal_bank_chase",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "wide",
+     "x": 540,
+     "pose": "walk",
+     "expr": "scared",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none",
+     "walk": [
+      800,
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "line": "l35",
+   "bg": "kp_canal_bank_chase",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "hold",
+     "expr": "scared",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    }
+   ]
+  },
+  {
+   "line": "l36",
+   "bg": "kp_canal_bank_chase",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": []
+  },
+  {
+   "line": "l37",
+   "bg": "kp_tatami_room",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "worried",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    }
+   ],
+   "chip": {
+    "time": "2:17",
+    "ampm": "AM",
+    "line": "PART 1 · KAPPA"
+   }
+  },
+  {
+   "line": "l38",
+   "bg": "kp_tatami_room",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "scared",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    }
+   ]
+  },
+  {
+   "line": "l39",
+   "bg": "kp_tatami_room",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "kappa",
+     "size": "far",
+     "x": 540,
+     "pose": "stand",
+     "expr": "creep",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "quote"
+    }
+   ]
+  },
+  {
+   "line": "l40",
+   "bg": "kp_shoji_tear",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "kappa",
+     "size": "close",
+     "x": 540,
+     "pose": "reach",
+     "expr": "creep",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    }
+   ]
+  },
+  {
+   "line": "l41",
+   "bg": "kp_shoji_tear",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "kappa",
+     "size": "medium",
+     "x": 540,
+     "pose": "hold",
+     "expr": "creep",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    }
+   ]
+  },
+  {
+   "line": "l42",
+   "bg": "kp_shoji_tear",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "kappa",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "creep",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    }
+   ]
+  },
+  {
+   "line": "l43",
+   "bg": "kp_shoji_tear",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "night",
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "scared",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    }
+   ]
+  },
+  {
+   "line": "l44",
+   "bg": "kp_farmhouse_exterior",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": [
+    {
+     "who": "kenji",
+     "size": "medium",
+     "x": 540,
+     "pose": "phone",
+     "expr": "neutral",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    }
+   ]
+  },
+  {
+   "line": "l45",
+   "bg": "kp_farmhouse_exterior",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": [
+    {
+     "who": "kenji",
+     "size": "close",
+     "x": 540,
+     "pose": "phone",
+     "expr": "neutral",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "quote"
+    }
+   ]
+  },
+  {
+   "line": "l46",
+   "bg": "kp_canal_night",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": []
+  },
+  {
+   "line": "l47",
+   "bg": "kp_canal_night",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": [
+    {
+     "who": "you",
+     "size": "wide",
+     "x": 540,
+     "pose": "stand",
+     "expr": "shocked",
+     "look": [
+      0,
+      0
+     ],
+     "talk": "none"
+    }
+   ]
+  },
+  {
+   "line": "l48",
+   "bg": "kp_farmhouse_exterior",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "grade": "dawn",
+   "cast": []
+  }
+ ],
+ "end": {
+  "title": "THE END",
+  "hook": "Which legend should we tell next?",
+  "sub": "Comment below"
+ },
+ "reveal": "l46"
+}
