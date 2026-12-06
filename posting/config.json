@@ -6,9 +6,7 @@
     "bulkway",
     "nighttrain",
     "lookout",
-    "overdue",
-    "spincycle",
-    "strand"
+    "overdue"
   ],
   "cloudinary_folder": "lnl-stories",
   "paused": [],
@@ -23,5 +21,6 @@
     "19:23",
     "21:23"
   ],
-  "posts_per_run": 2
+  "posts_per_run": 2,
+  "format": "legend"
 }

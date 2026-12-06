@@ -259,6 +259,21 @@ function drawMember(c, m, t, k, sh, tint) {
   if (e.creep && f) { creepFace(o, f, 1, m.grin ?? ss(k), t); f.k = 0; }
   if (SO.FACES.length > n0 && f && f.k) f.k *= m.glow ?? 1;
   o.setTransform(1, 0, 0, 1, 0, 0);
+  if (m.shadow ?? S.shadow) {   // a ghost or monster is only ever a shadow: a near-black figure with two pale eyes, edges lost in the dark
+    if (f) f.k = 0;
+    o.globalCompositeOperation = 'source-atop'; o.fillStyle = '#040508'; o.globalAlpha = 0.97; o.fillRect(0, 0, W, H); o.globalAlpha = 1;
+    o.globalCompositeOperation = 'source-over';
+    if (f && !m.back && m.eyes !== false) {
+      const r = f.r, ey = f.y + 0.02 * r, on = 1 - (blinkAt(t, seed + 9) > 0.5 ? 1 : 0) * 0.9, ec = S.eyeColor;
+      for (const sx of [-1, 1]) {
+        const ex = f.x + sx * 0.32 * r, g = o.createRadialGradient(ex, ey, 0, ex, ey, 0.34 * r);
+        g.addColorStop(0, rgba(ec, 0.55 * on)); g.addColorStop(1, rgba(ec, 0)); o.fillStyle = g; o.beginPath(); o.arc(ex, ey, 0.34 * r, 0, 7); o.fill();
+        o.fillStyle = rgba(ec, on); o.beginPath(); o.ellipse(ex, ey, 0.075 * r, 0.05 * r * (0.3 + 0.7 * on), 0, 0, 7); o.fill();
+      }
+    }
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.filter = 'blur(1.5px)'; c.drawImage(_cv, 0, 0); c.filter = 'none'; c.restore();
+    return;
+  }
   if (tint) { o.globalCompositeOperation = 'source-atop'; o.globalAlpha = sh.tintK ?? 0.22; o.fillStyle = tint; o.fillRect(0, 0, W, H); o.globalAlpha = 1; o.globalCompositeOperation = 'source-over'; }
   c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(_cv, 0, 0); c.restore();
 }
@@ -267,6 +282,25 @@ function drawMember(c, m, t, k, sh, tint) {
 function drawCard(c, cd, t, k) {
   const a = clamp(k * 4);
   if (cd.kind === 'phone') { c.save(); c.globalAlpha = a; c.fillStyle = 'rgba(5,7,12,0.55)'; c.fillRect(0, 0, W, H); c.restore(); c.save(); c.globalAlpha = a; c.translate(0, (1 - eo(clamp(k * 3))) * 120); phoneScreen(c, t, { time: cd.time || '9:14', ampm: cd.ampm || '', day: cd.day || 'Friday', bars: cd.bars ?? 0, notif: cd.notif || 0 }); c.restore(); return; }
+  if (cd.kind === 'legend') {   // the legend's file card: name, where the story comes from, a dread meter, two or three facts
+    c.save(); c.globalAlpha = a; c.fillStyle = 'rgba(4,5,9,0.62)'; c.fillRect(0, 0, W, H);
+    c.translate(0, (1 - eo(clamp(k * 2.5))) * 60);
+    const nm = (cd.name || '').toUpperCase(); let fs = 132; c.font = `400 ${fs}px "Archivo Black"`;
+    while (c.measureText(nm).width > 940 && fs > 60) { fs -= 4; c.font = `400 ${fs}px "Archivo Black"`; }
+    c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.shadowColor = 'rgba(0,0,0,0.7)'; c.shadowBlur = 20;
+    c.fillStyle = '#F4F1EA'; c.fillText(nm, 540, 470);
+    c.shadowBlur = 0; c.font = '700 34px "Plex Mono"'; c.fillStyle = '#E2403A'; c.fillText(`[ ${(cd.origin || '').toUpperCase()} ]`, 540, 540);
+    const bars = 14, lvl = Math.round((cd.dread ?? 0.85) * bars), bk = clamp((k - 0.15) * 3);
+    c.font = '600 24px "Plex Mono"'; c.fillStyle = 'rgba(233,237,241,0.7)'; c.fillText('DREAD LEVEL', 540, 600);
+    for (let i = 0; i < bars; i++) { const on = i < lvl * bk; c.fillStyle = on ? (i < 5 ? '#59C06A' : i < 10 ? '#F2C230' : '#E2403A') : 'rgba(255,255,255,0.14)'; c.fillRect(540 - bars * 26 + i * 52, 622, 42, 22); }
+    (cd.facts || []).slice(0, 3).forEach((fct, i) => {
+      const fk = clamp((k - 0.35 - i * 0.18) * 4); if (fk <= 0) return; c.globalAlpha = a * fk;
+      const [lab, val] = String(fct).includes(':') ? String(fct).split(/:(.*)/s) : ['', String(fct)];
+      c.textAlign = 'left'; c.font = '700 30px "Plex Mono"'; c.fillStyle = 'rgba(233,237,241,0.6)'; c.fillText(lab.toUpperCase().trim(), 120, 1420 + i * 70);
+      c.font = '700 34px "Plex Mono"'; c.fillStyle = '#F4F1EA'; c.fillText(val.toUpperCase().trim(), lab ? 330 : 120, 1420 + i * 70);
+    });
+    c.restore(); return;
+  }
   if (cd.kind === 'checkout') {   // a library checkout card: dates stamped down the left, borrowers on the right, the last row picked out
     c.save(); c.globalAlpha = a; c.fillStyle = 'rgba(5,7,12,0.5)'; c.fillRect(0, 0, W, H);
     c.translate(540, 900); c.rotate(-0.04); c.translate(-330, -470);

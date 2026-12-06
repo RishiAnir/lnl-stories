@@ -37,12 +37,13 @@ jobs:
           import os, glob, json
           s, p = os.environ.get('SERIES', ''), os.environ.get('PART', '')
           posted = {(x['series'], x['part']) for x in json.load(open('posting/state.json')).get('posted', [])}
+          live = set(json.load(open('posting/config.json')).get('series_order', []))
           todo = []
           if s and p: todo = [f'{s}/{p}']
           else:
               for d in sorted(glob.glob('series/*/part*/')):
                   ser, part = d.split('/')[1], int(d.rstrip('/').split('part')[-1])
-                  if (os.path.exists(d + 'film.js') or os.path.exists(f'series/{ser}/briefs/part{part}.json')) and os.path.exists(d + 'voices/chunks/words.json') and not os.path.exists(f'renders/{ser}/part{part}.mp4') and (ser, part) not in posted:
+                  if ser in live and (os.path.exists(d + 'film.js') or os.path.exists(f'series/{ser}/briefs/part{part}.json')) and os.path.exists(d + 'voices/chunks/words.json') and not os.path.exists(f'renders/{ser}/part{part}.mp4') and (ser, part) not in posted:
                       todo.append(f'{ser}/{part}')
           print('list=' + ' '.join(todo))
           PY

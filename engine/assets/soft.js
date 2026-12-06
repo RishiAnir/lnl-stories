@@ -325,7 +325,7 @@ export function carAmbience(ctx, t, { k = 1, sweeps = 1, speed = 1 } = {}) {
 export function castFrom(id, d = {}) {
   const hairC = d.hairColor || '#2E2A26', style = d.hair || 'short', acc = d.acc || 'none', ac = d.accColor || '#B8434A';
   return {
-    id, skin: d.skin || '#E2D2C4', top: d.top || '#3E5E8C', legs: d.legs || '#2C3240', shoe: d.shoe || '#1C1E22', tall: d.tall || 1, wide: d.wide || 1, faceGlow: d.faceGlow ?? 0.6, rim: 1,
+    id, shadow: !!d.shadow, eyeColor: d.eyeColor || '#F2EEE2', skin: d.skin || '#E2D2C4', top: d.top || '#3E5E8C', legs: d.legs || '#2C3240', shoe: d.shoe || '#1C1E22', tall: d.tall || 1, wide: d.wide || 1, faceGlow: d.faceGlow ?? 0.6, rim: 1,
     hairBack(ctx, cx, cy, hr) {
       if (style === 'bob' || style === 'long' || style === 'ponytail') { ctx.beginPath(); ctx.ellipse(cx, cy + (style === 'long' ? hr * 0.45 : 0), hr * 1.18, hr * (style === 'long' ? 1.45 : 1.08), 0, 0, Math.PI * 2); soft(ctx, hairC, cx - hr, cy - hr, cx + hr, cy + hr); }
       if (style === 'curly') for (let k = 0; k < 9; k++) oval(ctx, cx + Math.cos(k / 9 * 6.28) * hr, cy - hr * 0.2 + Math.sin(k / 9 * 6.28) * hr * 0.9, hr * 0.42, hr * 0.42, hairC);

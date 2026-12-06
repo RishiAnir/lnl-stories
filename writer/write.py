@@ -114,6 +114,40 @@ RULES = f'''How these stories hold viewers (study this; the checker enforces the
 - "scene": true on a line that starts a new location or time jump.'''
 
 
+LEGEND_RULES = f'''Each video is ONE complete story (two to three minutes) built on a REAL legend from folklore, told in second person. Study how the best channels do it:
+- COLD OPEN ("recap", read first): the scariest moment from near the end, said plainly, then the twist that makes it impossible.
+  "Three in the morning. Your grandpa is outside your door, begging you to let him in. The problem? Your grandpa is downstairs." 12 to 26 words.
+- Line one is exactly: "Let's go back."
+- Line two names the legend and where it comes from, over a "legend" card: "Hachishakusama. The eight-foot woman of rural Japan."
+- Then two to four lines of the REAL lore, plain and specific: what it is, what it looks like, what it wants, the one thing that keeps you safe.
+  "It's born from greed. And the more it eats, the hungrier it gets." Stay true to the actual legend; don't invent its rules.
+- Then drop the viewer into a real, specific place and night ("Northern Minnesota. Your uncle's hunting cabin. Thanksgiving.").
+- Someone who knows (a grandparent, an old man at the bait shop) gives two or three RULES from the legend. The story later tests every rule.
+- A CLOCK drives it. Jump in time with a timestamp line ("One in the morning. The salt in the corner turns black.") and a "chip" on that shot.
+- ESCALATE every two or three lines: a sign, a sound, a closer sign, the thing itself, a voice you trust that isn't who it says.
+- The cold open happens again near the end, now with full context, and "you" makes the choice that a rule demands.
+- END on a twist that lands after you think you're safe ("Ten miles out, you check the mirror. White hat. Keeping pace with the car."),
+  then the last line is exactly: "Comment the legend you want next."
+- SHORT LINES. Most lines are one sentence of 3 to 12 words; never more than two sentences. No narrator commentary, no fancy words, no adverbs.
+  Use everyday words a voice actor can't misread ("film", not "emulsion"; "lamp", not "xenon").
+- People speak in short quoted lines; name the speaker when two people talk in one line.
+- After anything frightening, "you" reacts like a real person (freezes, asks, grabs someone's arm).
+- HARD: the Spoken text has no digits and no abbreviations. Write numbers and times as said ("three in the morning", "eight feet"). Never "AM", "PM", "ft".
+- HARD: total Spoken words between {WORDS[0]} and {WORDS[1]}. 30 to 70 lines.
+- HARD: at least three lines contain quoted dialogue (straight double quotes).
+- HARD: every Caption is 1 to 6 words copied from its own Spoken line, with one or two **keywords** in double asterisks. Digits are allowed in captions.
+- HARD: at most two data numbers on screen (numbers_on_screen).
+- "scene": true on a line that starts a new location or time jump.
+- The end card: "title": "THE END", "hook": "Which legend should we tell next?".
+- PLAN: set "plan.label" to "A LEGEND FROM <COUNTRY OR PEOPLE>" (shown under the title on the first shot) and "plan.end" to
+  {{"title": "THE END", "hook": "Which legend should we tell next?", "sub": "Comment below"}}.
+  The first shot's chip line is "<LEGEND NAME> · <PLACE>"; later chips keep the same line with the new time.
+  Line two's shot carries the legend card: {{"kind": "legend", "name": "<legend>", "origin": "<people or country>", "dread": 0.9,
+  "facts": ["ORIGIN: <short>", "KNOWN FOR: <short>", "SURVIVE BY: <short>"]}} over a dark background of where it is seen, with the legend's cast id far away.
+  The legend's cast id is a shadow figure: show it "far" or "wide", half hidden (behind glass, at the treeline, in a doorway, over a hedge), never "close".
+  Use inserts (close-ups of things) often: a hand on a handle, footprints, salt turning black, a phone screen.'''
+
+
 EDITOR = """You are the story editor. Rewrite the brief below to make it gripping, then return the full corrected JSON (same keys).
 Check every line against this list and fix what fails:
 1. Line one pulls the viewer in (for Part 2 onward: the most shocking fact, said plainly, under 20 words); characters are not named before they introduce themselves; new characters get a real introduction; big moments get a hold. Bad: "At a quarter to five you walk toward aisle twenty-two with Dana and Marcus." Good: "The man in aisle twenty-two is eating dog food straight out of the bag."
@@ -129,6 +163,16 @@ Check every line against this list and fix what fails:
 11. The end card hook is the question the last lines leave, nothing else. The recap is one short hook sentence about the situation (not a list of events) and doesn't repeat line one.
 12. Cut filler adverbs (slowly, carefully, suddenly, quietly).
 Keep all the HARD rules. Keep the shots matched to the lines (renumber shots and line ids if you add or cut lines)."""
+
+
+LEGEND_EDITOR = """You are the story editor. Make this legend story as gripping as the best horror narration on TikTok, then return the full corrected JSON (same keys).
+1. The cold open (recap) is the scariest moment plus the twist, in plain words. Line one is "Let's go back." Line two names the legend.
+2. Cut every word that doesn't add fear or information. Most lines: one short sentence. No narrator commentary ("A chill runs down your spine").
+3. Every rule given early is tested later. The cold-open moment happens again near the end with full context.
+4. Dialogue sounds like real, scared people. Short and specific.
+5. The ending lands after the viewer thinks you're safe, then the last line is "Comment the legend you want next."
+6. Everyday words only; nothing a voice could misread.
+Keep all the HARD rules, the legend card, and the shots matched to the lines (renumber if you add or cut lines)."""
 
 
 def prior_lines(series, part):
@@ -155,15 +199,30 @@ def bible_text(series):
     return open(p, encoding='utf-8').read() if os.path.exists(p) else ''
 
 
+def _n(x): return re.sub(r"[^a-z']", '', x.lower().replace('’', "'"))
+
+
+def is_legend(series):
+    p = os.path.join(ROOT, 'series', series, 'series.json')
+    return os.path.exists(p) and json.load(open(p)).get('format') == 'legend'
+
+
 def check_brief(b, series, part, total_parts):
     probs = []
+    legend = is_legend(series)
     lines = b.get('lines') or []
     ids = {L.get('id') for L in lines}
     words = sum(len(L.get('spoken', '').split()) for L in lines)
     if not WORDS[0] <= words <= WORDS[1]:
         probs.append(f'Spoken words total {words}; must be {WORDS[0]} to {WORDS[1]}.')
-    if not 24 <= len(lines) <= 55:
-        probs.append(f'{len(lines)} lines; must be 24 to 55.')
+    lo, hi = (30, 70) if legend else (24, 55)
+    if not lo <= len(lines) <= hi:
+        probs.append(f'{len(lines)} lines; must be {lo} to {hi}.')
+    if legend and lines:
+        if _n(lines[0].get('spoken', '')) != _n("Let's go back."): probs.append('Line one must be exactly "Let\'s go back."')
+        if 'comment' not in lines[-1].get('spoken', '').lower(): probs.append('The last line must be exactly "Comment the legend you want next."')
+        if not any((x.get('card') or {}).get('kind') == 'legend' for x in (b.get('plan') or {}).get('shots') or []):
+            probs.append('Line two needs a shot with a "legend" card: {"kind": "legend", "name": ..., "origin": ..., "facts": ["ORIGIN: ...", "KNOWN FOR: ...", "SURVIVE BY: ..."]}.')
     rc = (b.get('recap') or '').split()
     if not 10 <= len(rc) <= 26:
         probs.append(f'recap is {len(rc)} words; must be one or two sentences, 10 to 24 words.')
@@ -177,8 +236,8 @@ def check_brief(b, series, part, total_parts):
             outside = re.sub(r'"[^"]*"', ' ', sp)
             if not (any(n in outside for n in names) or re.search(r'\b(says?|asks?|snaps?|whispers?|mutters?|shouts?|yells?|replies|reply|answers?|calls?|radios?)\b', outside)):
                 probs.append(f'{L.get("id")}: two people speak but nobody is named ("{sp}"). Say who says each part.')
-    if talk < 4:
-        probs.append(f'Only {talk} lines have quoted dialogue or texts; need at least 4. Let characters speak.')
+    if talk < (3 if legend else 4):
+        probs.append(f'Only {talk} lines have quoted dialogue or texts; need at least {3 if legend else 4}. Let characters speak.')
     for L in lines:
         sp, cap = L.get('spoken', ''), L.get('caption', '')
         if re.search(r'\d', sp):
@@ -270,7 +329,11 @@ def write_part(series, part, dry):
         rules = re.sub(r'- HARD: 24 to 60 shots.*\n', '', RULES)
         schema = BRIEF_SCHEMA.replace('''  "shots": [{"n": 1, "line": "l01", "set": "<set name>", "lighting": "FULL|GEN|DARK|other", "frame": "<what is in frame>", "action": "<the one movement in the shot>", "card": "<UI card shown, or empty>", "sound": "<effect, or empty>"}],''', '  ' + PLAN.PLAN_SCHEMA + ',')
         style = PLAN.plan_rules_for(story)
-        sys_msg = ('You write serialized animated horror and mystery stories for a TikTok channel ("Stories from the Library"). '
+        if meta.get('format') == 'legend':
+            sys_msg = ('You write short animated horror stories based on real legends for a TikTok channel ("Stories from the Library"). '
+                       'Each video is one complete story of two to three minutes, narrated in second person over painted backgrounds with simple animated characters.\n\n'
+                       + LEGEND_RULES + '\n\n' + schema)
+        else: sys_msg = ('You write serialized animated horror and mystery stories for a TikTok channel ("Stories from the Library"). '
                    'Each story is three parts of about two and a half minutes, narrated in second person over drawn backgrounds with animated characters.\n\n'
                    + rules + '\n\n' + schema)
     else:
@@ -279,7 +342,8 @@ def write_part(series, part, dry):
                    + RULES + '\n\n' + BRIEF_SCHEMA)
     user = (f'STORY BIBLE\n{bible}\n\nSTYLE LOCK (what the animator can draw; reuse these sets and characters)\n{style[:12000]}\n\n'
             f'WHAT HAPPENED SO FAR\n{prior_lines(series, part)}\n\n'
-            f'Write Part {part} of {meta["parts"]} of "{meta["title"]}", following the outline for Part {part}.')
+            + (f'Write the full story of "{meta["title"]}", following the bible.' if meta.get('format') == 'legend' else
+               f'Write Part {part} of {meta["parts"]} of "{meta["title"]}", following the outline for Part {part}.'))
     msgs = [{'role': 'system', 'content': sys_msg}, {'role': 'user', 'content': user}]
     edited = False
     for attempt in range(1, 8):
@@ -294,7 +358,7 @@ def write_part(series, part, dry):
             print('  passed the checker; sending to the editor pass')
             edited = True
             msgs += [{'role': 'assistant', 'content': text},
-                     {'role': 'user', 'content': EDITOR}]
+                     {'role': 'user', 'content': LEGEND_EDITOR if meta.get('format') == 'legend' else EDITOR}]
             continue
         if not probs:
             if dry:
@@ -396,6 +460,93 @@ def design_story(title, bible):
             'cast': j['cast'], 'backgrounds': j['backgrounds'], 'style_suffix': GN_BG}
 
 
+# ---------- legends: one complete story each ----------
+
+SOFT_SUFFIX = ', moody cinematic digital painting, painterly illustration, soft volumetric light, rich detailed environment, vertical composition, empty scene, no people, no text, no lettering, no signs'
+SOFT_SCHEMA = '''Return ONLY a ```json block: {
+  "ambience": "room|rain|wind|street|forest|train|none",
+  "grade": "night|warm|dusk|lantern|dawn|none",
+  "music": "musicbox (old, eerie, nostalgic) | piano (slow felt piano, lonely indoor places) | drone (dark ambient, outdoors and wilderness)",
+  "cast": {"you": {"skin": "#hex", "top": "#hex", "legs": "#hex", "shoe": "#hex", "hair": "short|bob|long|bald|curly|bun|messy|ponytail", "hairColor": "#hex", "acc": "glasses|beanie|scarf|cap|hood|headphones|none", "accColor": "#hex"},
+           "<lowercase first name or role of each person>": {"name": "<as said in the story>", "...": "same keys", "tall": 1.0},
+           "<the legend's id, e.g. wendigo>": {"name": "<legend name>", "shadow": true, "tall": <1.2 to 1.9: how tall it stands>, "wide": <0.6 to 1.2>, "hair": "<long for a woman's shape, bald for a bare skull>", "acc": "<hat-like shape if it has one: cap or hood, else none>", "eyeColor": "#hex (pale or glowing)"}},
+  "backgrounds": {"<short_key>": "<one place or close-up of a thing: setting, objects, light, mood; no people, no text, no signs>"}
+}
+Rules: characters are simple round-headed figures, so give each person a plain look with one strong colour; never two people alike.
+The legend itself is ALWAYS a shadow figure ("shadow": true): a black silhouette with pale eyes, never shown in colour.
+10 to 14 backgrounds: the main places (wide views a person can stand in, eye level, at night), close-ups of the important objects
+(a door handle, a window with something behind it, salt in a corner, footprints in snow), and one dark, empty view of where the legend is seen.
+Keys are lowercase with underscores, starting with a 2-letter prefix for the story.'''
+
+
+def used_legends(cfg):
+    out = []
+    for s in os.listdir(os.path.join(ROOT, 'series')):
+        p = os.path.join(ROOT, 'series', s, 'series.json')
+        if os.path.exists(p): out.append(json.load(open(p)).get('legend') or '')
+    return [x for x in out if x]
+
+
+def new_legend(cfg, dry):
+    used = used_legends(cfg)
+    sys_msg = ('You plan short animated horror stories for a TikTok channel ("Stories from the Library"). Each video is one complete '
+               'two-to-three-minute story built on a REAL legend from folklore anywhere in the world, told in second person ("you").')
+    user = ('Pick a real legend with clear, well-documented rules (what it is, how it hunts, what keeps you safe), the kind people search for: '
+            'e.g. Wendigo, Hachishakusama, Skinwalker, La Llorona, Kuchisake-onna, Banshee, Rake, Black-eyed children, Teke Teke, Aswang, Krampus, '
+            'Mothman, Bloody Mary, Lady in White, Jersey Devil, Pontianak, Kappa, Domovoi, Baba Yaga, Nuckelavee, Ccoa.\n'
+            f'Legends already told (pick a different one): {", ".join(used) or "none"}.\n'
+            'Write a bible for one story:\n'
+            '## Legend: name, where it comes from, what it looks like, what it wants, its real rules and how people survive it (true to the folklore).\n'
+            '## Setting: one real, specific place and night (a grandparents\' farmhouse in rural Japan, a hunting cabin near the Canadian border at Thanksgiving).\n'
+            '## Characters: "you" (never named) plus one to three people with a plain look; the legend itself.\n'
+            '## Outline: the cold open (the scariest moment plus its twist), the lore, arriving, the rules someone gives you, three or four timestamped '
+            'escalations, the cold-open moment again with full context and the choice a rule demands, and an ending twist after you think you are safe.\n'
+            'No gore, no real brands.\n\n'
+            'Return a ```json block with {"slug": "<one lowercase word>", "legend": "<legend name>", "title": "<the legend\'s name as the video title>", '
+            '"hashtags": "<4 hashtags including the legend>", "bible": "<the full markdown bible>"}')
+    for attempt in range(1, 4):
+        print(f'planning a new legend, attempt {attempt}')
+        try:
+            j = extract_json(chat([{'role': 'system', 'content': sys_msg}, {'role': 'user', 'content': user}]))
+            slug = re.sub(r'[^a-z]', '', j['slug'].lower())
+            assert slug and not os.path.exists(os.path.join(ROOT, 'series', slug)), f'slug "{slug}" taken'
+            assert j['legend'].lower() not in [u.lower() for u in used], f'{j["legend"]} already told'
+            assert '## Outline' in j['bible'] and '## Legend' in j['bible']
+        except Exception as e:
+            print(f'  rejected: {e}'); continue
+        if dry:
+            print(j['title']); print(j['bible'][:2500]); return True
+        d = os.path.join(ROOT, 'series', slug)
+        os.makedirs(os.path.join(d, 'briefs'), exist_ok=True)
+        open(os.path.join(d, 'BIBLE.md'), 'w', encoding='utf-8').write(j['bible'].rstrip() + '\n')
+        json.dump({'title': j['title'], 'legend': j['legend'], 'parts': 1, 'format': 'legend', 'hashtags': j['hashtags']},
+                  open(os.path.join(d, 'series.json'), 'w'), indent=2)
+        json.dump(design_soft(j['title'], j['bible']), open(os.path.join(d, 'story.json'), 'w'), indent=1, ensure_ascii=False)
+        import subprocess; subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'scaffold.py'), slug], check=False)
+        cfg['series_order'].append(slug)
+        json.dump(cfg, open(os.path.join(ROOT, 'posting/config.json'), 'w'), indent=2)
+        print(f'new legend: {slug} ({j["legend"]})')
+        return True
+    return False
+
+
+def design_soft(title, bible):
+    """story.json for the engine: simple code-drawn characters (soft style), the legend as a shadow figure, painted backgrounds."""
+    j = None
+    for attempt in range(1, 4):
+        try:
+            j = extract_json(chat([{'role': 'system', 'content': 'You are the art director for an animated horror series: soft painted night scenes, simple round-headed characters, monsters only ever as shadows.'},
+                                   {'role': 'user', 'content': f'Story: {title}\n\n{bible}\n\n{SOFT_SCHEMA}'}], max_tokens=6000))
+            assert 'you' in j['cast'] and any(v.get('shadow') for v in j['cast'].values()) and 8 <= len(j['backgrounds']) <= 18
+            for v in j['cast'].values(): v.pop('look', None)
+            break
+        except Exception as e:
+            print(f'  story design rejected: {e}'); j = None
+    j = j or {'cast': {'you': {'top': '#4A5A3A', 'hair': 'messy'}}, 'backgrounds': {}}
+    return {'title': title, 'ambience': j.get('ambience', 'room'), 'grade': j.get('grade', 'night'), 'music': (j.get('music') or 'drone').split()[0],
+            'cast': j['cast'], 'backgrounds': j['backgrounds'], 'style_suffix': SOFT_SUFFIX}
+
+
 # ---------- what to do today ----------
 
 ACTIVE = 2   # stories in progress at once; the poster alternates between them
@@ -437,7 +588,7 @@ if __name__ == '__main__':
     if a.series and a.part:
         ok = write_part(a.series, a.part, a.dry_run)
     elif a.new_series:
-        ok = new_series(cfg, a.dry_run)
+        ok = new_legend(cfg, a.dry_run) if cfg.get('format') == 'legend' else new_series(cfg, a.dry_run)
     else:
         ok = True
         for _ in range(int(os.environ.get('WRITE_STEPS', 4))):   # several steps a run, so two stories stay stocked for two posts a night
@@ -445,7 +596,7 @@ if __name__ == '__main__':
             step = plan(cfg)
             print('plan:', step)
             if step[0] == 'wait' or a.dry_run and _: break
-            r = write_part(step[1], step[2], a.dry_run) if step[0] == 'part' else new_series(cfg, a.dry_run)
+            r = write_part(step[1], step[2], a.dry_run) if step[0] == 'part' else (new_legend(cfg, a.dry_run) if cfg.get('format') == 'legend' else new_series(cfg, a.dry_run))
             ok = ok and r
             if os.environ.get('SAVE_EACH') and not a.dry_run:   # push after every step so a long run never loses finished work
                 import subprocess

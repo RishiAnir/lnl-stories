@@ -21,9 +21,10 @@ PACE = os.environ.get('PACE') == '1'
 
 def todo():
     out = []
-    paused = json.load(open(os.path.join(ROOT, 'posting/config.json'))).get('paused', [])
+    cfg = json.load(open(os.path.join(ROOT, 'posting/config.json')))
+    paused, live = cfg.get('paused', []), set(cfg.get('series_order', []))
     for s in sorted(os.listdir(os.path.join(ROOT, 'series'))):
-        if s in paused:
+        if s in paused or s not in live:   # dropped stories (no longer in series_order) are never voiced
             continue
         bd = os.path.join(ROOT, 'series', s, 'briefs')
         if not os.path.isdir(bd):

@@ -11,7 +11,7 @@ GRADES = {'night', 'warm', 'dusk', 'emergency', 'lantern', 'dawn', 'none'}
 FX = {'rain', 'sleet', 'snow', 'flicker', 'lightning', 'blink', 'glowAt', 'dark', 'blackout'}
 SFX = {'sting', 'thud', 'whoosh', 'clank', 'knock', 'creak', 'beep', 'static', 'scrape', 'step', 'breath', 'rustle', 'chime',
        'ring', 'buzz', 'boom', 'brakes', 'dark', 'light'}
-CARDS = {'phone', 'text', 'radio', 'page', 'checkout'}
+CARDS = {'phone', 'text', 'radio', 'page', 'checkout', 'legend'}
 # words in a line that mean a prop must be on screen (held, in an insert, or a card)
 PROP_WORDS = {'phone': 'phone', 'radio': 'radio', 'logbook': 'logbook', 'lantern': 'lantern', 'flashlight': 'flashlight', 'book': 'book', 'card': 'card'}
 FEAR = re.compile(r'\b(scream|shaking|shake|terrified|heart (?:is )?pounding|freeze|frozen|run|panic|whisper|grab)\w*', re.I)
@@ -23,7 +23,7 @@ PLAN_SCHEMA = '''"new_backgrounds": {"<key>": "<what the painted place looks lik
                "grade": "night|warm|dusk|emergency|lantern|dawn",
                "cast": [{"who": "<cast id>", "size": "close|medium|wide|far", "x": 540, "pose": "stand|sit|walk|phone|radio|hold|point|handsup|reach|cover|knock",
                          "expr": "neutral|worried|scared|shocked|sad|crying|angry|smile|stern|suspicious|creep", "look": [0, 0], "talk": "quote", "hold": "<prop>", "back": false, "walk": [x0, x1]}],
-               "card": {"kind": "phone|text|radio|page|checkout", "...": "..."},
+               "card": {"kind": "phone|text|radio|page|checkout|legend", "...": "..."},
                "fx": ["rain|sleet|snow|flicker|lightning|dark", {"type": "blink", "x": 790, "y": 860, "at": "<word>", "off": "<word>"}],
                "sfx": [{"type": "sting|thud|whoosh|clank|knock|creak|beep|static|scrape|step|breath|rustle|chime|ring|buzz|boom", "at": "<word>"}],
                "tense": true, "shake": {"at": "<word>"}, "chip": {"time": "8:58", "ampm": "PM", "line": "PART 1 · TITLE"}}],
