@@ -264,7 +264,9 @@ export function titleTop(ctx, title, part, k = 1) {
   let size = 76; ctx.font = `400 ${size}px "Archivo Black"`;
   while (ctx.measureText(title.toUpperCase()).width > 900 && size > 40) { size -= 2; ctx.font = `400 ${size}px "Archivo Black"`; }
   txt(ctx, title.toUpperCase(), 540, 230, `400 ${size}px "Archivo Black"`, P.white, 'center', 'alphabetic');
-  txt(ctx, part.toUpperCase(), 540, 310, '400 50px "Archivo Black"', P.orange, 'center', 'alphabetic');
+  let ps = 50; ctx.font = `400 ${ps}px "Archivo Black"`;
+  while (ctx.measureText(part.toUpperCase()).width > 940 && ps > 26) { ps -= 2; ctx.font = `400 ${ps}px "Archivo Black"`; }
+  txt(ctx, part.toUpperCase(), 540, 310, `400 ${ps}px "Archivo Black"`, P.orange, 'center', 'alphabetic');
   ctx.restore();
 }
 
