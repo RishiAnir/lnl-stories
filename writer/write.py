@@ -68,7 +68,15 @@ def chat(messages, max_tokens=16000, models=None):
 def extract_json(text):
     m = re.search(r'```(?:json)?\s*(\{.*\})\s*```', text, re.S)
     s = m.group(1) if m else text[text.find('{'):text.rfind('}') + 1]
-    return json.loads(s)
+    try:
+        return json.loads(s)
+    except json.JSONDecodeError as e:
+        try:   # long replies often break one quote or comma (Nuckelavee failed 7 times on this); mend it rather than lose the script
+            from json_repair import repair_json
+            j = repair_json(s, return_objects=True)
+            if isinstance(j, dict) and j: print(f'  mended broken JSON ({e.msg})'); return j
+        except ImportError: pass
+        raise
 
 
 # ---------- part briefs ----------
@@ -135,6 +143,8 @@ LEGEND_RULES = f'''Each video is ONE complete story (two to three minutes) built
 - HARD: the Spoken text has no digits and no abbreviations. Write numbers and times as said ("three in the morning", "eight feet"). Never "AM", "PM", "ft".
 - HARD: total Spoken words between {WORDS[0]} and {WORDS[1]}. 30 to 70 lines.
 - HARD: at least three lines contain quoted dialogue (straight double quotes).
+- HARD: the narrator never asks a question (questions make the voice lift like a presenter). Not "The problem? Your grandpa is downstairs."
+  but "But your grandpa... is downstairs." Use "..." for a pause before the scary part. Characters may ask questions inside quotes.
 - HARD: every Caption is 1 to 6 words copied from its own Spoken line, with one or two **keywords** in double asterisks. Digits are allowed in captions.
 - HARD: at most two data numbers on screen (numbers_on_screen).
 - "scene": true on a line that starts a new location or time jump.
@@ -253,6 +263,9 @@ def check_brief(b, series, part, total_parts):
     if legend and lines:
         if _n(lines[0].get('spoken', '')) != _n("Let's go back."): probs.append('Line one must be exactly "Let\'s go back."')
         if 'comment' not in lines[-1].get('spoken', '').lower(): probs.append('The last line must be exactly "Comment the legend you want next."')
+        for L in [{'id': 'recap', 'spoken': b.get('recap', '')}] + lines:
+            if '?' in re.sub(r'"[^"]*"', '', L.get('spoken', '')):
+                probs.append(f'{L.get("id")}: the narrator asks a question ("{L["spoken"][:60]}"); say it as a statement, with "..." before the scary part.')
         if not any((x.get('card') or {}).get('kind') == 'legend' for x in (b.get('plan') or {}).get('shots') or []):
             probs.append('Line two needs a shot with a "legend" card: {"kind": "legend", "name": ..., "origin": ..., "facts": ["ORIGIN: ...", "KNOWN FOR: ...", "SURVIVE BY: ..."]}.')
     rc = (b.get('recap') or '').split()

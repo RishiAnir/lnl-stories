@@ -1,4 +1,4 @@
-# Makes the Chatterbox narration for every part that has a brief but no voice yet.
+# Makes the narration (Ryan, see scripts/voice_chatterbox.py) for every part that has a brief but no voice yet.
 # Runs after the writer pushes a brief, every night before the render, or by hand.
 name: voice
 run-name: "Voice ${{ inputs.series && format('{0} part {1}', inputs.series, inputs.part) || 'every part missing a voice' }}"
@@ -29,8 +29,8 @@ jobs:
       - name: install
         run: |
           sudo apt-get update -q >/dev/null && sudo apt-get install -y -q --fix-missing ffmpeg >/dev/null
-          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q chatterbox-tts faster-whisper
+          # narrator: Microsoft's Ryan voice (edge-tts), calmed with pyworld; faster-whisper only times the words
+          pip install -q edge-tts pyworld librosa soundfile scipy faster-whisper
           git init -q $HOME/lemo && cd $HOME/lemo
           git fetch -q --depth 1 https://github.com/lemomo-ai/lemo-opuscar 00a7f9ec99c8686265a8ca4ed9a3fdaaf27ea6f4 && git checkout -q FETCH_HEAD
           cd $GITHUB_WORKSPACE/vendor/whisper-small.en && cat model.bin.part* > model.bin
@@ -51,5 +51,5 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add series/*/part*/lines.json
           git add -f series/*/part*/voices/chunks 2>/dev/null || true
-          git commit -m "Voice: Chatterbox narration" || echo "nothing new"
+          git commit -m "Voice: narration" || echo "nothing new"
           git pull --rebase -q origin main && git push

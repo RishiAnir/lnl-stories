@@ -8,7 +8,7 @@
 3. Checks every line with lemo-opuscar's asr_check.py (Whisper small.en) and re-reads any line that comes
    back wrong, up to 3 times with a new seed. Writes words.json for the renderer.
 The renderer then runs the part's voice.py --assemble to lay the lines end to end with fixed pauses."""
-import json, os, re, subprocess, sys
+import json, os, time, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB = os.environ['LIB']
@@ -110,7 +110,32 @@ def align_words(cdir, chunks):
     json.dump(W, open(wj, 'w'), indent=0, ensure_ascii=False)
 
 
+# The narrator (Rishi picked "Ryan 2, clear", Dec 7 2026): Microsoft's free en-GB Ryan voice read a touch slower and lower,
+# its presenter-style pitch lifts squeezed to 75%, pitched down ~0.75 semitone, then cleaned up (no grit, light room).
+NARRATOR = os.environ.get('NARRATOR', 'ryan')
+EDGE = dict(voice='en-GB-RyanNeural', rate='-4%', pitch='-10Hz')
+CLEAN = ('highpass=f=70,equalizer=f=140:t=q:w=1:g=2,equalizer=f=450:t=q:w=1.2:g=-2,equalizer=f=3000:t=q:w=1.4:g=1.5,'
+         'acompressor=threshold=-20dB:ratio=2.5:attack=6:release=120:makeup=1.5,aecho=0.9:0.7:30:0.05')
+
+
+def edge_read(text, out_wav):
+    import subprocess, tempfile
+    tmp = tempfile.mkdtemp()
+    mp3, flat = os.path.join(tmp, 'r.mp3'), os.path.join(tmp, 'f.wav')
+    for attempt in range(4):
+        r = subprocess.run(['edge-tts', '--voice', EDGE['voice'], f'--rate={EDGE["rate"]}', f'--pitch={EDGE["pitch"]}',
+                            '--text', text, '--write-media', mp3], capture_output=True, text=True)
+        if r.returncode == 0 and os.path.getsize(mp3) > 1000: break
+        print('  edge-tts retry:', r.stderr[-200:]); time.sleep(5 * (attempt + 1))
+    subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'voice_flatten.py'), mp3, flat, '0.75', '0'], check=True)
+    pitch = 'rubberband=pitch=0.957:formant=preserved'
+    if subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', flat, '-af', f'{pitch},{CLEAN}', '-ar', '24000', '-ac', '1', out_wav]).returncode:
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', flat, '-af', f'asetrate=24000*0.957,aresample=24000,atempo=1.045,{CLEAN}',
+                        '-ar', '24000', '-ac', '1', out_wav], check=True)
+
+
 def voice(series, part, model, only=None):
+    if NARRATOR != 'chatterbox': return voice_edge(series, part, only)
     import torch, torchaudio as ta
     pdir, S = lines_json(series, part)
     L = {x['id']: x for x in S['lines']}
@@ -153,7 +178,34 @@ def voice(series, part, model, only=None):
     return False
 
 
+def voice_edge(series, part, only=None):
+    pdir, S = lines_json(series, part)
+    L = {x['id']: x for x in S['lines']}
+    cdir = os.path.join(pdir, 'voices', 'chunks')
+    os.makedirs(cdir, exist_ok=True)
+    chunks = [{'id': f'g{i + 1}', 'text': ' '.join(L[x]['spoken'] for x in ids)} for i, ids in enumerate(S['chunks'])]
+    cfile = os.path.join(cdir, 'chunks.json')
+    json.dump(chunks, open(cfile, 'w'), indent=1, ensure_ascii=False)
+    for c in chunks:
+        if only and c['id'] not in only: continue
+        edge_read(re.sub(r'["“”]', '', c['text']), os.path.join(cdir, c['id'] + '.wav'))
+        print(f'{series} part {part} {c["id"]}: {c["text"][:60]}', flush=True)
+    # Ryan reads the text as written, so a transcriber disagreement is the transcriber's mistake: keep the read,
+    # and use the transcript only for word timings.
+    ok, bad = asr(cfile, cdir, last=True)
+    if not os.path.exists(os.path.join(cdir, 'words.json')):
+        print(f'{series} part {part}: no word timings came back'); return False
+    align_words(cdir, chunks)
+    print(f'{series} part {part}: voice done (Ryan)' + (f'; transcriber disagreed on {sorted(bad)}' if bad else ''))
+    return True
+
+
 if __name__ == '__main__':
+    if NARRATOR != 'chatterbox':
+        jobs = [(sys.argv[1], int(sys.argv[2]))] if len(sys.argv) > 2 else todo()
+        only = sys.argv[3].split(',') if len(sys.argv) > 3 and sys.argv[3] else None
+        print('to voice:', jobs)
+        sys.exit(0 if all([voice_edge(s, p, only) for s, p in jobs]) else 1)
     from chatterbox.tts import ChatterboxTTS
     jobs = [(sys.argv[1], int(sys.argv[2]))] if len(sys.argv) > 2 else todo()
     only = sys.argv[3].split(',') if len(sys.argv) > 3 and sys.argv[3] else None   # re-read just these chunks (g4,g12)
