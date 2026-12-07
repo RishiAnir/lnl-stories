@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import plan as PLAN
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODELS = ['nvidia/nemotron-3-ultra-550b-a55b', 'mistralai/mistral-large-4-1t-a52b']   # mistral kept timing out at 10 minutes, so it is only the fallback
+MODELS = ['nvidia/nemotron-3-ultra-550b-a55b', 'mistralai/mistral-large-4-1t-a52b', 'nvidia/nemotron-3.5-super-vl-120b-a12b']   # last: smaller but answers when the big two are overloaded   # mistral kept timing out at 10 minutes, so it is only the fallback
 AHEAD = 2           # briefs written beyond the last rendered part
 WORDS = (300, 480)  # spoken words per part (about 2 to 3 minutes with the quiet beats)
 
