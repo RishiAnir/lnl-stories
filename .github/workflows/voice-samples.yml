@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       voices: {description: 'comma-separated Microsoft neural voice names', required: false, default: ''}
+      takes: {description: 'space-separated voice:rate:pitch takes, e.g. en-US-BrianNeural:+0%:-8Hz', required: false, default: ''}
 permissions: {contents: write}
 jobs:
   samples:
@@ -11,8 +12,14 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install -q edge-tts
       - name: read the same lines in each voice
-        env: {VOICES: '${{ inputs.voices }}'}
+        env: {VOICES: '${{ inputs.voices }}', TAKES: '${{ inputs.takes }}'}
         run: |
+          mkdir -p tests/voice/samples
+          T0="Three in the morning. Your grandpa is outside your door, begging you to let him in. The problem? Your grandpa is downstairs. Let's go back. Kappa. The river child of rural Japan. It has a bowl of water on its head. If the water spills, it dies on land."
+          if [ -n "$TAKES" ]; then
+            for t in $TAKES; do IFS=: read v r p <<< "$t"; edge-tts --voice "$v" --rate="$r" --pitch="$p" --text "$T0" --write-media "tests/voice/samples/${v}_${r}_${p}.mp3" || echo "skip $t"; done
+            ls -la tests/voice/samples; exit 0
+          fi
           V=${VOICES:-en-US-ChristopherNeural,en-US-GuyNeural,en-US-EricNeural,en-US-AndrewNeural,en-US-BrianNeural,en-US-RogerNeural,en-US-SteffanNeural,en-GB-RyanNeural,en-GB-ThomasNeural}
           T="Three in the morning. Your grandpa is outside your door, begging you to let him in. The problem? Your grandpa is downstairs. Let's go back. Kappa. The river child of rural Japan. It has a bowl of water on its head. If the water spills, it dies on land."
           mkdir -p tests/voice/samples
