@@ -128,7 +128,9 @@ def edge_read(text, out_wav):
         if r.returncode == 0 and os.path.getsize(mp3) > 1000: break
         print('  edge-tts retry:', r.stderr[-200:]); time.sleep(5 * (attempt + 1))
     subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'voice_flatten.py'), mp3, flat, '0.75', '0'], check=True)
-    pitch = 'rubberband=pitch=0.957:formant=preserved'
+    # Ryan stops for almost a second between sentences; the reference narrators keep it to about a third of a second
+    pitch = ('silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_duration=0.3:stop_threshold=-38dB:stop_silence=0.3,'
+             'rubberband=pitch=0.957:formant=preserved')
     if subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', flat, '-af', f'{pitch},{CLEAN}', '-ar', '24000', '-ac', '1', out_wav]).returncode:
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', flat, '-af', f'asetrate=24000*0.957,aresample=24000,atempo=1.045,{CLEAN}',
                         '-ar', '24000', '-ac', '1', out_wav], check=True)
