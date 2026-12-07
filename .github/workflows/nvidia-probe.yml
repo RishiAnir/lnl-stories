@@ -1,0 +1,23 @@
+name: nvidia probe
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: list models and time a short reply from the big ones
+        env: {NVIDIA_API_KEY: '${{ secrets.NVIDIA_API_KEY }}'}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request
+          K = os.environ['NVIDIA_API_KEY']
+          ms = [m['id'] for m in json.load(urllib.request.urlopen(urllib.request.Request('https://integrate.api.nvidia.com/v1/models', headers={'Authorization': 'Bearer ' + K}), timeout=60))['data']]
+          big = [m for m in ms if any(k in m for k in ('nemotron-3', 'mistral-large', 'deepseek', 'qwen3', 'kimi', 'glm', 'llama-4', 'gpt-oss', 'minimax'))]
+          print(len(ms), 'models;', 'candidates:', big)
+          for m in big[:14]:
+              t = time.time()
+              try:
+                  body = {'model': m, 'messages': [{'role': 'user', 'content': 'Write two sentences of a creepy story.'}], 'max_tokens': 300, 'stream': False}
+                  r = json.load(urllib.request.urlopen(urllib.request.Request('https://integrate.api.nvidia.com/v1/chat/completions', data=json.dumps(body).encode(), headers={'Authorization': 'Bearer ' + K, 'Content-Type': 'application/json'}), timeout=120))
+                  print(f'{m}: {time.time() - t:.1f}s ok', (r['choices'][0]['message'].get('content') or '')[:80].replace('\n', ' '))
+              except Exception as e: print(f'{m}: {time.time() - t:.1f}s FAIL {e}')
+          PY
