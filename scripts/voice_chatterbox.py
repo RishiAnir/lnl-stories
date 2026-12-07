@@ -115,7 +115,9 @@ def align_words(cdir, chunks):
 NARRATOR = os.environ.get('NARRATOR', 'ryan')
 EDGE = dict(voice='en-GB-RyanNeural', rate='-4%', pitch='-10Hz')
 CLEAN = ('highpass=f=70,equalizer=f=140:t=q:w=1:g=2,equalizer=f=450:t=q:w=1.2:g=-2,equalizer=f=3000:t=q:w=1.4:g=1.5,'
-         'acompressor=threshold=-20dB:ratio=2.5:attack=6:release=120:makeup=1.5,aecho=0.9:0.7:30:0.05')
+         'acompressor=threshold=-20dB:ratio=2.5:attack=6:release=120:makeup=1.5,aecho=0.9:0.7:30:0.05,'
+         # soft edges so the joins between lines don't click (the render's audio check failed three joins without this)
+         'afade=t=in:d=0.02,areverse,afade=t=in:d=0.05,areverse,adelay=30,apad=pad_dur=0.05')
 
 
 def edge_read(text, out_wav):
