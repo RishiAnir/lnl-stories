@@ -11,6 +11,7 @@ import { endCard, caption, TEXT, titleTop, timeChip, phoneScreen } from './asset
 const LEAD = 0.5;
 let TL, LINES, CAPS = {}, IDS = [];
 const norm = s => s.toLowerCase().replace(/[^a-z0-9']/g, '');
+const WEAK = new Set("a an the your my his her its our their this that these those of to in on at by for from into onto under over with without and but or nor so if as than then not no did does do is was were are be been am has have had will would can could should must just up out off down very".split(' '));
 function build(timing, lines) {
   TL = {}; LINES = {}; IDS = lines.lines.map(l => l.id);
   for (const l of lines.lines) {
@@ -25,7 +26,10 @@ function build(timing, lines) {
       g.push(i);
       const ends = /[.,!?;:]["”]?$|["”]$/.test(r), next = raw[i + 1];
       const keyRun = next && keys.has(norm(r)) && keys.has(norm(next));
-      if (g.length >= 4 || !keyRun && (ends || g.length >= 3 || (g.length >= 2 && next && /^["“]/.test(next)))) { groups.push(g); g = []; }
+      // never leave a caption hanging on a small word ("HE DID NOT", "UP UNDER THE"): carry it into the next caption
+      const weak = !ends && next && WEAK.has(norm(r))
+        || !ends && g.length < 5 && next && /[.,!?;:]["”]?$/.test(next);   // or orphan one last word ("hand.") on its own
+      if (g.length >= 4 && !weak || g.length >= 5 || !keyRun && !weak && (ends || g.length >= 3 || (g.length >= 2 && next && /^["“]/.test(next)))) { groups.push(g); g = []; }
     });
     if (g.length) groups.push(g);
     CAPS[l.id] = groups.map(gr => ({ a: gr[0], b: gr[gr.length - 1], words: gr.map(i => ({ w: raw[i].replace(/["“”]/g, '').replace(/[.,;:]+$/, ''), key: keys.has(norm(raw[i])) })) }));
