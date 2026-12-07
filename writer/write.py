@@ -310,6 +310,11 @@ def check_brief(b, series, part, total_parts):
     if os.path.exists(story_p):
         if PLAN.vary((b.get('plan') or {}).get('shots') or []): print('  varied back-to-back shots that looked the same')
         if PLAN.show_props(b): print('  put named props in hand')
+        dropped = set()   # a prop the engine can't draw ("kelp", "none") is dropped rather than failing the whole script
+        for sh in (b.get('plan') or {}).get('shots') or []:
+            for c in sh.get('cast') or []:
+                if c.get('prop') and c['prop'] not in PLAN.PROPS: dropped.add(c.pop('prop'))
+        if dropped: print(f'  dropped props the engine cannot draw: {sorted(dropped)}')
         probs += PLAN.check_plan(b, json.load(open(story_p)), part, total_parts)
         shots = None
     if shots is not None and not 24 <= len(shots) <= 60:
