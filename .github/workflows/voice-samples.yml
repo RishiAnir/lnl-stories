@@ -1,0 +1,23 @@
+name: voice samples
+on:
+  workflow_dispatch:
+    inputs:
+      voices: {description: 'comma-separated Microsoft neural voice names', required: false, default: ''}
+permissions: {contents: write}
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q edge-tts
+      - name: read the same lines in each voice
+        env: {VOICES: '${{ inputs.voices }}'}
+        run: |
+          V=${VOICES:-en-US-ChristopherNeural,en-US-GuyNeural,en-US-EricNeural,en-US-AndrewNeural,en-US-BrianNeural,en-US-RogerNeural,en-US-SteffanNeural,en-GB-RyanNeural,en-GB-ThomasNeural}
+          T="Three in the morning. Your grandpa is outside your door, begging you to let him in. The problem? Your grandpa is downstairs. Let's go back. Kappa. The river child of rural Japan. It has a bowl of water on its head. If the water spills, it dies on land."
+          for v in ${V//,/ }; do edge-tts --voice "$v" --rate=+8% --text "$T" --write-media "tests/voice/samples/$v.mp3" || echo "skip $v"; done
+          ls -la tests/voice/samples
+      - run: |
+          git config user.name "lnl-stories bot"; git config user.email "actions@users.noreply.github.com"
+          git add tests/voice/samples; git commit -m "Voice samples [skip ci]" || exit 0
+          git pull --rebase -q origin main && git push
