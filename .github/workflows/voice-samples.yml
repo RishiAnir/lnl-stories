@@ -15,6 +15,7 @@ jobs:
         run: |
           V=${VOICES:-en-US-ChristopherNeural,en-US-GuyNeural,en-US-EricNeural,en-US-AndrewNeural,en-US-BrianNeural,en-US-RogerNeural,en-US-SteffanNeural,en-GB-RyanNeural,en-GB-ThomasNeural}
           T="Three in the morning. Your grandpa is outside your door, begging you to let him in. The problem? Your grandpa is downstairs. Let's go back. Kappa. The river child of rural Japan. It has a bowl of water on its head. If the water spills, it dies on land."
+          mkdir -p tests/voice/samples
           for v in ${V//,/ }; do edge-tts --voice "$v" --rate=+8% --text "$T" --write-media "tests/voice/samples/$v.mp3" || echo "skip $v"; done
           ls -la tests/voice/samples
       - run: |
