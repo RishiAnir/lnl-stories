@@ -1,0 +1,68 @@
+{
+ "title": "Hachishakusama",
+ "ambience": "forest",
+ "grade": "night",
+ "music": "drone",
+ "cast": {
+  "you": {
+   "skin": "#d4a574",
+   "top": "#6b7c59",
+   "legs": "#2d2d2d",
+   "shoe": "#3d3d3d",
+   "hair": "messy",
+   "hairColor": "#1a1a1a",
+   "acc": "none",
+   "accColor": "#000000"
+  },
+  "obachan": {
+   "name": "Obāchan",
+   "skin": "#c8b8a8",
+   "top": "#2a3d4e",
+   "legs": "#2a3d4e",
+   "shoe": "#ffffff",
+   "hair": "bun",
+   "hairColor": "#f0f0f0",
+   "acc": "glasses",
+   "accColor": "#1a1a1a",
+   "tall": 0.7
+  },
+  "kenji": {
+   "name": "Kenji",
+   "skin": "#c49a6c",
+   "top": "#151515",
+   "legs": "#2a3d5e",
+   "shoe": "#ffffff",
+   "hair": "messy",
+   "hairColor": "#e8d47a",
+   "acc": "headphones",
+   "accColor": "#cc0000",
+   "tall": 1.0
+  },
+  "hachishakusama": {
+   "name": "Hachishakusama",
+   "shadow": true,
+   "tall": 1.8,
+   "wide": 0.7,
+   "hair": "long",
+   "acc": "hat",
+   "eyeColor": "#ffffaa"
+  }
+ },
+ "backgrounds": {
+  "hs_kominka_exterior": "Abandoned kominka farmhouse at night, thick summer fog swallowing rice paddies on three sides, dense cedar forest looming on the fourth, no lights anywhere, Obon darkness",
+  "hs_genkan_threshold": "Entrance step at eye level, ceramic bowl of well water with two strands of hair knotted tight underwater, worn wooden threshold, darkness beyond",
+  "hs_zashiki_interior": "Tatami room interior, single dim andon lantern, shoji screens glowing faint gray, folded futons in corner, closet door with visible knot-hole",
+  "hs_engawa_veranda": "Veranda edge looking out over flooded rice paddies, fog rolling like water, distant cedar silhouettes, charcoal hibachi cold ash",
+  "hs_closet_knot_hole": "Extreme close-up of dark wood knot-hole in closet door, single eye-level view, blackness behind it, dust motes frozen",
+  "hs_bathroom_window": "Small frosted bathroom window, condensation beading, vague cedar shapes in fog outside, vape smoke curling inside",
+  "hs_cedar_forest": "Dense cedar forest at night, trunks straight as bars, fog glowing faintly between them, no undergrowth, absolute silence",
+  "hs_rice_paddy_hats": "Flooded rice paddy at dawn, hundreds of white sugegasa straw hats floating perfectly still, mirror water reflecting nothing, police tape far edge",
+  "hs_kei_truck": "Rented kei truck parked on packed dirt, driver door open, interior light off, keys in ignition, fog swallowing wheels",
+  "hs_shoji_silhouette": "Shoji screen paper bulging inward, tall shadow silhouette pressing against it — eight feet high, wide brim flat against paper, no features",
+  "hs_bowl_closeup": "Ceramic bowl extreme close-up, dark water surface, single hair strand unknotting slowly, rising loose, reflection of nothing",
+  "hs_obon_lanterns": "Distant floating lanterns in fog, pale orange spheres drifting over black water, too far to reach, wrong season for cicadas",
+  "hs_phone_screen": "Smartphone screen in dark hands, 'No Service' top corner, new voicemail notification from 'Kenji', play button pulsing",
+  "hs_2channel_lore": "Glitchy CRT monitor view, crude MS Paint diagram of 8-shaku figure beside rice paddy, white smudge too tall for horizon, 2channel thread text unreadable"
+ },
+ "style_suffix": ", moody cinematic digital painting, painterly illustration, soft volumetric light, rich detailed environment, vertical composition, empty scene, no people, no text, no lettering, no signs"
+}
