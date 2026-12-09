@@ -17,7 +17,8 @@ import plan as PLAN
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELS = ['nvidia/nemotron-3-ultra-550b-a55b', 'mistralai/mistral-large-4-1t-a52b', 'nvidia/nemotron-3.5-super-vl-120b-a12b']   # last: smaller but answers when the big two are overloaded   # mistral kept timing out at 10 minutes, so it is only the fallback
 AHEAD = 2           # briefs written beyond the last rendered part
-WORDS = (300, 480)  # spoken words per part (about 2 to 3 minutes with the quiet beats)
+WORDS = (300, 480)  # spoken words per part of a serial (about 2 to 3 minutes with the quiet beats)
+LEGEND_WORDS = (450, 650)  # one legend video: 3 to 4 minutes (Rishi, Dec 9 2026)
 
 
 def rd(*p):
@@ -122,7 +123,7 @@ RULES = f'''How these stories hold viewers (study this; the checker enforces the
 - "scene": true on a line that starts a new location or time jump.'''
 
 
-LEGEND_RULES = f'''Each video is ONE complete story (two to three minutes) built on a REAL legend from folklore, told in second person. Study how the best channels do it:
+LEGEND_RULES = f'''Each video is ONE complete story (three to four minutes) built on a REAL legend from folklore, told in second person. Study how the best channels do it:
 - COLD OPEN ("recap", read first): the scariest moment from near the end, said plainly, then the twist that makes it impossible.
   "Three in the morning. Your grandpa is outside your door, begging you to let him in. The problem? Your grandpa is downstairs." 12 to 26 words.
 - Line one is exactly: "Let's go back."
@@ -141,7 +142,7 @@ LEGEND_RULES = f'''Each video is ONE complete story (two to three minutes) built
 - People speak in short quoted lines; name the speaker when two people talk in one line.
 - After anything frightening, "you" reacts like a real person (freezes, asks, grabs someone's arm).
 - HARD: the Spoken text has no digits and no abbreviations. Write numbers and times as said ("three in the morning", "eight feet"). Never "AM", "PM", "ft".
-- HARD: total Spoken words between {WORDS[0]} and {WORDS[1]}. 30 to 70 lines.
+- HARD: total Spoken words between {LEGEND_WORDS[0]} and {LEGEND_WORDS[1]}. 40 to 90 lines.
 - HARD: at least three lines contain quoted dialogue (straight double quotes).
 - HARD: the narrator never asks a question (questions make the voice lift like a presenter). Not "The problem? Your grandpa is downstairs."
   but "But your grandpa... is downstairs." Use "..." for a pause before the scary part. Characters may ask questions inside quotes.
@@ -255,9 +256,10 @@ def check_brief(b, series, part, total_parts):
     lines = b.get('lines') or []
     ids = {L.get('id') for L in lines}
     words = sum(len(L.get('spoken', '').split()) for L in lines)
-    if not WORDS[0] <= words <= WORDS[1]:
-        probs.append(f'Spoken words total {words}; must be {WORDS[0]} to {WORDS[1]}.')
-    lo, hi = (30, 70) if legend else (24, 55)
+    WL = LEGEND_WORDS if legend else WORDS
+    if not WL[0] <= words <= WL[1]:
+        probs.append(f'Spoken words total {words}; must be {WL[0]} to {WL[1]}.')
+    lo, hi = (40, 90) if legend else (24, 55)
     if not lo <= len(lines) <= hi:
         probs.append(f'{len(lines)} lines; must be {lo} to {hi}.')
     if legend and lines:
@@ -381,7 +383,7 @@ def write_part(series, part, dry):
         style = PLAN.plan_rules_for(story)
         if meta.get('format') == 'legend':
             sys_msg = ('You write short animated horror stories based on real legends for a TikTok channel ("Stories from the Library"). '
-                       'Each video is one complete story of two to three minutes, narrated in second person over painted backgrounds with simple animated characters.\n\n'
+                       'Each video is one complete story of three to four minutes, narrated in second person over painted backgrounds with simple animated characters.\n\n'
                        + LEGEND_RULES + '\n\n' + schema)
         else: sys_msg = ('You write serialized animated horror and mystery stories for a TikTok channel ("Stories from the Library"). '
                    'Each story is three parts of about two and a half minutes, narrated in second person over drawn backgrounds with animated characters.\n\n'
@@ -555,7 +557,7 @@ def used_legends(cfg):
 def new_legend(cfg, dry):
     used = used_legends(cfg)
     sys_msg = ('You plan short animated horror stories for a TikTok channel ("Stories from the Library"). Each video is one complete '
-               'two-to-three-minute story built on a REAL legend from folklore anywhere in the world, told in second person ("you").')
+               'three-to-four-minute story built on a REAL legend from folklore anywhere in the world, told in second person ("you").')
     user = ('Pick a real legend with clear, well-documented rules (what it is, how it hunts, what keeps you safe), the kind people search for: '
             'e.g. Wendigo, Hachishakusama, Skinwalker, La Llorona, Kuchisake-onna, Banshee, Rake, Black-eyed children, Teke Teke, Aswang, Krampus, '
             'Mothman, Bloody Mary, Lady in White, Jersey Devil, Pontianak, Kappa, Domovoi, Baba Yaga, Nuckelavee, Ccoa.\n'
