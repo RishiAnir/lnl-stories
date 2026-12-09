@@ -34,7 +34,7 @@ export function faceOf(S, p) {
   return { x: p.x, y: p.y + hy * s, r: SOFT.head * s * (S.headK || 1) };
 }
 export function person(ctx, S, pose) {
-  const p = Object.assign({ x: 540, y: 1500, s: 1, look: [0, 0], blink: 0, mouth: 'none', armL: [0.12, 0.1], armR: [0.12, 0.1], legs: 'stand', face: 0, glow: 1, rot: 0, t: 0 }, pose);
+  const p = Object.assign({ x: 540, y: 1500, s: 1, look: [0, 0], blink: 0, mouth: 'none', armL: [0.05, -0.05], armR: [0.05, -0.05], legs: 'stand', face: 0, glow: 1, rot: 0, t: 0 }, pose);
   const T = S.tall || 1, Wd = S.wide || 1, sit = p.legs === 'sit';
   ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(p.s, p.s);
   const hip = sit ? -150 : -270 * T, shoulder = hip - 205 * T, tw = 70 * Wd, hr = SOFT.head * (S.headK || 1);

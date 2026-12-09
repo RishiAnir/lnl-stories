@@ -50,7 +50,7 @@ jobs:
       - name: set up the renderer
         if: steps.todo.outputs.list != ''
         run: |
-          sudo apt-get update -q >/dev/null && sudo apt-get install -y -q fonts-dejavu-core >/dev/null
+          sudo apt-get update -q >/dev/null && sudo apt-get install -y -q fonts-dejavu-core ffmpeg >/dev/null
           export LIB=$HOME/lemo-opuscar
           sh cloud/setup.sh || true
           (cd $LIB && npx -y playwright@1.63.0 install --with-deps chromium-headless-shell >/dev/null)
@@ -72,7 +72,7 @@ jobs:
             sh series/$s/part$n/build.sh > build.log 2>&1; code=$?
             tail -25 build.log
             echo "::endgroup::"
-            miss=$(python -c "import json,os,sys; s=sys.argv[1]; p=f'series/{s}/story.json'; st=json.load(open(p)) if os.path.exists(p) else {}; print(' '.join(k for k in {**st.get('backgrounds',{}),**st.get('inserts',{})} if not os.path.exists(f'series/{s}/assets/bg/{k}.jpg')))" $s)
+            miss=$(python -c "import json,os,sys; s=sys.argv[1]; p=f'series/{s}/story.json'; st=json.load(open(p)) if os.path.exists(p) else {}; print(' '.join(k for k,v in {**st.get('backgrounds',{}),**st.get('inserts',{})}.items() if not isinstance(v,dict) and not os.path.exists(f'series/{s}/assets/bg/{k}.jpg')))" $s)
             if [ -n "$miss" ] && [ $(echo $miss | wc -w) -le 2 ]; then
               # one or two missing: stand in the closest painted background (same series) rather than lose the night's post
               for k in $miss; do f=$(ls series/$s/assets/bg/*.jpg | head -1); cp "$f" series/$s/assets/bg/$k.jpg; echo "::warning::$s: $k stood in by $(basename $f)"; done

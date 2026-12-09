@@ -84,7 +84,7 @@ def main(s):
     made = 0
     for k, p in {**st.get('backgrounds', {}), **st.get('inserts', {})}.items():
         out = os.path.join(d, 'assets', 'bg', f'{k}.jpg')
-        if os.path.exists(out): continue
+        if isinstance(p, dict) or os.path.exists(out): continue   # a code-drawn set needs no painting
         if cloudinary(s, k, out): made += 1; continue
         if time.time() > DEADLINE: print('  out of time; skipping the rest'); break
         for prompt in (p + suf, 'a painted scene: ' + p + ', warm and cool light, detailed' + suf):

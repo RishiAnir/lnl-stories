@@ -229,7 +229,7 @@ export function endCard(ctx, k, t = 0) {
 
 // ---------- word captions ----------
 // words: [{w:'STORM', key:true}, …] (1–3 words). k = seconds since the caption appeared (for the pop).
-export const CAPTION = { font: '"Archivo Black"', size: 96, y: Math.round(H * 0.6), cx: 540, maxW: 760, fill: '#FFFFFF', key: '#F28C28', stroke: '#0E121A', strokeW: 9, shadow: 'rgba(0,0,0,0.55)' };
+export const CAPTION = { font: '"Archivo Black"', size: 84, y: Math.round(H * 0.76), cx: 540, maxW: 760, fill: '#FFFFFF', key: '#F28C28', stroke: '#0E121A', strokeW: 9, shadow: 'rgba(0,0,0,0.55)' };
 export function caption(ctx, words, k = 1) {
   if (!words || !words.length) return;
   const C = CAPTION;
@@ -241,13 +241,15 @@ export function caption(ctx, words, k = 1) {
   const pop = 0.9 + 0.1 * back(clamp(k / 0.12), 2.2);
   ctx.translate(C.cx, C.y); ctx.scale(pop, pop);
   ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.lineJoin = 'round';
-  let x = -tw / 2; const sp = ctx.measureText(' ').width;
+  let x = -tw / 2; const sp = ctx.measureText(' ').width * 1.15;
   for (const wd of words) {
     const s = wd.w.toUpperCase(), ww = ctx.measureText(s).width;
     ctx.shadowColor = C.shadow; ctx.shadowBlur = 22; ctx.shadowOffsetY = 8;
     ctx.strokeStyle = C.stroke; ctx.lineWidth = C.strokeW * size / C.size; ctx.strokeText(s, x, 0);
     ctx.shadowColor = 'transparent';
-    ctx.fillStyle = wd.key ? C.key : C.fill; ctx.fillText(s, x, 0);
+    // the word being said lights up (keywords orange, others ice blue); words still to come sit a little dimmer
+    ctx.fillStyle = wd.on ? (wd.key ? C.key : '#9AD8FF') : wd.said === false ? 'rgba(255,255,255,0.6)' : (wd.key ? C.key : C.fill);
+    if (wd.on) { ctx.save(); ctx.translate(x + ww / 2, 0); ctx.scale(1.04, 1.04); ctx.translate(-(x + ww / 2), 0); ctx.fillText(s, x, 0); ctx.restore(); } else ctx.fillText(s, x, 0);
     x += ww + sp;
   }
   ctx.restore();
