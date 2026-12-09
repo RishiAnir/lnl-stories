@@ -150,13 +150,11 @@ LEGEND_RULES = f'''Each video is ONE complete story (three to four minutes) buil
 - HARD: at most two data numbers on screen (numbers_on_screen).
 - "scene": true on a line that starts a new location or time jump.
 - The end card: "title": "THE END", "hook": "Which legend should we tell next?".
-- PLAN: set "plan.label" to "A LEGEND FROM <COUNTRY OR PEOPLE>" (shown under the title on the first shot) and "plan.end" to
+- PLAN: set "plan.label" to "A LEGEND FROM <COUNTRY OR PEOPLE>" and "plan.end" to
   {{"title": "THE END", "hook": "Which legend should we tell next?", "sub": "Comment below"}}.
-  The first shot's chip line is "<LEGEND NAME> · <PLACE>"; later chips keep the same line with the new time.
-  Line two's shot carries the legend card: {{"kind": "legend", "name": "<legend>", "origin": "<people or country>", "dread": 0.9,
-  "facts": ["ORIGIN: <short>", "KNOWN FOR: <short>", "SURVIVE BY: <short>"]}} over a dark background of where it is seen, with the legend's cast id far away.
-  The legend's cast id is a shadow figure: show it "far" or "wide", half hidden (behind glass, at the treeline, in a doorway, over a hedge), never "close".
-  Use inserts (close-ups of things) often: a hand on a handle, footprints, salt turning black, a phone screen.'''
+  The legend is shown as a real monster: rarely at first (far, half hidden, rising from water), close only at the reveal and the twist.
+  Tell the real history (where it was first recorded, a famous victim) as a short flashback with a date plate, including a shot through the monster's eyes.
+  Use close-up inserts (a claw grabbing a wrist, eyes in a window, footprints, a door handle turning) at the scariest beats.'''
 
 
 EDITOR = """You are the story editor. Rewrite the brief below to make it gripping, then return the full corrected JSON (same keys).
@@ -376,12 +374,16 @@ def write_part(series, part, dry):
     bible = rd('series', series, 'BIBLE.md')
     style = rd('series', series, 'STYLE_LOCK.md') if os.path.exists(os.path.join(ROOT, 'series', series, 'STYLE_LOCK.md')) else ''
     story_p = os.path.join(ROOT, 'series', series, 'story.json')
+    if meta.get('format') == 'legend' and os.path.exists(story_p) and json.load(open(story_p)).get('format') != 'legend' and not dry:
+        print('old-style story design (painted backgrounds, shadow legend): redesigning for code-drawn sets and the monster rig')
+        json.dump(design_soft(meta['title'], bible), open(story_p, 'w'), indent=1, ensure_ascii=False)
     if os.path.exists(story_p):   # story engine: the brief carries a shot plan instead of a shot list
         story = json.load(open(story_p))
         rules = re.sub(r'- HARD: 24 to 60 shots.*\n', '', RULES)
         schema = BRIEF_SCHEMA.replace('''  "shots": [{"n": 1, "line": "l01", "set": "<set name>", "lighting": "FULL|GEN|DARK|other", "frame": "<what is in frame>", "action": "<the one movement in the shot>", "card": "<UI card shown, or empty>", "sound": "<effect, or empty>"}],''', '  ' + PLAN.PLAN_SCHEMA + ',')
         style = PLAN.plan_rules_for(story)
         if meta.get('format') == 'legend':
+            schema = BRIEF_SCHEMA.replace('''  "shots": [{"n": 1, "line": "l01", "set": "<set name>", "lighting": "FULL|GEN|DARK|other", "frame": "<what is in frame>", "action": "<the one movement in the shot>", "card": "<UI card shown, or empty>", "sound": "<effect, or empty>"}],''', '  ' + PLAN.LEGEND_PLAN_SCHEMA + ',')
             sys_msg = ('You write short animated horror stories based on real legends for a TikTok channel ("Stories from the Library"). '
                        'Each video is one complete story of three to four minutes, narrated in second person over painted backgrounds with simple animated characters.\n\n'
                        + LEGEND_RULES + '\n\n' + schema)
@@ -434,7 +436,9 @@ def write_part(series, part, dry):
             os.makedirs(d, exist_ok=True)
             json.dump(b, open(os.path.join(d, f'part{part}.json'), 'w'), indent=2, ensure_ascii=False)
             if os.path.exists(story_p) and b.get('new_backgrounds'):
-                st = json.load(open(story_p)); st.setdefault('backgrounds', {}).update(b['new_backgrounds'])
+                st = json.load(open(story_p))
+                nb = b['new_backgrounds'] if meta.get('format') != 'legend' else {k: v for k, v in b['new_backgrounds'].items() if isinstance(v, dict) and v.get('set') in PLAN.PLACES}
+                st.setdefault('backgrounds', {}).update(nb)
                 json.dump(st, open(story_p, 'w'), indent=1, ensure_ascii=False)
             if os.path.exists(story_p):
                 import subprocess; subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'scaffold.py'), series, str(part)], check=False)
@@ -529,21 +533,26 @@ def design_story(title, bible):
 
 # ---------- legends: one complete story each ----------
 
-SOFT_SUFFIX = ', moody cinematic digital painting, painterly illustration, soft volumetric light, rich detailed environment, vertical composition, empty scene, no people, no text, no lettering, no signs'
 SOFT_SCHEMA = '''Return ONLY a ```json block: {
   "ambience": "room|rain|wind|street|forest|train|none",
   "grade": "night|warm|dusk|lantern|dawn|none",
   "music": "musicbox (old, eerie, nostalgic) | piano (slow felt piano, lonely indoor places) | drone (dark ambient, outdoors and wilderness)",
   "cast": {"you": {"skin": "#hex", "top": "#hex", "legs": "#hex", "shoe": "#hex", "hair": "short|bob|long|bald|curly|bun|messy|ponytail", "hairColor": "#hex", "acc": "glasses|beanie|scarf|cap|hood|headphones|none", "accColor": "#hex"},
            "<lowercase first name or role of each person>": {"name": "<as said in the story>", "...": "same keys", "tall": 1.0},
-           "<the legend's id, e.g. wendigo>": {"name": "<legend name>", "shadow": true, "tall": <1.2 to 1.9: how tall it stands>, "wide": <0.6 to 1.2>, "hair": "<long for a woman's shape, bald for a bare skull>", "acc": "<hat-like shape if it has one: cap or hood, else none>", "eyeColor": "#hex (pale or glowing)"}},
-  "backgrounds": {"<short_key>": "<one place or close-up of a thing: setting, objects, light, mood; no people, no text, no signs>"}
+           "<the legend's id, e.g. wendigo>": {"monster": true, "name": "<legend name>", "body": "gaunt|hulk|woman|crawler", "head": "beak|skull|grin|longhair|hat|mask",
+                                                "extras": ["<any of: shell, dish, hair, antlers, horns, tail, dress, fur, slit>"], "skin": "#hex (dark, desaturated)", "eyes": "#hex (pale or glowing)", "tall": <0.8 to 1.6>}},
+  "backgrounds": {"<short_key>": {"set": "<a place from PLACES>", "time": "night|dusk|day", "region": "japan|west", "snow": false, "rain": false, "fog": false, "house": true, "trees": "pine|leafy"}},
+  "inserts": {"<short_key>": {"set": "<a close-up from CLOSE-UPS>", "...": "its options"}}
 }
+PLACES (drawn in code; pick the closest match, the story's words do the rest): ''' + ', '.join(PLAN.PLACES) + '''
+CLOSE-UPS: grab (a hand over water seized by a claw; options "skin": the monster's skin, "sleeve": the victim's top colour),
+  window_eyes (pale eyes open in a dark window; "eyes": "#hex"), footprints (a trail leading into the dark; "snow": true for snow),
+  door_handle (a handle turning by itself; "door": "#hex").
 Rules: characters are simple round-headed figures, so give each person a plain look with one strong colour; never two people alike.
-The legend itself is ALWAYS a shadow figure ("shadow": true): a black silhouette with pale eyes, never shown in colour.
-10 to 14 backgrounds: the main places (wide views a person can stand in, eye level, at night), close-ups of the important objects
-(a door handle, a window with something behind it, salt in a corner, footprints in snow), and one dark, empty view of where the legend is seen.
-Keys are lowercase with underscores, starting with a 2-letter prefix for the story.'''
+The legend is drawn by a monster rig: choose the body, head and extras that match how the folklore describes it
+(Wendigo: gaunt + skull + antlers; Hachishakusama: woman + hat + dress, tall 1.6; Kappa: gaunt + beak + shell, dish, hair; Kuchisake-onna: woman + longhair + slit).
+6 to 10 backgrounds: the main places of the story ("region": "japan" for Japan, else "west"; "time" and weather as in the story), and one empty view of where the legend is seen.
+2 to 4 inserts. Keys are lowercase with underscores, starting with a 2-letter prefix for the story.'''
 
 
 def used_legends(cfg):
@@ -597,21 +606,46 @@ def new_legend(cfg, dry):
     return False
 
 
+def check_design(j):
+    """Problems with a story design: every background a drawable place, every insert a drawable close-up, the legend a valid monster."""
+    probs = []
+    if 'you' not in j.get('cast', {}): probs.append('cast needs "you".')
+    mons = [k for k, v in j.get('cast', {}).items() if v.get('monster')]
+    if len(mons) != 1: probs.append('exactly one cast member is the legend, with "monster": true.')
+    for k in mons:
+        m = j['cast'][k]
+        if m.get('body') not in PLAN.BODIES: probs.append(f'{k}: body must be one of {sorted(PLAN.BODIES)}.')
+        if m.get('head') not in PLAN.HEADS: probs.append(f'{k}: head must be one of {sorted(PLAN.HEADS)}.')
+        m['extras'] = [x for x in m.get('extras') or [] if x in PLAN.EXTRAS]
+    bg = j.get('backgrounds') or {}
+    if not 5 <= len(bg) <= 12: probs.append('6 to 10 backgrounds.')
+    for k, v in bg.items():
+        if not isinstance(v, dict) or v.get('set') not in PLAN.PLACES: probs.append(f'background {k}: "set" must be one of PLACES.')
+    for k, v in (j.get('inserts') or {}).items():
+        if not isinstance(v, dict) or v.get('set') not in PLAN.CLOSEUPS: probs.append(f'insert {k}: "set" must be one of {sorted(PLAN.CLOSEUPS)}.')
+    return probs
+
+
 def design_soft(title, bible):
-    """story.json for the engine: simple code-drawn characters (soft style), the legend as a shadow figure, painted backgrounds."""
+    """story.json for the engine: simple code-drawn characters (soft style), the legend as a monster rig, code-drawn places."""
+    msgs = [{'role': 'system', 'content': 'You are the art director for an animated horror series: soft, simple night scenes drawn in code, round-headed characters, and a scary monster for each legend.'},
+            {'role': 'user', 'content': f'Story: {title}\n\n{bible}\n\n{SOFT_SCHEMA}'}]
     j = None
-    for attempt in range(1, 4):
+    for attempt in range(1, 5):
+        text = chat(msgs, max_tokens=6000)
         try:
-            j = extract_json(chat([{'role': 'system', 'content': 'You are the art director for an animated horror series: soft painted night scenes, simple round-headed characters, monsters only ever as shadows.'},
-                                   {'role': 'user', 'content': f'Story: {title}\n\n{bible}\n\n{SOFT_SCHEMA}'}], max_tokens=6000))
-            assert 'you' in j['cast'] and any(v.get('shadow') for v in j['cast'].values()) and 8 <= len(j['backgrounds']) <= 18
-            for v in j['cast'].values(): v.pop('look', None)
-            break
+            j = extract_json(text); probs = check_design(j)
         except Exception as e:
-            print(f'  story design rejected: {e}'); j = None
-    j = j or {'cast': {'you': {'top': '#4A5A3A', 'hair': 'messy'}}, 'backgrounds': {}}
-    return {'title': title, 'ambience': j.get('ambience', 'room'), 'grade': j.get('grade', 'night'), 'music': (j.get('music') or 'drone').split()[0],
-            'cast': j['cast'], 'backgrounds': j['backgrounds'], 'style_suffix': SOFT_SUFFIX}
+            j, probs = None, [f'not valid JSON ({e})']
+        if not probs:
+            for v in j['cast'].values(): v.pop('look', None); v.pop('shadow', None)
+            break
+        print('  story design problems: ' + '; '.join(probs))
+        msgs += [{'role': 'assistant', 'content': text}, {'role': 'user', 'content': 'Fix these and return the full JSON:\n- ' + '\n- '.join(probs)}]
+        j = None
+    j = j or {'cast': {'you': {'top': '#4A5A3A', 'hair': 'messy'}}, 'backgrounds': {'xx_place': {'set': 'forest_path'}}, 'inserts': {}}
+    return {'title': title, 'format': 'legend', 'ambience': j.get('ambience', 'room'), 'grade': j.get('grade', 'night'), 'music': (j.get('music') or 'drone').split()[0],
+            'cast': j['cast'], 'backgrounds': j['backgrounds'], 'inserts': j.get('inserts') or {}}
 
 
 # ---------- what to do today ----------
