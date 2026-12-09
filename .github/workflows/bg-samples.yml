@@ -1,0 +1,35 @@
+name: background samples
+on:
+  workflow_dispatch:
+    inputs:
+      style: {description: 'style text added to every prompt', required: false, default: ''}
+permissions: {contents: write}
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: paint the same four places in the soft style
+        env: {NVIDIA_API_KEY: '${{ secrets.NVIDIA_API_KEY }}', STYLE: '${{ inputs.style }}'}
+        run: |
+          python3 - <<'PY'
+          import os, sys, json, time, base64, urllib.request, urllib.parse
+          sys.path.insert(0, 'scripts'); import gen_bg as G
+          G.DEADLINE = time.time() + 40 * 60
+          style = os.environ.get('STYLE') or ('soft minimalist 3D render, simple rounded clay-like shapes, smooth matte surfaces, very little texture, '
+              'muted night-blue palette with warm glowing windows and lamps, soft fog, gentle depth of field, cozy and eerie, like a stylized animated short, '
+              'vertical composition, empty scene, no people, no text')
+          places = {'farmhouse': 'an old Japanese farmhouse with a thatched roof at night beside a small river, lanterns glowing',
+                    'tatami': 'inside a dim tatami room in an old Japanese farmhouse at night, shoji doors, a low table, one paper lamp',
+                    'river': 'a dark river under a small stone bridge at night, mist on the water, reeds',
+                    'road': 'an empty country road at night with one street lamp and pine trees'}
+          os.makedirs('tests/bg', exist_ok=True)
+          for k, p in places.items():
+              d = G.gen(p + ', ' + style)
+              if d: open(f'tests/bg/{k}.jpg', 'wb').write(d); print('made', k)
+              else: print('failed', k)
+          PY
+      - run: |
+          git config user.name "lnl-stories bot"; git config user.email "actions@users.noreply.github.com"
+          git add tests/bg; git commit -m "Background samples [skip ci]" || exit 0
+          git pull --rebase -q origin main && git push
