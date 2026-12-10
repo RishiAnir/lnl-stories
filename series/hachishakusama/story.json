@@ -1,14 +1,15 @@
 {
  "title": "Hachishakusama",
- "ambience": "forest",
+ "format": "legend",
+ "ambience": "wind",
  "grade": "night",
  "music": "drone",
  "cast": {
   "you": {
-   "skin": "#d4a574",
-   "top": "#6b7c59",
-   "legs": "#2d2d2d",
-   "shoe": "#3d3d3d",
+   "skin": "#f5d8c0",
+   "top": "#f5f0e0",
+   "legs": "#2c2c2c",
+   "shoe": "#000000",
    "hair": "messy",
    "hairColor": "#1a1a1a",
    "acc": "none",
@@ -16,53 +17,161 @@
   },
   "obachan": {
    "name": "Obāchan",
-   "skin": "#c8b8a8",
-   "top": "#2a3d4e",
-   "legs": "#2a3d4e",
-   "shoe": "#ffffff",
+   "skin": "#e8c0a0",
+   "top": "#2c1810",
+   "legs": "#2c1810",
+   "shoe": "#000000",
    "hair": "bun",
-   "hairColor": "#f0f0f0",
-   "acc": "glasses",
-   "accColor": "#1a1a1a",
-   "tall": 0.7
+   "hairColor": "#ffffff",
+   "acc": "none",
+   "accColor": "#000000",
+   "tall": 0.8
   },
   "kenji": {
    "name": "Kenji",
-   "skin": "#c49a6c",
-   "top": "#151515",
-   "legs": "#2a3d5e",
-   "shoe": "#ffffff",
+   "skin": "#f0d0b0",
+   "top": "#1a1a1a",
+   "legs": "#1a1a2e",
+   "shoe": "#333333",
    "hair": "messy",
-   "hairColor": "#e8d47a",
+   "hairColor": "#ffd700",
    "acc": "headphones",
-   "accColor": "#cc0000",
+   "accColor": "#1a1a1a",
    "tall": 1.0
   },
   "hachishakusama": {
+   "monster": true,
    "name": "Hachishakusama",
-   "shadow": true,
-   "tall": 1.8,
-   "wide": 0.7,
-   "hair": "long",
-   "acc": "hat",
-   "eyeColor": "#ffffaa"
+   "body": "woman",
+   "head": "hat",
+   "extras": [
+    "dress",
+    "hair"
+   ],
+   "skin": "#f0f0f0",
+   "eyes": "#888888",
+   "tall": 1.6
   }
  },
  "backgrounds": {
-  "hs_kominka_exterior": "Abandoned kominka farmhouse at night, thick summer fog swallowing rice paddies on three sides, dense cedar forest looming on the fourth, no lights anywhere, Obon darkness",
-  "hs_genkan_threshold": "Entrance step at eye level, ceramic bowl of well water with two strands of hair knotted tight underwater, worn wooden threshold, darkness beyond",
-  "hs_zashiki_interior": "Tatami room interior, single dim andon lantern, shoji screens glowing faint gray, folded futons in corner, closet door with visible knot-hole",
-  "hs_engawa_veranda": "Veranda edge looking out over flooded rice paddies, fog rolling like water, distant cedar silhouettes, charcoal hibachi cold ash",
-  "hs_closet_knot_hole": "Extreme close-up of dark wood knot-hole in closet door, single eye-level view, blackness behind it, dust motes frozen",
-  "hs_bathroom_window": "Small frosted bathroom window, condensation beading, vague cedar shapes in fog outside, vape smoke curling inside",
-  "hs_cedar_forest": "Dense cedar forest at night, trunks straight as bars, fog glowing faintly between them, no undergrowth, absolute silence",
-  "hs_rice_paddy_hats": "Flooded rice paddy at dawn, hundreds of white sugegasa straw hats floating perfectly still, mirror water reflecting nothing, police tape far edge",
-  "hs_kei_truck": "Rented kei truck parked on packed dirt, driver door open, interior light off, keys in ignition, fog swallowing wheels",
-  "hs_shoji_silhouette": "Shoji screen paper bulging inward, tall shadow silhouette pressing against it — eight feet high, wide brim flat against paper, no features",
-  "hs_bowl_closeup": "Ceramic bowl extreme close-up, dark water surface, single hair strand unknotting slowly, rising loose, reflection of nothing",
-  "hs_obon_lanterns": "Distant floating lanterns in fog, pale orange spheres drifting over black water, too far to reach, wrong season for cicadas",
-  "hs_phone_screen": "Smartphone screen in dark hands, 'No Service' top corner, new voicemail notification from 'Kenji', play button pulsing",
-  "hs_2channel_lore": "Glitchy CRT monitor view, crude MS Paint diagram of 8-shaku figure beside rice paddy, white smudge too tall for horizon, 2channel thread text unreadable"
+  "hs_farmhouse": {
+   "set": "farmhouse",
+   "time": "night",
+   "region": "japan",
+   "snow": false,
+   "rain": false,
+   "fog": true,
+   "house": true,
+   "trees": "pine"
+  },
+  "hs_tatami": {
+   "set": "tatami_room",
+   "time": "night",
+   "region": "japan",
+   "snow": false,
+   "rain": false,
+   "fog": false,
+   "house": true,
+   "trees": "none"
+  },
+  "hs_genkan": {
+   "set": "hallway",
+   "time": "night",
+   "region": "japan",
+   "snow": false,
+   "rain": false,
+   "fog": false,
+   "house": true,
+   "trees": "none"
+  },
+  "hs_closet": {
+   "set": "bedroom",
+   "time": "night",
+   "region": "japan",
+   "snow": false,
+   "rain": false,
+   "fog": false,
+   "house": true,
+   "trees": "none"
+  },
+  "hs_bathroom": {
+   "set": "hallway",
+   "time": "night",
+   "region": "japan",
+   "snow": false,
+   "rain": false,
+   "fog": true,
+   "house": true,
+   "trees": "none"
+  },
+  "hs_paddy": {
+   "set": "field",
+   "time": "night",
+   "region": "japan",
+   "snow": false,
+   "rain": false,
+   "fog": true,
+   "house": false,
+   "trees": "none"
+  },
+  "hs_forest": {
+   "set": "forest_path",
+   "time": "night",
+   "region": "japan",
+   "snow": false,
+   "rain": false,
+   "fog": true,
+   "house": false,
+   "trees": "pine"
+  },
+  "hs_engawa": {
+   "set": "farmhouse",
+   "time": "night",
+   "region": "japan",
+   "snow": false,
+   "rain": false,
+   "fog": true,
+   "house": true,
+   "trees": "pine"
+  },
+  "hs_kitchen": {
+   "set": "kitchen",
+   "time": "night",
+   "region": "japan",
+   "snow": false,
+   "rain": false,
+   "fog": false,
+   "house": true,
+   "trees": "none"
+  },
+  "hs_front": {
+   "set": "farmhouse",
+   "time": "dawn",
+   "region": "japan",
+   "snow": false,
+   "rain": false,
+   "fog": false,
+   "house": true,
+   "trees": "pine"
+  }
  },
- "style_suffix": ", moody cinematic digital painting, painterly illustration, soft volumetric light, rich detailed environment, vertical composition, empty scene, no people, no text, no lettering, no signs"
+ "inserts": {
+  "hs_door": {
+   "set": "door_handle",
+   "door": "#3d2b1f"
+  },
+  "hs_window": {
+   "set": "window_eyes",
+   "eyes": "#888888"
+  },
+  "hs_footprints": {
+   "set": "footprints",
+   "snow": false
+  },
+  "hs_bowl": {
+   "set": "grab",
+   "skin": "#f0f0f0",
+   "sleeve": "#f5f0e0"
+  }
+ }
 }
