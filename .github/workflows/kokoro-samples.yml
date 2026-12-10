@@ -16,9 +16,11 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg >/dev/null
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q kokoro soundfile
-      - name: read the same lines in each voice
-        env: {VOICES: '${{ inputs.      - name: read the sample lines with the pipeline's narrator code (sentence by sentence, set pauses)
-        env: {VOICES: '${{ inputs.voices }}', SPEEDS: '${{ inputs.speed }}', NARRATOR: kokoro}
+      - name: read the sample lines with the pipeline's narrator code (sentence by sentence, set pauses)
+        env:
+          VOICES: ${{ inputs.voices }}
+          SPEEDS: ${{ inputs.speed }}
+          NARRATOR: kokoro
         run: |
           mkdir -p tests/voice/kokoro
           T="Three in the morning... Your grandpa is outside your door, begging you to let him in. But your grandpa... is downstairs. Let's go back. Kappa. The river child of rural Japan. It carries a bowl of water on its head. If the water spills... it dies on land. In the summer of 1889, a boy named Kenji knelt by the river to wash his hands. The water went still. Then something grabbed his wrist."
@@ -26,6 +28,7 @@ jobs:
             KOKORO_VOICE=$v KOKORO_SPEED=$sp python scripts/voice_chatterbox.py --sample "tests/voice/kokoro/${v}_paced_${sp}.wav" "$T"
             ffmpeg -v error -y -i "tests/voice/kokoro/${v}_paced_${sp}.wav" -q:a 3 "tests/voice/kokoro/${v}_paced_${sp}.mp3" && rm "tests/voice/kokoro/${v}_paced_${sp}.wav"
           done; done
-mail "actions@users.noreply.github.com"
+      - run: |
+          git config user.name "lnl-stories bot"; git config user.email "actions@users.noreply.github.com"
           git add tests/voice/kokoro; git commit -m "Kokoro voice samples [skip ci]" || exit 0
           git pull --rebase -q origin main && git push
