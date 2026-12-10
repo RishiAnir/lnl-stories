@@ -112,7 +112,7 @@ def align_words(cdir, chunks):
 
 # The narrator (Rishi picked "Ryan 2, clear", Dec 7 2026): Microsoft's free en-GB Ryan voice read a touch slower and lower,
 # its presenter-style pitch lifts squeezed to 75%, pitched down ~0.75 semitone, then cleaned up (no grit, light room).
-NARRATOR = os.environ.get('NARRATOR', 'ryan')
+NARRATOR = os.environ.get('NARRATOR', 'kokoro')
 EDGE = dict(voice='en-GB-RyanNeural', rate='-4%', pitch='-10Hz')
 CLEAN = ('highpass=f=70,equalizer=f=140:t=q:w=1:g=2,equalizer=f=450:t=q:w=1.2:g=-2,equalizer=f=3000:t=q:w=1.4:g=1.5,'
          'acompressor=threshold=-20dB:ratio=2.5:attack=6:release=120:makeup=1.5,aecho=0.9:0.7:30:0.05,'
@@ -136,6 +136,42 @@ def edge_read(text, out_wav):
     if subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', flat, '-af', f'{pitch},{CLEAN}', '-ar', '24000', '-ac', '1', out_wav]).returncode:
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', flat, '-af', f'asetrate=24000*0.957,aresample=24000,atempo=1.045,{CLEAN}',
                         '-ar', '24000', '-ac', '1', out_wav], check=True)
+
+
+# The narrator from Dec 10 2026: Kokoro's American "Adam" (Rishi picked am_adam). Kokoro rushes through sentences with
+# almost no gap ("Let's go back. Kappa. The river child..." came out as one breath) and stops randomly long at "...",
+# so each sentence is read on its own and the pauses are set here: a story-teller's beat after every sentence,
+# longer after "..." and after very short dramatic sentences.
+KOKORO = dict(voice=os.environ.get('KOKORO_VOICE', 'am_adam'), speed=float(os.environ.get('KOKORO_SPEED', 0.86)))
+PAUSE = dict(comma=0.0, stop=0.5, short=0.7, dots=0.85, question=0.6)
+_KP = {}
+
+
+def kokoro_read(text, out_wav):
+    import subprocess, tempfile, numpy as np, soundfile as sf
+    from kokoro import KPipeline
+    kp = _KP.setdefault('a', KPipeline(lang_code='a', repo_id='hexgrad/Kokoro-82M'))
+    text = re.sub(r'\s+', ' ', text.replace('…', '...')).strip()
+    parts = [p for p in re.split(r'(?<=[.!?])\s+', text) if p.strip()]   # "Three in the morning... Your" splits too
+    sr, out = 24000, []
+    for i, p in enumerate(parts):
+        said = re.sub(r'\.{2,}$', '.', p.strip())
+        a = np.concatenate([np.asarray(x) for _, _, x in kp(said, voice=KOKORO['voice'], speed=KOKORO['speed'])])
+        lvl = np.abs(a) > 0.01; idx = np.where(lvl)[0]
+        if len(idx): a = a[max(0, idx[0] - int(0.03 * sr)): idx[-1] + int(0.08 * sr)]   # trim the model's own edges
+        out.append(a)
+        if i < len(parts) - 1:
+            gap = PAUSE['dots'] if p.rstrip().endswith('..') else PAUSE['question'] if p.rstrip().endswith('?') else \
+                  PAUSE['short'] if len(p.split()) <= 3 else PAUSE['stop']
+            out.append(np.zeros(int(gap * sr), dtype=a.dtype))
+    tmp = os.path.join(tempfile.mkdtemp(), 'k.wav'); sf.write(tmp, np.concatenate(out), sr)
+    light = ('highpass=f=60,equalizer=f=160:t=q:w=1:g=1.5,acompressor=threshold=-20dB:ratio=2:attack=8:release=150:makeup=1.3,'
+             'afade=t=in:d=0.02,areverse,afade=t=in:d=0.05,areverse,adelay=30,apad=pad_dur=0.05')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', light, '-ar', '24000', '-ac', '1', out_wav], check=True)
+
+
+def read_line(text, out_wav):
+    (kokoro_read if NARRATOR == 'kokoro' else edge_read)(text, out_wav)
 
 
 def voice(series, part, model, only=None):
@@ -192,7 +228,7 @@ def voice_edge(series, part, only=None):
     json.dump(chunks, open(cfile, 'w'), indent=1, ensure_ascii=False)
     for c in chunks:
         if only and c['id'] not in only: continue
-        edge_read(re.sub(r'["“”]', '', c['text']), os.path.join(cdir, c['id'] + '.wav'))
+        read_line(re.sub(r'["“”]', '', c['text']), os.path.join(cdir, c['id'] + '.wav'))
         print(f'{series} part {part} {c["id"]}: {c["text"][:60]}', flush=True)
     # Ryan reads the text as written, so a transcriber disagreement is the transcriber's mistake: keep the read,
     # and use the transcript only for word timings.
@@ -200,11 +236,13 @@ def voice_edge(series, part, only=None):
     if not os.path.exists(os.path.join(cdir, 'words.json')):
         print(f'{series} part {part}: no word timings came back'); return False
     align_words(cdir, chunks)
-    print(f'{series} part {part}: voice done (Ryan)' + (f'; transcriber disagreed on {sorted(bad)}' if bad else ''))
+    print(f'{series} part {part}: voice done ({NARRATOR})' + (f'; transcriber disagreed on {sorted(bad)}' if bad else ''))
     return True
 
 
 if __name__ == '__main__':
+    if len(sys.argv) > 2 and sys.argv[1] == '--sample':   # --sample out.wav "text"
+        read_line(sys.argv[3], sys.argv[2]); sys.exit(0)
     if NARRATOR != 'chatterbox':
         jobs = [(sys.argv[1], int(sys.argv[2]))] if len(sys.argv) > 2 else todo()
         only = sys.argv[3].split(',') if len(sys.argv) > 3 and sys.argv[3] else None

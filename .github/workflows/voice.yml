@@ -28,9 +28,10 @@ jobs:
         with: {python-version: '3.11'}
       - name: install
         run: |
-          sudo apt-get update -q >/dev/null && sudo apt-get install -y -q --fix-missing ffmpeg >/dev/null
-          # narrator: Microsoft's Ryan voice (edge-tts), calmed with pyworld; faster-whisper only times the words
-          pip install -q edge-tts pyworld librosa soundfile scipy faster-whisper
+          sudo apt-get update -q >/dev/null && sudo apt-get install -y -q --fix-missing ffmpeg espeak-ng >/dev/null
+          # narrator: Kokoro am_adam (free, runs here on the CPU); faster-whisper only times the words. Ryan (edge-tts) kept as NARRATOR=ryan
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q kokoro edge-tts pyworld librosa soundfile scipy faster-whisper
           git init -q $HOME/lemo && cd $HOME/lemo
           git fetch -q --depth 1 https://github.com/lemomo-ai/lemo-opuscar 00a7f9ec99c8686265a8ca4ed9a3fdaaf27ea6f4 && git checkout -q FETCH_HEAD
           cd $GITHUB_WORKSPACE/vendor/whisper-small.en && cat model.bin.part* > model.bin

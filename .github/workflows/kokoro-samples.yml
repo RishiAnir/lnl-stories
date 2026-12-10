@@ -2,8 +2,8 @@ name: kokoro samples
 on:
   workflow_dispatch:
     inputs:
-      voices: {description: 'space-separated Kokoro voices', required: false, default: 'bm_george bm_lewis bm_fable bm_daniel am_michael am_onyx am_fenrir am_echo am_eric am_adam'}
-      speed: {description: 'reading speed (1 = normal)', required: false, default: '0.9'}
+      voices: {description: 'space-separated Kokoro voices', required: false, default: 'am_adam'}
+      speed: {description: 'space-separated reading speeds (1 = normal)', required: false, default: '0.86'}
 permissions: {contents: write}
 jobs:
   samples:
@@ -17,23 +17,15 @@ jobs:
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q kokoro soundfile
       - name: read the same lines in each voice
-        env: {VOICES: '${{ inputs.voices }}', SPEED: '${{ inputs.speed }}'}
+        env: {VOICES: '${{ inputs.      - name: read the sample lines with the pipeline's narrator code (sentence by sentence, set pauses)
+        env: {VOICES: '${{ inputs.voices }}', SPEEDS: '${{ inputs.speed }}', NARRATOR: kokoro}
         run: |
           mkdir -p tests/voice/kokoro
-          python - <<'PY'
-          import os, numpy as np, soundfile as sf
-          from kokoro import KPipeline
-          T = ("Three in the morning... Your grandpa is outside your door, begging you to let him in. But your grandpa... is downstairs. "
-               "Let's go back. Kappa. The river child of rural Japan. It carries a bowl of water on its head. If the water spills... it dies on land.")
-          pipes = {}
-          for v in os.environ['VOICES'].split():
-              lang = v[0]
-              pipes.setdefault(lang, KPipeline(lang_code=lang))
-              audio = [a for _, _, a in pipes[lang](T, voice=v, speed=float(os.environ['SPEED']))]
-              sf.write(f'tests/voice/kokoro/{v}.wav', np.concatenate(audio), 24000); print('made', v)
-          PY
-          for f in tests/voice/kokoro/*.wav; do ffmpeg -v error -y -i "$f" -q:a 3 "${f%.wav}.mp3" && rm "$f"; done
-      - run: |
-          git config user.name "lnl-stories bot"; git config user.email "actions@users.noreply.github.com"
+          T="Three in the morning... Your grandpa is outside your door, begging you to let him in. But your grandpa... is downstairs. Let's go back. Kappa. The river child of rural Japan. It carries a bowl of water on its head. If the water spills... it dies on land. In the summer of 1889, a boy named Kenji knelt by the river to wash his hands. The water went still. Then something grabbed his wrist."
+          for v in $VOICES; do for sp in $SPEEDS; do
+            KOKORO_VOICE=$v KOKORO_SPEED=$sp python scripts/voice_chatterbox.py --sample "tests/voice/kokoro/${v}_paced_${sp}.wav" "$T"
+            ffmpeg -v error -y -i "tests/voice/kokoro/${v}_paced_${sp}.wav" -q:a 3 "tests/voice/kokoro/${v}_paced_${sp}.mp3" && rm "tests/voice/kokoro/${v}_paced_${sp}.wav"
+          done; done
+mail "actions@users.noreply.github.com"
           git add tests/voice/kokoro; git commit -m "Kokoro voice samples [skip ci]" || exit 0
           git pull --rebase -q origin main && git push
