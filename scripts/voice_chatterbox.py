@@ -11,7 +11,7 @@ The renderer then runs the part's voice.py --assemble to lay the lines end to en
 import json, os, time, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LIB = os.environ['LIB']
+LIB = os.environ.get('LIB', '')
 REF = os.path.join(ROOT, 'tests/voice/ref_narrator.wav')
 EXAG, CFG = 0.5, 0.5
 # a re-read can ask for a stronger performance (workflow inputs exag / cfg / pace), e.g. a cliffhanger last line
