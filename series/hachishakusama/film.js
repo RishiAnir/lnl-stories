@@ -6,6 +6,9 @@
 // (assets/soft.js), tinted toward each background's own colour so they sit in the painting.
 import { W, H, clamp, lerp, seg, ss, eo, camera, blinkAt, vignette, rgba, glow, mix, hash } from './assets/kit.js';
 import * as SO from './assets/soft.js';
+import { drawSet } from './assets/sets.js';
+import { drawMonster } from './assets/monster.js';
+import * as LG from './assets/legend.js';
 import { endCard, caption, TEXT, titleTop, timeChip, phoneScreen } from './assets/ui.js';
 
 const LEAD = 0.5;
@@ -48,7 +51,9 @@ function capAt(t) {
   if (!cur) return null;
   const nextIdx = IDS.indexOf(cur.id) + 1, end = nextIdx < IDS.length ? L0(IDS[nextIdx]) : L1(cur.id) + 0.6;
   if (t > end || t > L1(cur.id) + 1.2) return null;
-  return { k: t - cur.t0, words: cur.g.words };
+  // each word knows whether it is being said now (lit) or already said
+  const n = cur.g.words.length, ws = cur.g.words.map((wd, i) => { const a = w(cur.id, cur.g.a + i) - 0.03, b = i + 1 < n ? w(cur.id, cur.g.a + i + 1) - 0.03 : a + 0.45; return Object.assign({}, wd, { on: t >= a && t < b, said: t >= a }); });
+  return { k: t - cur.t0, words: ws };
 }
 // is a quote being spoken in this line right now? (mouths move only then)
 const quoteOn = (id, t) => { const sp = LINES[id].spoken; let k = 0, on = false; const tk = sp.split(/\s+/); for (let i = 0; i < tk.length; i++) { const q = (tk[i].match(/["“”]/g) || []).length; const open = on || /^["“]/.test(tk[i]); if (open && t >= w(id, i) - 0.05 && t <= W_(id, i)[2] + 0.12) return true; if (q % 2) on = !on; } return false; };
@@ -56,6 +61,8 @@ const talk = (t, on, rest = 'none') => on ? (Math.floor(t * 8) % 3 === 0 ? 'smal
 
 // ---------- images ----------
 const IMG = {}, AVG = {};
+// a background can be a code-drawn set (story.json "backgrounds": {"key": {"set": "river_bank", ...}}) instead of a painting
+const setSpec = key => { const b = (STORY.backgrounds || {})[key] ?? (STORY.inserts || {})[key]; return b && typeof b === 'object' && b.set ? b : null; };
 async function loadImg(key) {
   if (key in IMG) return IMG[key];
   const im = new Image(); im.src = new URL(`./assets/bg/${key}.jpg`, import.meta.url).href;
@@ -64,11 +71,12 @@ async function loadImg(key) {
   return IMG[key];
 }
 // cover-fit an image, then a camera move: cam {z0, z1, fx, fy, x0, x1} (zoom from z0 to z1 across the shot, focus point, pan in px)
-function drawImg(c, key, k, cam = {}) {
-  const im = IMG[key];
+function drawImg(c, key, k, cam = {}, t = 0) {
+  const im = IMG[key], spec = setSpec(key);
   const z = lerp(cam.z0 ?? cam.z ?? 1.04, cam.z1 ?? cam.z ?? 1.1, ss(k)), fx = cam.fx ?? 540, fy = cam.fy ?? 960, px = lerp(cam.x0 ?? 0, cam.x1 ?? 0, ss(k)), py = lerp(cam.y0 ?? 0, cam.y1 ?? 0, ss(k));
   c.save(); camera(c, z, fx, fy, px, py);
-  if (im) { const s = Math.max(W / im.width, H / im.height), iw = im.width * s, ih = im.height * s; c.drawImage(im, (W - iw) / 2, (H - ih) / 2, iw, ih); }
+  if (spec) drawSet(c, Object.assign({}, spec, { _k: k }), t);
+  else if (im) { const s = Math.max(W / im.width, H / im.height), iw = im.width * s, ih = im.height * s; c.drawImage(im, (W - iw) / 2, (H - ih) / 2, iw, ih); }
   else { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1E2436'); g.addColorStop(1, '#0B0E16'); c.fillStyle = g; c.fillRect(0, 0, W, H); }
   c.restore();
   return z;
@@ -76,6 +84,16 @@ function drawImg(c, key, k, cam = {}) {
 
 // ---------- characters ----------
 let CAST = {};
+const MARKS = [];   // '!' / '?' pops over heads, drawn after the grade so they stay white
+function drawMarks(c, t) {
+  for (const mk of MARKS) {
+    const k = clamp((t - mk.a) / 0.25); if (k <= 0) continue;
+    const sc = eo(k) * (1 + 0.18 * Math.sin(k * Math.PI)), sz = Math.max(70, mk.r * 1.4);
+    c.save(); c.translate(mk.x, mk.y); c.scale(sc, sc); c.font = `900 ${sz}px Inter`; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+    c.lineJoin = 'round'; c.lineWidth = sz * 0.12; c.strokeStyle = '#101018'; c.strokeText(mk.ch, 0, 0); c.fillStyle = '#FFFFFF'; c.fillText(mk.ch, 0, 0); c.restore();
+  }
+  MARKS.length = 0;
+}
 const framed = (S, x, y, r, extra = {}) => { const s = r / (SO.SOFT.head * (S.headK || 1)), pose = Object.assign({ x, y: 0, s }, extra); pose.y = y - SO.faceOf(S, pose).y; return pose; };
 const EXPR = {
   neutral: { brows: 0, mouth: 'none' }, calm: { brows: 0, mouth: 'none' },
@@ -87,7 +105,7 @@ const EXPR = {
 const POSE = {
   stand: {}, sit: { legs: 'sit' },
   phone: { hold: 'phone', armL: [-0.15, -1.9] }, radio: { hold: 'radio', armL: [-0.15, -1.9] },
-  hold: { armL: [-0.25, -1.55] }, point: { armR: [1.9, 0.1] }, handsup: { armL: [2.6, 0.2], armR: [2.6, 0.2] },
+  hold: { armL: [-0.25, -1.55] }, point: { armR: [1.9, 0.1] }, handsup: { armL: [0.3, 3.05], armR: [0.3, 3.05] },
   reach: { armR: [1.3, 0.3] }, cover: { armL: [-0.2, -2.3], armR: [-0.2, -2.3] }, knock: { armR: [1.5, -1.0] },
 };
 function tears(c, f, t) { if (!f) return; for (const s of [-1, 1]) { const x = f.x + s * 0.36 * f.r, y0 = f.y + 0.2 * f.r; c.save(); c.fillStyle = 'rgba(190,220,255,0.75)'; c.beginPath(); c.ellipse(x, y0 + 0.18 * f.r, 0.05 * f.r, 0.2 * f.r, 0, 0, 7); c.fill(); const d = (t * 0.8 + (s > 0 ? 0.5 : 0)) % 1; c.beginPath(); c.ellipse(x + 2, y0 + (0.3 + d * 0.5) * f.r, 0.045 * f.r, 0.06 * f.r, 0, 0, 7); c.fill(); c.restore(); } }
@@ -234,6 +252,15 @@ function drawSprite(c, m, t, k, sh, tint) {
   return true;
 }
 function drawMember(c, m, t, k, sh, tint) {
+  const MS = (STORY.cast || {})[m.who];
+  if (MS && MS.monster) {   // the legend itself: its own rig, mostly in shadow, eyes lit
+    const size = m.size || 'wide', x = Array.isArray(m.walk) ? lerp(m.walk[0], m.walk[1], k) : (m.x ?? 540);
+    const at = { far: [1440, 0.5], wide: [1600, 0.9], medium: [1980, 1.5], close: [2500, 2.6] }[size] || [1600, 0.9];
+    const reach = m.reach === 'in' ? ss(k) : m.reach === 'out' ? 1 - ss(k) : (m.reach ?? 0.2);
+    const rise = m.rise ? ss(clamp(k / 0.6)) : 1, y = (m.y ?? at[0]) + (m.rise ? (1 - rise) * 500 * (m.s ?? at[1]) : 0);
+    drawMonster(c, MS, { x, y, s: m.s ?? at[1], t, reach, lean: m.lean || 0, flip: !!m.flip, below: m.below, dark: m.dark ?? (size === 'close' ? 0.75 : 0.6), k: m.fade ? ss(clamp(k * 2)) : 1 });
+    return;
+  }
   if (SPR && SPR[m.who] && drawSprite(c, m, t, k, sh, tint)) return;
   const S = CAST[m.who]; if (!S) return;
   const e = EXPR[m.expr || 'neutral'] || EXPR.neutral, P = POSE[m.pose || 'stand'] || {};
@@ -246,15 +273,23 @@ function drawMember(c, m, t, k, sh, tint) {
   if (m.hold) { base.hold = m.hold; if (!P.armL) base.armL = [-0.25, -1.55]; }
   const isTalk = m.talk === true || (m.talk === 'quote' && quoteOn(sh.line, t));
   base.mouth = isTalk ? talk(t, true) : e.mouth;
-  if (walking) { const ph = t * 6.2, sw = Math.sin(ph) * 0.12; base.walk = ph; base.armL = [0.1 + sw, 0.3]; base.armR = [0.1 - sw, 0.3]; }
+  // walking from the front: feet lift in turn, arms hang straight and swing a little against the legs, the body bobs
+  let bob = 0;
+  if (walking) { const ph = t * 5.2, sw = Math.sin(ph); base.walk = ph; base.armL = [0.05 - sw * 0.08, -0.05 + Math.max(0, -sw) * 0.1]; base.armR = [0.05 + sw * 0.08, -0.05 + Math.max(0, sw) * 0.1]; base.rot = sw * 0.015; bob = Math.abs(Math.cos(ph)) * 7; }
+  // scared or shocked with no other pose: hands snap up to the chin, elbows in, a small tremble
+  const fear = (m.expr === 'scared' || m.expr === 'shocked' || m.expr === 'terrified') && (!m.pose || m.pose === 'stand' || m.pose === 'sit') && !walking && !m.hold;
+  if (fear) { const a = m.at ? ww(sh.line, m.at) : sh.t0, q = clamp((t - a) / 0.2), tr = Math.sin(t * 34) * 0.04 * q;
+    base.armL = [0.05 + 0.25 * q, -0.05 + 3.1 * q + tr]; base.armR = [0.05 + 0.25 * q, -0.05 + 3.1 * q - tr]; }
+  // talking with empty hands: one hand rises a little in front and settles, in time with the words
+  if (isTalk && (!m.pose || m.pose === 'stand' || m.pose === 'sit') && !walking && !m.hold && !fear) { const g = 0.5 + 0.5 * Math.sin(t * 2.6 + seed); base.armR = [0.1 + 0.03 * Math.sin(t * 2.6), 0.2 + 0.25 * g]; }
   if (m.legs) base.legs = m.legs;
   if (m.seatColor) base.seatColor = m.seatColor;
   let pose;
   const size = m.size || 'medium';
   if (size === 'close') pose = framed(S, x, m.y ?? 760, m.r ?? 235, base);
   else if (size === 'medium') pose = framed(S, x, m.y ?? 900, m.r ?? 118, base);
-  else if (size === 'wide') pose = Object.assign(base, { x, y: m.y ?? 1700, s: m.s ?? 0.95 });
-  else pose = Object.assign(base, { x, y: m.y ?? 1320, s: m.s ?? 0.5 });
+  else if (size === 'wide') pose = Object.assign(base, { x, y: (m.y ?? 1600) - bob, s: m.s ?? 0.9 });
+  else pose = Object.assign(base, { x, y: (m.y ?? 1440) - bob * 0.5, s: m.s ?? 0.5 });
   // draw onto a layer, tint it toward the painting's colour, then lay it down
   if (!_cv) _cv = new OffscreenCanvas(W, H);
   const o = _cv.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, W, H); o.setTransform(c.getTransform());
@@ -278,6 +313,7 @@ function drawMember(c, m, t, k, sh, tint) {
     c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.filter = 'blur(1.5px)'; c.drawImage(_cv, 0, 0); c.filter = 'none'; c.restore();
     return;
   }
+  if (m.mark && f) MARKS.push({ ch: m.mark, x: f.x, y: f.y - f.r * 2.1, r: f.r, a: m.markAt ? ww(sh.line, m.markAt) : (m.at ? ww(sh.line, m.at) : sh.t0 + 0.3) });
   if (tint) { o.globalCompositeOperation = 'source-atop'; o.globalAlpha = sh.tintK ?? 0.22; o.fillStyle = tint; o.fillRect(0, 0, W, H); o.globalAlpha = 1; o.globalCompositeOperation = 'source-over'; }
   c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(_cv, 0, 0); c.restore();
 }
@@ -286,6 +322,8 @@ function drawMember(c, m, t, k, sh, tint) {
 function drawCard(c, cd, t, k) {
   const a = clamp(k * 4);
   if (cd.kind === 'phone') { c.save(); c.globalAlpha = a; c.fillStyle = 'rgba(5,7,12,0.55)'; c.fillRect(0, 0, W, H); c.restore(); c.save(); c.globalAlpha = a; c.translate(0, (1 - eo(clamp(k * 3))) * 120); phoneScreen(c, t, { time: cd.time || '9:14', ampm: cd.ampm || '', day: cd.day || 'Friday', bars: cd.bars ?? 0, notif: cd.notif || 0 }); c.restore(); return; }
+  if (cd.kind === 'map') { c.save(); c.globalAlpha = a; LG.mapCard(c, cd, t, clamp((t - (cd._t0 ?? 0)) / Math.max(1, cd._dur ?? 3.5))); c.restore(); return; }
+  if (cd.kind === 'legend' && STORY.format === 'legend' || cd.kind === 'file') { c.save(); c.globalAlpha = a; LG.fileCard(c, cd, t, clamp((t - (cd._t0 ?? 0)) / Math.max(1, cd._dur ?? 3.5)), (STORY.cast || {})[cd.monster] || Object.values(STORY.cast || {}).find(v => v.monster)); c.restore(); return; }
   if (cd.kind === 'legend') {   // the legend's file card: name, where the story comes from, a dread meter, two or three facts
     c.save(); c.globalAlpha = a; c.fillStyle = 'rgba(4,5,9,0.62)'; c.fillRect(0, 0, W, H);
     c.translate(0, (1 - eo(clamp(k * 2.5))) * 60);
@@ -403,7 +441,7 @@ function shots() {
 function drawShot(c, sh, t) {
   const k = clamp((t - sh.t0) / Math.max(0.5, sh.t1 - sh.t0));
   const key = sh.insert || sh.bg;
-  drawImg(c, key, k, sh.cam || (sh.insert ? { z0: 1.02, z1: 1.12 } : {}));
+  drawImg(c, key, k, sh.cam || (sh.insert ? { z0: 1.02, z1: 1.12 } : {}), t);
   const tint = sh.tint ?? (AVG[key] ? mix(AVG[key], '#000000', 0.15) : null);
   const zc = sh.castCam;   // cast can share the background's push: {z0,z1,fx,fy}
   c.save(); if (zc) camera(c, lerp(zc.z0 ?? 1, zc.z1 ?? 1, ss(k)), zc.fx ?? 540, zc.fy ?? 960);
@@ -420,11 +458,13 @@ export async function init(ctx, q = new URLSearchParams()) {
   const [timing, lines, plan, story] = await Promise.all([new URL('voices/timing.json', base), new URL('lines.json', base), new URL('plan.json', base), new URL('./story.json', import.meta.url)].map(u => fetch(u).then(r => r.json())));
   STORY = story; PLAN = plan;
   build(timing, lines);
-  CAST = {}; for (const [id, d] of Object.entries(story.cast)) CAST[id] = SO.castFrom(id, d);
+  CAST = {}; for (const [id, d] of Object.entries(story.cast)) if (!d.monster) CAST[id] = SO.castFrom(id, d);
   const keys = new Set(); for (const sh of plan.shots) { if (sh.bg) keys.add(sh.bg); if (sh.insert) keys.add(sh.insert); }
-  await Promise.all([...keys].map(loadImg));
+  await Promise.all([...keys].filter(k => !setSpec(k)).map(loadImg));
   await loadSprites();
+  if (plan.shots.some(sh => sh.card && sh.card.kind === 'map')) await LG.loadGeo(new URL('./assets/', import.meta.url));
   const endT = shots();
+  for (let i = 0; i < S.length; i++) if (S[i].flashback) { let j = i; while (j + 1 < S.length && S[j + 1].flashback) j++; for (let q = i; q <= j; q++) { S[q].fb0 = S[i].t0; S[q].fb1 = S[j].t1; } i = j; }
   TEXT.end = [plan.end?.title || `PART ${+part + 1}`, plan.end?.hook || '', plan.end?.sub || "Follow so you don't miss it"];
   window.DUR = Math.round((endT + 0.7 + 4.67) * 30) / 30;
   // ---- sound events for mix.py ----
@@ -445,15 +485,23 @@ export async function init(ctx, q = new URLSearchParams()) {
     let i = S.length - 1; while (i > 0 && S[i].t0 > t) i--;
     const sh = S[i];
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
-    SO.FACES.length = 0;
+    SO.FACES.length = 0; MARKS.length = 0;
     if (sh.end) { endCard(ctx, seg(t - sh.t0, 0.7, 1.3), t - sh.t0); return; }
     ctx.save();
     if (sh.shake) { const a = sh.shake.at ? ww(sh.line, sh.shake.at) : sh.t0, e = t > a ? Math.exp(-(t - a) * 5) : 0; ctx.translate(Math.sin(t * 70) * 14 * e, Math.cos(t * 53) * 8 * e); }
-    drawShot(ctx, sh, t);
+    const k_ = clamp((t - sh.t0) / Math.max(0.5, sh.t1 - sh.t0));
+    const MON = Object.values(STORY.cast || {}).find(v => v.monster);
+    const scene = o => {   // the shot itself, seen through the monster's eyes if it's a POV shot
+      if (sh.pov === 'water') LG.povUnder(o, t, k_, oo => drawShot(oo, sh, t)); else drawShot(o, sh, t);
+      if (sh.pov) { LG.povArms(o, t, k_, MON); LG.povVignette(o, k_); }
+    };
+    if (sh.flashback) LG.flashback(ctx, (t - (sh.fb0 ?? sh.t0)) / Math.max(1, (sh.fb1 ?? sh.t1) - (sh.fb0 ?? sh.t0)), typeof sh.flashback === 'object' ? sh.flashback.date : (typeof sh.flashback === 'string' ? sh.flashback : ''), scene);
+    else scene(ctx);
     ctx.restore();
-    grade(ctx, sh.grade || STORY.grade || 'night', t, sh);
+    grade(ctx, sh.flashback ? 'none' : (sh.grade || STORY.grade || 'night'), t, sh);
     if (!SPR) SO.faceGlow(ctx, [], sh.glowK ?? 0.6); else SO.FACES.length = 0; glow(ctx, 0.35); SO.grain(ctx, 0.045); vignette(ctx, 0.4);
-    if (sh.card) { const a = sh.card.at ? ww(sh.line, sh.card.at) - 0.1 : sh.t0; if (t >= a) drawCard(ctx, sh.card, t, (t - a) / 1.2); }
+    drawMarks(ctx, t);
+    if (sh.card) { const a = sh.card.at ? ww(sh.line, sh.card.at) - 0.1 : sh.t0; sh.card._t0 = a; sh.card._dur = sh.t1 - a; if (t >= a) drawCard(ctx, sh.card, t, (t - a) / 1.2); }
     if (i === 0) titleTop(ctx, STORY.title, partLabel, clamp(1 - seg(t, L1(IDS[0]) - 0.3, L1(IDS[0]) + 0.2)));
     if (sh.chip) timeChip(ctx, t, Object.assign({ y: i === 0 ? 360 : 330, k: i === 0 ? 1 : ss(seg(t, sh.t0, sh.t0 + 0.3)) }, sh.chip));
     const cp = NOSUB ? null : capAt(t); if (cp) caption(ctx, cp.words, cp.k);

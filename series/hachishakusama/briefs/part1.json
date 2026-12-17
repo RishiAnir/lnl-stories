@@ -1,0 +1,1402 @@
+{
+  "part": 1,
+  "title": "The Eight Foot Woman",
+  "days": "August 14, Night to Dawn",
+  "recap": "Three in the morning. Your cousin begs at the closet door. But Kenji is beside you. Shaking. Mouthing not me.",
+  "summary": "You and Kenji stay at your grandmother's farmhouse during Obon. Obachan wards the threshold with a hair bowl. Kenji sneaks out, answers a mimic voice, is taken. A false dawn tricks you. Obachan saves you. The ward breaks at 2:13 AM. Obachan sacrifices herself. You hide in a closet, silent, while the monster mimics Kenji begging. You survive until rooster crow. Morning reveals hundreds of straw hats in the paddy. Your phone buzzes. Voicemail from Kenji: Po Po Po Found you.",
+  "new_assets": [
+    {
+      "type": "character",
+      "name": "you",
+      "description": "Early 20s, messy black hair, wrinkled linen shirt, dark pants, prayer beads on wrist."
+    },
+    {
+      "type": "character",
+      "name": "obachan",
+      "description": "Late 80s, bent spine, dark kimono, white hair bun, milky eyes, iron grip."
+    },
+    {
+      "type": "character",
+      "name": "kenji",
+      "description": "16, dyed blond messy hair, black oversized hoodie, headphones on neck, skeptical posture."
+    },
+    {
+      "type": "character",
+      "name": "hachishakusama",
+      "description": "Eight feet tall, pale white skin, long black hair, white kimono, wide brim straw hat obscuring face, unnaturally long fingers."
+    },
+    {
+      "type": "set",
+      "name": "hs_farmhouse",
+      "description": "Traditional kominka exterior, night, thick fog, rice paddies, cedar forest."
+    },
+    {
+      "type": "set",
+      "name": "hs_tatami",
+      "description": "Tatami room interior, night, shoji screens, low table, futons rolled."
+    },
+    {
+      "type": "set",
+      "name": "hs_genkan",
+      "description": "Entry hall, genkan step, ceramic bowl with water and knotted hair, night."
+    },
+    {
+      "type": "set",
+      "name": "hs_closet",
+      "description": "Oshiire closet interior, dark, sliding door with knot hole, futons stacked."
+    },
+    {
+      "type": "set",
+      "name": "hs_bathroom",
+      "description": "Bathroom window view, night, fog, window slightly open."
+    },
+    {
+      "type": "set",
+      "name": "hs_paddy",
+      "description": "Flooded rice paddy, dawn, hundreds of white straw hats floating, police tape."
+    },
+    {
+      "type": "insert",
+      "name": "hs_door",
+      "description": "Close up sliding door handle, wood grain, finger width gap."
+    },
+    {
+      "type": "insert",
+      "name": "hs_window",
+      "description": "Close up window glass, condensation, reflection of tall figure."
+    },
+    {
+      "type": "insert",
+      "name": "hs_bowl",
+      "description": "Ceramic bowl, well water, single hair knotted sinking, then untying floating."
+    },
+    {
+      "type": "insert",
+      "name": "hs_footprints",
+      "description": "Wet muddy footprints, huge, leading from paddy to house."
+    },
+    {
+      "type": "lighting",
+      "name": "hs_fog",
+      "description": "Thick volumetric fog, muffles sound, reduces visibility to meters."
+    },
+    {
+      "type": "lighting",
+      "name": "hs_false_dawn",
+      "description": "Eerie golden bioluminescent glow from hat brim, wrong color temperature."
+    }
+  ],
+  "numbers_on_screen": [
+    "8",
+    "14"
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "spoken": "Let's go back.",
+      "caption": "**Let's go back**"
+    },
+    {
+      "id": "l02",
+      "spoken": "Hachishakusama. The eight foot woman of rural Japan.",
+      "caption": "**Hachishakusama** eight foot **woman**"
+    },
+    {
+      "id": "l03",
+      "spoken": "Born from grief. The fear of children lost in the deep paddies.",
+      "caption": "**Born from grief** lost **children**"
+    },
+    {
+      "id": "l04",
+      "spoken": "Eight feet tall. White kimono. Wide straw hat hiding her face.",
+      "caption": "**Eight feet** white **kimono** hat"
+    },
+    {
+      "id": "l05",
+      "spoken": "She steals voices. Takes the ones who answer. Never crosses a hair ward.",
+      "caption": "**Steals voices** takes **answers** ward"
+    },
+    {
+      "id": "l06",
+      "scene": true,
+      "spoken": "Boso Peninsula. Chiba. Your grandmother's farmhouse. Obon night. Thick fog chokes the paddies.",
+      "caption": "**Boso Peninsula** farmhouse **Obon** fog"
+    },
+    {
+      "id": "l07",
+      "spoken": "Obachan presses your hair into a bowl of well water. The ritual begins.",
+      "caption": "**Obachan presses** hair **bowl**"
+    },
+    {
+      "id": "l08",
+      "spoken": "The hair sinks. Knots tight underwater. The ward holds fast.",
+      "caption": "**Hair sinks** knots **ward holds**"
+    },
+    {
+      "id": "l09",
+      "spoken": "Obachan says \"Do not open. Do not answer. Do not look. Until dawn.\"",
+      "caption": "**Do not open** answer **look**"
+    },
+    {
+      "id": "l10",
+      "spoken": "She hands you prayer beads. Count one bead per Po. Keep the mind still and quiet.",
+      "caption": "**Prayer beads** count **Po** still"
+    },
+    {
+      "id": "l11",
+      "spoken": "Kenji laughs loud. Calls it superstition. Obachan drags him inside.",
+      "caption": "**Kenji laughs** superstition **drags inside**"
+    },
+    {
+      "id": "l12",
+      "scene": true,
+      "spoken": "Nine at night. Kenji sneaks out the bathroom window to vape alone.",
+      "caption": "**Nine night** Kenji **sneaks out**"
+    },
+    {
+      "id": "l13",
+      "spoken": "His laughter echoes through the hall. \"Yo cuz. Come see this frog. Huge.\"",
+      "caption": "**Laughter echoes** come see **frog**"
+    },
+    {
+      "id": "l14",
+      "spoken": "Laughter stops mid breath. Po Po Po rises from the window like a drum.",
+      "caption": "**Laughter stops** Po Po **rises**"
+    },
+    {
+      "id": "l15",
+      "spoken": "Kenji's voice wet and broken. \"Help.\"",
+      "caption": "**Kenji voice** wet **help**"
+    },
+    {
+      "id": "l16",
+      "spoken": "You freeze. Beads click click click in your palm.",
+      "caption": "**You freeze** beads **click**"
+    },
+    {
+      "id": "l17",
+      "spoken": "Obachan grips your wrist. Iron fingers. \"He answered. He is gone.\"",
+      "caption": "**Obachan grips** wrist **answered gone**"
+    },
+    {
+      "id": "l18",
+      "scene": true,
+      "spoken": "Eleven forty seven. False dawn paints the paper gold. Cicadas scream wrong and early.",
+      "caption": "**Eleven forty seven** false **dawn**"
+    },
+    {
+      "id": "l19",
+      "spoken": "Obachan's voice. \"Wake up. The sun rose. Open the shutters now.\"",
+      "caption": "**Obachan voice** wake **sun rose**"
+    },
+    {
+      "id": "l20",
+      "spoken": "Your fingers touch cold glass. Reflection shows her neck stretching. Hat scrapes ceiling.",
+      "caption": "**Cold glass** neck **stretching** ceiling"
+    },
+    {
+      "id": "l21",
+      "spoken": "Real Obachan whispers in your other ear. \"Count the beads. Now.\"",
+      "caption": "**Real Obachan** whispers **count beads**"
+    },
+    {
+      "id": "l22",
+      "spoken": "You wake. Pitch black. Eleven forty eight. The light was her hat.",
+      "caption": "**You wake** pitch **black** hat"
+    },
+    {
+      "id": "l23",
+      "scene": true,
+      "spoken": "Two thirteen in the morning. Po Po Po vibrates from the bowl under the floor.",
+      "caption": "**Two thirteen** Po Po **vibrates**"
+    },
+    {
+      "id": "l24",
+      "spoken": "Water turns black. Knotted hair unties. Floats loose. Ward broken.",
+      "caption": "**Water black** hair **unties** broken"
+    },
+    {
+      "id": "l25",
+      "spoken": "Heavy footsteps enter the hall. Thud. Thud. Thud. Stop at the screen.",
+      "caption": "**Heavy footsteps** thud **stop screen**"
+    },
+    {
+      "id": "l26",
+      "spoken": "Paper bulges. Silhouette eight feet tall. Hat brim flat against the paper.",
+      "caption": "**Paper bulges** silhouette **eight feet**"
+    },
+    {
+      "id": "l27",
+      "spoken": "Obachan stands. Walks to the door. \"I bought you time. Run to the closet. Count.\"",
+      "caption": "**Obachan stands** bought **time** closet"
+    },
+    {
+      "id": "l28",
+      "spoken": "She slides the door. Po. She vanishes snatched sideways. Screen slams shut.",
+      "caption": "**Slides door** Po **vanishes** slams"
+    },
+    {
+      "id": "l29",
+      "spoken": "You scramble into the closet. Pull the door. Latch it. Darkness.",
+      "caption": "**Scramble closet** pull **latch** darkness"
+    },
+    {
+      "id": "l30",
+      "spoken": "Po Po Po right there. Door slides open a finger width.",
+      "caption": "**Po Po** right **door opens**"
+    },
+    {
+      "id": "l31",
+      "spoken": "Kenji's voice. \"Open up. It is me. Grandma said it is safe. The sun is up.\"",
+      "caption": "**Kenji voice** open **safe** sun"
+    },
+    {
+      "id": "l32",
+      "spoken": "No light under the door. Kenji is taken. Grandma gone. Ward broken. Only silence left.",
+      "caption": "**No light** taken **gone** silence"
+    },
+    {
+      "id": "l33",
+      "spoken": "You press beads till blood. You do not breathe. The hand withdraws.",
+      "caption": "**Press beads** blood **hand withdraws**"
+    },
+    {
+      "id": "l34",
+      "spoken": "Po Po Po recedes down the hall. Out the front door. Silence.",
+      "caption": "**Po recedes** hall **front door**"
+    },
+    {
+      "id": "l35",
+      "spoken": "First rooster crows.",
+      "caption": "**First rooster** crows"
+    },
+    {
+      "id": "l36",
+      "scene": true,
+      "spoken": "Morning. Police cruiser. Yellow tape. You sit wrapped in a blanket.",
+      "caption": "**Morning police** cruiser **blanket**"
+    },
+    {
+      "id": "l37",
+      "spoken": "Officer says \"Kid. You are the only one. Grandmother missing. Cousin missing. No forced entry.\"",
+      "caption": "**Officer kid** only **missing** entry"
+    },
+    {
+      "id": "l38",
+      "spoken": "He points. Hundreds of white straw hats float on the flooded paddy. Perfectly still.",
+      "caption": "**Hundreds hats** float **paddy** still"
+    },
+    {
+      "id": "l39",
+      "spoken": "Your phone buzzes. No signal. New voicemail from Kenji.",
+      "caption": "**Phone buzzes** no **signal** voicemail"
+    },
+    {
+      "id": "l40",
+      "spoken": "Po Po Po. Found you.",
+      "caption": "**Po Po** Po **Found you**"
+    },
+    {
+      "id": "l41",
+      "spoken": "Comment the legend you want next.",
+      "caption": "**Comment legend** want **next**"
+    }
+  ],
+  "plan": {
+    "label": "A LEGEND FROM JAPAN",
+    "shots": [
+      {
+        "line": "l00",
+        "bg": "hs_closet",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "cover",
+            "expr": "scared",
+            "at": "begs",
+            "mark": "!",
+            "look": [
+              0,
+              0
+            ],
+            "talk": "none"
+          },
+          {
+            "who": "kenji",
+            "size": "medium",
+            "x": 770,
+            "pose": "cover",
+            "expr": "shocked",
+            "at": "beside",
+            "mark": "!"
+          }
+        ],
+        "chip": {
+          "time": "3:00",
+          "ampm": "AM",
+          "line": "HACHISHAKUSAMA · BOSO PENINSULA"
+        },
+        "sfx": [
+          {
+            "type": "breath",
+            "at": "morning"
+          },
+          {
+            "type": "thud",
+            "at": "door"
+          }
+        ],
+        "tense": true,
+        "shake": {
+          "at": "beside"
+        }
+      },
+      {
+        "line": "l01",
+        "bg": "hs_farmhouse",
+        "cam": {
+          "z0": 1.05,
+          "z1": 1.0,
+          "fx": 540,
+          "fy": 540
+        },
+        "cast": [],
+        "chip": {
+          "time": "8:00",
+          "ampm": "PM",
+          "line": "PART 1 · The Eight Foot Woman"
+        }
+      },
+      {
+        "line": "l02",
+        "bg": "hs_farmhouse",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 540
+        },
+        "cast": [],
+        "card": {
+          "kind": "legend",
+          "name": "Hachishakusama",
+          "origin": "Japan",
+          "level": 0.85,
+          "facts": [
+            "Born from grief",
+            "Steals voices",
+            "Eight feet tall",
+            "Hunts Obon"
+          ],
+          "monster": "hachishakusama",
+          "bg": "hs_farmhouse"
+        }
+      },
+      {
+        "line": "l03",
+        "flashback": {
+          "date": "TONO, 1910"
+        },
+        "pov": "monster",
+        "bg": "hs_paddy",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 540
+        },
+        "cast": [
+          {
+            "who": "hachishakusama",
+            "size": "far",
+            "x": 540,
+            "rise": true
+          }
+        ],
+        "sfx": [
+          {
+            "type": "rustle",
+            "at": "paddies"
+          }
+        ]
+      },
+      {
+        "line": "l04",
+        "flashback": {
+          "date": "TONO, 1910"
+        },
+        "pov": "monster",
+        "bg": "hs_paddy",
+        "cam": {
+          "z0": 1.05,
+          "z1": 1.15,
+          "fx": 540,
+          "fy": 540
+        },
+        "insert": "hs_window"
+      },
+      {
+        "line": "l05",
+        "flashback": {
+          "date": "TONO, 1910"
+        },
+        "pov": "water",
+        "bg": "hs_paddy",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.0,
+          "fx": 540,
+          "fy": 540
+        },
+        "cast": [],
+        "insert": "hs_bowl"
+      },
+      {
+        "line": "l06",
+        "bg": "hs_farmhouse",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 540
+        },
+        "cast": [],
+        "card": {
+          "kind": "map",
+          "country": "JPN",
+          "lat": 35.2,
+          "lon": 140.2,
+          "label": "Boso Peninsula",
+          "title": "Chiba Prefecture"
+        },
+        "chip": {
+          "time": "8:00",
+          "ampm": "PM",
+          "line": "HACHISHAKUSAMA · BOSO PENINSULA"
+        }
+      },
+      {
+        "line": "l07",
+        "bg": "hs_genkan",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "insert": "hs_bowl",
+        "sfx": [
+          {
+            "type": "creak",
+            "at": "presses"
+          }
+        ]
+      },
+      {
+        "line": "l08",
+        "bg": "hs_genkan",
+        "cam": {
+          "z0": 1.1,
+          "z1": 1.15,
+          "fx": 540,
+          "fy": 960
+        },
+        "cast": [],
+        "insert": "hs_bowl",
+        "sfx": [
+          {
+            "type": "sting",
+            "at": "knots"
+          }
+        ]
+      },
+      {
+        "line": "l09",
+        "bg": "hs_tatami",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "cast": [
+          {
+            "who": "obachan",
+            "size": "close",
+            "x": 540,
+            "pose": "point",
+            "expr": "stern",
+            "at": "open",
+            "mark": "!",
+            "talk": "quote"
+          }
+        ],
+        "tense": true
+      },
+      {
+        "line": "l10",
+        "bg": "hs_tatami",
+        "cam": {
+          "z0": 1.05,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "cast": [
+          {
+            "who": "obachan",
+            "size": "medium",
+            "x": 300,
+            "pose": "hold",
+            "expr": "stern"
+          },
+          {
+            "who": "you",
+            "size": "medium",
+            "x": 770,
+            "pose": "hold",
+            "expr": "worried"
+          }
+        ],
+        "sfx": [
+          {
+            "type": "creak",
+            "at": "hands"
+          }
+        ]
+      },
+      {
+        "line": "l11",
+        "bg": "hs_farmhouse",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 540
+        },
+        "cast": [
+          {
+            "who": "kenji",
+            "size": "medium",
+            "x": 770,
+            "pose": "stand",
+            "expr": "smile"
+          },
+          {
+            "who": "obachan",
+            "size": "medium",
+            "x": 300,
+            "pose": "walk",
+            "walk": [
+              300,
+              540
+            ],
+            "expr": "angry"
+          }
+        ]
+      },
+      {
+        "line": "l12",
+        "bg": "hs_bathroom",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "cast": [
+          {
+            "who": "kenji",
+            "size": "wide",
+            "x": 540,
+            "pose": "walk",
+            "walk": [
+              540,
+              800
+            ],
+            "expr": "neutral"
+          }
+        ],
+        "chip": {
+          "time": "9:00",
+          "ampm": "PM",
+          "line": "HACHISHAKUSAMA · BATHROOM"
+        },
+        "sfx": [
+          {
+            "type": "creak",
+            "at": "window"
+          }
+        ]
+      },
+      {
+        "line": "l13",
+        "bg": "hs_tatami",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "sit",
+            "expr": "suspicious",
+            "at": "echoes",
+            "mark": "?"
+          }
+        ],
+        "sfx": [
+          {
+            "type": "rustle",
+            "at": "laughter"
+          }
+        ]
+      },
+      {
+        "line": "l14",
+        "bg": "hs_bathroom",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 540
+        },
+        "insert": "hs_window",
+        "sfx": [
+          {
+            "type": "sting",
+            "at": "Po"
+          },
+          {
+            "type": "breath",
+            "at": "rises"
+          }
+        ],
+        "tense": true,
+        "shake": {
+          "at": "stops"
+        }
+      },
+      {
+        "line": "l15",
+        "bg": "hs_tatami",
+        "cam": {
+          "z0": 1.05,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "cover",
+            "expr": "shocked",
+            "at": "wet",
+            "mark": "!"
+          }
+        ],
+        "sfx": [
+          {
+            "type": "thud",
+            "at": "Help"
+          }
+        ]
+      },
+      {
+        "line": "l16",
+        "bg": "hs_tatami",
+        "cam": {
+          "z0": 1.1,
+          "z1": 1.15,
+          "fx": 540,
+          "fy": 960
+        },
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "hold",
+            "expr": "scared"
+          }
+        ],
+        "sfx": [
+          {
+            "type": "creak",
+            "at": "click"
+          }
+        ]
+      },
+      {
+        "line": "l17",
+        "bg": "hs_tatami",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "cast": [
+          {
+            "who": "obachan",
+            "size": "medium",
+            "x": 300,
+            "pose": "reach",
+            "expr": "stern",
+            "at": "grips",
+            "mark": "!"
+          },
+          {
+            "who": "you",
+            "size": "medium",
+            "x": 770,
+            "pose": "stand",
+            "expr": "shocked"
+          }
+        ],
+        "sfx": [
+          {
+            "type": "sting",
+            "at": "gone"
+          }
+        ]
+      },
+      {
+        "line": "l18",
+        "bg": "hs_tatami",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "cast": [
+          {
+            "who": "you",
+            "size": "wide",
+            "x": 540,
+            "pose": "sit",
+            "expr": "worried"
+          }
+        ],
+        "chip": {
+          "time": "11:47",
+          "ampm": "PM",
+          "line": "HACHISHAKUSAMA · FALSE DAWN"
+        },
+        "fx": [
+          "flicker"
+        ],
+        "sfx": [
+          {
+            "type": "rustle",
+            "at": "cicadas"
+          }
+        ]
+      },
+      {
+        "line": "l19",
+        "bg": "hs_tatami",
+        "cam": {
+          "z0": 1.05,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "reach",
+            "expr": "scared",
+            "at": "shutters",
+            "mark": "?"
+          }
+        ],
+        "sfx": [
+          {
+            "type": "creak",
+            "at": "shutters"
+          }
+        ]
+      },
+      {
+        "line": "l20",
+        "bg": "hs_tatami",
+        "cam": {
+          "z0": 1.1,
+          "z1": 1.15,
+          "fx": 540,
+          "fy": 960
+        },
+        "cast": [],
+        "insert": "hs_window",
+        "sfx": [
+          {
+            "type": "scrape",
+            "at": "scrapes"
+          }
+        ],
+        "shake": {
+          "at": "stretching"
+        }
+      },
+      {
+        "line": "l21",
+        "bg": "hs_tatami",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "cast": [
+          {
+            "who": "obachan",
+            "size": "close",
+            "x": 540,
+            "pose": "cover",
+            "expr": "stern",
+            "at": "whispers",
+            "mark": "!",
+            "talk": "quote"
+          }
+        ],
+        "tense": true
+      },
+      {
+        "line": "l22",
+        "bg": "hs_tatami",
+        "cam": {
+          "z0": 1.05,
+          "z1": 1.0,
+          "fx": 540,
+          "fy": 960
+        },
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "cover",
+            "expr": "scared",
+            "at": "wake",
+            "mark": "!"
+          }
+        ],
+        "sfx": [
+          {
+            "type": "sting",
+            "at": "hat"
+          }
+        ]
+      },
+      {
+        "line": "l23",
+        "bg": "hs_tatami",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "cast": [
+          {
+            "who": "you",
+            "size": "medium",
+            "x": 540,
+            "pose": "sit",
+            "expr": "scared"
+          }
+        ],
+        "chip": {
+          "time": "2:13",
+          "ampm": "AM",
+          "line": "HACHISHAKUSAMA · WARD BREAKS"
+        },
+        "sfx": [
+          {
+            "type": "thud",
+            "at": "floor"
+          },
+          {
+            "type": "breath",
+            "at": "Po"
+          }
+        ]
+      },
+      {
+        "line": "l24",
+        "bg": "hs_genkan",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "cast": [],
+        "insert": "hs_bowl",
+        "sfx": [
+          {
+            "type": "sting",
+            "at": "broken"
+          }
+        ]
+      },
+      {
+        "line": "l25",
+        "bg": "hs_genkan",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 540
+        },
+        "cast": [
+          {
+            "who": "hachishakusama",
+            "size": "far",
+            "x": 540,
+            "rise": false
+          }
+        ],
+        "sfx": [
+          {
+            "type": "step",
+            "at": "Thud"
+          },
+          {
+            "type": "step",
+            "at": "Thud"
+          },
+          {
+            "type": "step",
+            "at": "Thud"
+          }
+        ]
+      },
+      {
+        "line": "l26",
+        "bg": "hs_tatami",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "insert": "hs_door",
+        "sfx": [
+          {
+            "type": "scrape",
+            "at": "bulges"
+          }
+        ],
+        "shake": {
+          "at": "eight"
+        }
+      },
+      {
+        "line": "l27",
+        "bg": "hs_tatami",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "cast": [
+          {
+            "who": "obachan",
+            "size": "medium",
+            "x": 300,
+            "pose": "walk",
+            "walk": [
+              300,
+              540
+            ],
+            "expr": "stern",
+            "at": "bought",
+            "talk": "quote"
+          },
+          {
+            "who": "you",
+            "size": "medium",
+            "x": 770,
+            "pose": "stand",
+            "expr": "scared"
+          }
+        ],
+        "tense": true
+      },
+      {
+        "line": "l28",
+        "bg": "hs_tatami",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "insert": "hs_door",
+        "sfx": [
+          {
+            "type": "thud",
+            "at": "slams"
+          },
+          {
+            "type": "whoosh",
+            "at": "vanishes"
+          }
+        ],
+        "shake": {
+          "at": "Po"
+        }
+      },
+      {
+        "line": "l29",
+        "bg": "hs_closet",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "cast": [
+          {
+            "who": "you",
+            "size": "wide",
+            "x": 540,
+            "pose": "walk",
+            "walk": [
+              540,
+              300
+            ],
+            "expr": "scared"
+          }
+        ],
+        "sfx": [
+          {
+            "type": "creak",
+            "at": "scramble"
+          },
+          {
+            "type": "knock",
+            "at": "latch"
+          }
+        ]
+      },
+      {
+        "line": "l30",
+        "bg": "hs_closet",
+        "cam": {
+          "z0": 1.1,
+          "z1": 1.15,
+          "fx": 540,
+          "fy": 960
+        },
+        "insert": "hs_door",
+        "sfx": [
+          {
+            "type": "creak",
+            "at": "open"
+          }
+        ],
+        "tense": true
+      },
+      {
+        "line": "l31",
+        "bg": "hs_closet",
+        "cam": {
+          "z0": 1.05,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 960
+        },
+        "insert": "hs_door",
+        "sfx": [
+          {
+            "type": "breath",
+            "at": "voice"
+          }
+        ],
+        "shake": {
+          "at": "Open"
+        }
+      },
+      {
+        "line": "l32",
+        "bg": "hs_closet",
+        "cam": {
+          "z0": 1.1,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "cover",
+            "expr": "scared"
+          }
+        ],
+        "tense": true
+      },
+      {
+        "line": "l33",
+        "bg": "hs_closet",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.0,
+          "fx": 540,
+          "fy": 960
+        },
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "hold",
+            "expr": "scared",
+            "at": "blood",
+            "mark": "!"
+          }
+        ],
+        "sfx": [
+          {
+            "type": "sting",
+            "at": "withdraws"
+          }
+        ]
+      },
+      {
+        "line": "l34",
+        "bg": "hs_closet",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.0,
+          "fx": 540,
+          "fy": 960
+        },
+        "insert": "hs_door",
+        "sfx": [
+          {
+            "type": "step",
+            "at": "recedes"
+          },
+          {
+            "type": "creak",
+            "at": "door"
+          }
+        ]
+      },
+      {
+        "line": "l35",
+        "bg": "hs_tatami",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 960
+        },
+        "cast": [
+          {
+            "who": "you",
+            "size": "wide",
+            "x": 540,
+            "pose": "sit",
+            "expr": "worried"
+          }
+        ],
+        "sfx": [
+          {
+            "type": "rustle",
+            "at": "crows"
+          }
+        ]
+      },
+      {
+        "line": "l36",
+        "bg": "hs_paddy",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 540
+        },
+        "cast": [
+          {
+            "who": "you",
+            "size": "medium",
+            "x": 300,
+            "pose": "sit",
+            "expr": "shocked"
+          },
+          {
+            "who": "obachan",
+            "size": "medium",
+            "x": 770,
+            "pose": "stand",
+            "expr": "neutral",
+            "back": true
+          }
+        ],
+        "chip": {
+          "time": "5:30",
+          "ampm": "AM",
+          "line": "HACHISHAKUSAMA · MORNING AFTER"
+        }
+      },
+      {
+        "line": "l37",
+        "bg": "hs_paddy",
+        "cam": {
+          "z0": 1.05,
+          "z1": 1.1,
+          "fx": 540,
+          "fy": 540
+        },
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "sit",
+            "expr": "shocked"
+          }
+        ],
+        "sfx": [
+          {
+            "type": "sting",
+            "at": "missing"
+          }
+        ]
+      },
+      {
+        "line": "l38",
+        "bg": "hs_paddy",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.05,
+          "fx": 540,
+          "fy": 540
+        },
+        "cast": [],
+        "insert": "hs_footprints",
+        "sfx": [
+          {
+            "type": "rustle",
+            "at": "hats"
+          }
+        ]
+      },
+      {
+        "line": "l39",
+        "bg": "hs_paddy",
+        "cam": {
+          "z0": 1.1,
+          "z1": 1.15,
+          "fx": 540,
+          "fy": 960
+        },
+        "cast": [
+          {
+            "who": "you",
+            "size": "close",
+            "x": 540,
+            "pose": "hold",
+            "expr": "shocked",
+            "hold": "phone"
+          }
+        ],
+        "sfx": [
+          {
+            "type": "sting",
+            "at": "buzzes"
+          }
+        ]
+      },
+      {
+        "line": "l40",
+        "bg": "hs_paddy",
+        "cam": {
+          "z0": 1.15,
+          "z1": 1.2,
+          "fx": 540,
+          "fy": 960
+        },
+        "cast": [
+          {
+            "who": "hachishakusama",
+            "size": "close",
+            "x": 540,
+            "reach": "in"
+          }
+        ],
+        "sfx": [
+          {
+            "type": "breath",
+            "at": "Po"
+          },
+          {
+            "type": "sting",
+            "at": "Found"
+          }
+        ],
+        "shake": {
+          "at": "Found"
+        }
+      },
+      {
+        "line": "l41",
+        "bg": "hs_farmhouse",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.0,
+          "fx": 540,
+          "fy": 540
+        },
+        "cast": []
+      }
+    ],
+    "end": {
+      "title": "THE END",
+      "hook": "Which legend should we tell next?",
+      "sub": "Comment below"
+    },
+    "reveal": "l40"
+  },
+  "end_card": {
+    "title": "THE END",
+    "hook": "The ward only works if you stay inside."
+  },
+  "continuity_out": "Dawn August 15. You are alive, in police custody at the farmhouse. Obachan and Kenji missing. Hundreds of straw hats in paddy. Your phone has voicemail from Kenji (Po Po Po Found you). Ward broken. You left the house to talk to police. The legend knows your location.",
+  "doctor": {
+    "score": 70,
+    "scores": {
+      "hook": 8,
+      "curiosity": 6,
+      "pacing": 6,
+      "specificity": 8,
+      "payoff": 7,
+      "lore": 6,
+      "rules": 8
+    }
+  }
+}
