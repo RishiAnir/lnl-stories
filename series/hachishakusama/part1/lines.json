@@ -1,0 +1,355 @@
+{
+ "voice": "chatterbox",
+ "exaggeration": 0.5,
+ "cfg": 0.5,
+ "lead": 0.8,
+ "pause": 0.2,
+ "scenePause": 0.4,
+ "chunks": [
+  [
+   "l00"
+  ],
+  [
+   "l01"
+  ],
+  [
+   "l02"
+  ],
+  [
+   "l03"
+  ],
+  [
+   "l04"
+  ],
+  [
+   "l05"
+  ],
+  [
+   "l06"
+  ],
+  [
+   "l07"
+  ],
+  [
+   "l08"
+  ],
+  [
+   "l09"
+  ],
+  [
+   "l10"
+  ],
+  [
+   "l11"
+  ],
+  [
+   "l12"
+  ],
+  [
+   "l13"
+  ],
+  [
+   "l14"
+  ],
+  [
+   "l15"
+  ],
+  [
+   "l16"
+  ],
+  [
+   "l17"
+  ],
+  [
+   "l18"
+  ],
+  [
+   "l19"
+  ],
+  [
+   "l20"
+  ],
+  [
+   "l21"
+  ],
+  [
+   "l22"
+  ],
+  [
+   "l23"
+  ],
+  [
+   "l24"
+  ],
+  [
+   "l25"
+  ],
+  [
+   "l26"
+  ],
+  [
+   "l27"
+  ],
+  [
+   "l28"
+  ],
+  [
+   "l29"
+  ],
+  [
+   "l30"
+  ],
+  [
+   "l31"
+  ],
+  [
+   "l32"
+  ],
+  [
+   "l33"
+  ],
+  [
+   "l34"
+  ],
+  [
+   "l35"
+  ],
+  [
+   "l36"
+  ],
+  [
+   "l37"
+  ],
+  [
+   "l38"
+  ],
+  [
+   "l39"
+  ],
+  [
+   "l40"
+  ],
+  [
+   "l41"
+  ]
+ ],
+ "lines": [
+  {
+   "id": "l00",
+   "spoken": "Three in the morning. Your cousin begs at the closet door. But Kenji is beside you. Shaking. Mouthing not me.",
+   "caption": "Three in the morning. Your",
+   "scene": true,
+   "hold": 0.6
+  },
+  {
+   "id": "l01",
+   "spoken": "Let's go back.",
+   "caption": "**Let's go back**"
+  },
+  {
+   "id": "l02",
+   "spoken": "Hachishakusama. The eight foot woman of rural Japan.",
+   "caption": "**Hachishakusama** eight foot **woman**"
+  },
+  {
+   "id": "l03",
+   "spoken": "Born from grief. The fear of children lost in the deep paddies.",
+   "caption": "**Born from grief** lost **children**"
+  },
+  {
+   "id": "l04",
+   "spoken": "Eight feet tall. White kimono. Wide straw hat hiding her face.",
+   "caption": "**Eight feet** white **kimono** hat"
+  },
+  {
+   "id": "l05",
+   "spoken": "She steals voices. Takes the ones who answer. Never crosses a hair ward.",
+   "caption": "**Steals voices** takes **answers** ward"
+  },
+  {
+   "id": "l06",
+   "spoken": "Boso Peninsula. Chiba. Your grandmother's farmhouse. Obon night. Thick fog chokes the paddies.",
+   "caption": "**Boso Peninsula** farmhouse **Obon** fog",
+   "scene": true
+  },
+  {
+   "id": "l07",
+   "spoken": "Obachan presses your hair into a bowl of well water. The ritual begins.",
+   "caption": "**Obachan presses** hair **bowl**"
+  },
+  {
+   "id": "l08",
+   "spoken": "The hair sinks. Knots tight underwater. The ward holds fast.",
+   "caption": "**Hair sinks** knots **ward holds**"
+  },
+  {
+   "id": "l09",
+   "spoken": "Obachan says \"Do not open. Do not answer. Do not look. Until dawn.\"",
+   "caption": "**Do not open** answer **look**"
+  },
+  {
+   "id": "l10",
+   "spoken": "She hands you prayer beads. Count one bead per Po. Keep the mind still and quiet.",
+   "caption": "**Prayer beads** count **Po** still"
+  },
+  {
+   "id": "l11",
+   "spoken": "Kenji laughs loud. Calls it superstition. Obachan drags him inside.",
+   "caption": "**Kenji laughs** superstition **drags inside**"
+  },
+  {
+   "id": "l12",
+   "spoken": "Nine at night. Kenji sneaks out the bathroom window to vape alone.",
+   "caption": "**Nine night** Kenji **sneaks out**",
+   "scene": true
+  },
+  {
+   "id": "l13",
+   "spoken": "His laughter echoes through the hall. \"Yo cuz. Come see this frog. Huge.\"",
+   "caption": "**Laughter echoes** come see **frog**"
+  },
+  {
+   "id": "l14",
+   "spoken": "Laughter stops mid breath. Po Po Po rises from the window like a drum.",
+   "caption": "**Laughter stops** Po Po **rises**"
+  },
+  {
+   "id": "l15",
+   "spoken": "Kenji's voice wet and broken. \"Help.\"",
+   "caption": "**Kenji voice** wet **help**"
+  },
+  {
+   "id": "l16",
+   "spoken": "You freeze. Beads click click click in your palm.",
+   "caption": "**You freeze** beads **click**"
+  },
+  {
+   "id": "l17",
+   "spoken": "Obachan grips your wrist. Iron fingers. \"He answered. He is gone.\"",
+   "caption": "**Obachan grips** wrist **answered gone**"
+  },
+  {
+   "id": "l18",
+   "spoken": "Eleven forty seven. False dawn paints the paper gold. Cicadas scream wrong and early.",
+   "caption": "**Eleven forty seven** false **dawn**",
+   "scene": true
+  },
+  {
+   "id": "l19",
+   "spoken": "Obachan's voice. \"Wake up. The sun rose. Open the shutters now.\"",
+   "caption": "**Obachan voice** wake **sun rose**"
+  },
+  {
+   "id": "l20",
+   "spoken": "Your fingers touch cold glass. Reflection shows her neck stretching. Hat scrapes ceiling.",
+   "caption": "**Cold glass** neck **stretching** ceiling"
+  },
+  {
+   "id": "l21",
+   "spoken": "Real Obachan whispers in your other ear. \"Count the beads. Now.\"",
+   "caption": "**Real Obachan** whispers **count beads**"
+  },
+  {
+   "id": "l22",
+   "spoken": "You wake. Pitch black. Eleven forty eight. The light was her hat.",
+   "caption": "**You wake** pitch **black** hat"
+  },
+  {
+   "id": "l23",
+   "spoken": "Two thirteen in the morning. Po Po Po vibrates from the bowl under the floor.",
+   "caption": "**Two thirteen** Po Po **vibrates**",
+   "scene": true
+  },
+  {
+   "id": "l24",
+   "spoken": "Water turns black. Knotted hair unties. Floats loose. Ward broken.",
+   "caption": "**Water black** hair **unties** broken"
+  },
+  {
+   "id": "l25",
+   "spoken": "Heavy footsteps enter the hall. Thud. Thud. Thud. Stop at the screen.",
+   "caption": "**Heavy footsteps** thud **stop screen**"
+  },
+  {
+   "id": "l26",
+   "spoken": "Paper bulges. Silhouette eight feet tall. Hat brim flat against the paper.",
+   "caption": "**Paper bulges** silhouette **eight feet**"
+  },
+  {
+   "id": "l27",
+   "spoken": "Obachan stands. Walks to the door. \"I bought you time. Run to the closet. Count.\"",
+   "caption": "**Obachan stands** bought **time** closet"
+  },
+  {
+   "id": "l28",
+   "spoken": "She slides the door. Po. She vanishes snatched sideways. Screen slams shut.",
+   "caption": "**Slides door** Po **vanishes** slams"
+  },
+  {
+   "id": "l29",
+   "spoken": "You scramble into the closet. Pull the door. Latch it. Darkness.",
+   "caption": "**Scramble closet** pull **latch** darkness"
+  },
+  {
+   "id": "l30",
+   "spoken": "Po Po Po right there. Door slides open a finger width.",
+   "caption": "**Po Po** right **door opens**"
+  },
+  {
+   "id": "l31",
+   "spoken": "Kenji's voice. \"Open up. It is me. Grandma said it is safe. The sun is up.\"",
+   "caption": "**Kenji voice** open **safe** sun"
+  },
+  {
+   "id": "l32",
+   "spoken": "No light under the door. Kenji is taken. Grandma gone. Ward broken. Only silence left.",
+   "caption": "**No light** taken **gone** silence"
+  },
+  {
+   "id": "l33",
+   "spoken": "You press beads till blood. You do not breathe. The hand withdraws.",
+   "caption": "**Press beads** blood **hand withdraws**"
+  },
+  {
+   "id": "l34",
+   "spoken": "Po Po Po recedes down the hall. Out the front door. Silence.",
+   "caption": "**Po recedes** hall **front door**"
+  },
+  {
+   "id": "l35",
+   "spoken": "First rooster crows.",
+   "caption": "**First rooster** crows"
+  },
+  {
+   "id": "l36",
+   "spoken": "Morning. Police cruiser. Yellow tape. You sit wrapped in a blanket.",
+   "caption": "**Morning police** cruiser **blanket**",
+   "scene": true
+  },
+  {
+   "id": "l37",
+   "spoken": "Officer says \"Kid. You are the only one. Grandmother missing. Cousin missing. No forced entry.\"",
+   "caption": "**Officer kid** only **missing** entry"
+  },
+  {
+   "id": "l38",
+   "spoken": "He points. Hundreds of white straw hats float on the flooded paddy. Perfectly still.",
+   "caption": "**Hundreds hats** float **paddy** still"
+  },
+  {
+   "id": "l39",
+   "spoken": "Your phone buzzes. No signal. New voicemail from Kenji.",
+   "caption": "**Phone buzzes** no **signal** voicemail"
+  },
+  {
+   "id": "l40",
+   "spoken": "Po Po Po. Found you.",
+   "caption": "**Po Po** Po **Found you**"
+  },
+  {
+   "id": "l41",
+   "spoken": "Comment the legend you want next.",
+   "caption": "**Comment legend** want **next**"
+  }
+ ]
+}
