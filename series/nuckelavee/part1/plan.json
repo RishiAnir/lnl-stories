@@ -1,0 +1,1555 @@
+{
+ "label": "A LEGEND FROM SCOTLAND",
+ "shots": [
+  {
+   "line": "l00",
+   "bg": "bedroom",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "insert": "nk_basin_reflection",
+   "chip": {
+    "time": "2:00",
+    "ampm": "AM",
+    "line": "NUCKELAVEE · ORKNEY"
+   },
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    {
+     "type": "creak",
+     "at": "water"
+    },
+    {
+     "type": "breath",
+     "at": "stops"
+    }
+   ],
+   "tense": true
+  },
+  {
+   "line": "l01",
+   "bg": "bay_of_firth",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [],
+   "fx": [
+    "rain",
+    "lightning"
+   ]
+  },
+  {
+   "line": "l02",
+   "bg": "bay_of_firth",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "nuckelavee",
+     "size": "far",
+     "x": 760,
+     "rise": true,
+     "walk": [
+      800,
+      700
+     ]
+    }
+   ],
+   "card": {
+    "kind": "legend",
+    "name": "Nuckelavee",
+    "origin": "Orkney, Scotland",
+    "level": 0.85,
+    "facts": [
+     "No skin",
+     "Breathes mortasheen",
+     "Hates fresh water"
+    ],
+    "monster": "nuckelavee",
+    "bg": "bay_of_firth"
+   },
+   "fx": [
+    "rain"
+   ]
+  },
+  {
+   "line": "l03",
+   "flashback": {
+    "date": "ORKNEY, 1893"
+   },
+   "pov": "monster",
+   "bg": "bay_of_firth",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "nuckelavee",
+     "size": "medium",
+     "x": 540,
+     "rise": true
+    }
+   ],
+   "fx": [
+    "rain"
+   ]
+  },
+  {
+   "line": "l04",
+   "flashback": {
+    "date": "ORKNEY, 1893"
+   },
+   "pov": "monster",
+   "bg": "bay_of_firth",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "nuckelavee",
+     "size": "wide",
+     "x": 540,
+     "walk": [
+      540,
+      300
+     ]
+    }
+   ],
+   "fx": [
+    "rain"
+   ]
+  },
+  {
+   "line": "l05",
+   "flashback": {
+    "date": "ORKNEY, 1893"
+   },
+   "bg": "kirbister_bridge",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "nuckelavee",
+     "size": "far",
+     "x": 760,
+     "rise": true
+    },
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "worried"
+    }
+   ],
+   "fx": [
+    "rain"
+   ]
+  },
+  {
+   "line": "l06",
+   "bg": "bay_of_firth",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "nuckelavee",
+     "size": "far",
+     "x": 760,
+     "rise": true
+    }
+   ],
+   "fx": [
+    "rain",
+    "lightning"
+   ]
+  },
+  {
+   "line": "l07",
+   "bg": "croft_ext",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "worried"
+    }
+   ],
+   "card": {
+    "kind": "map",
+    "country": "GBR",
+    "lat": 58.98,
+    "lon": -2.96,
+    "label": "Upper Gorie",
+    "title": "Orkney, Scotland"
+   },
+   "chip": {
+    "time": "6:00",
+    "ampm": "PM",
+    "line": "NUCKELAVEE · UPPER GORIE"
+   },
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    {
+     "type": "step",
+     "at": "croft"
+    }
+   ]
+  },
+  {
+   "line": "l08",
+   "bg": "kitchen",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "worried"
+    }
+   ],
+   "fx": [
+    "flicker"
+   ]
+  },
+  {
+   "line": "l09",
+   "bg": "kitchen",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "dadda",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "stern",
+     "talk": "quote"
+    },
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 770,
+     "pose": "stand",
+     "expr": "worried"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "creak",
+     "at": "door"
+    }
+   ]
+  },
+  {
+   "line": "l10",
+   "bg": "croft_ext",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "morag",
+     "size": "medium",
+     "x": 540,
+     "pose": "walk",
+     "walk": [
+      700,
+      300
+     ],
+     "expr": "suspicious"
+    }
+   ],
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    {
+     "type": "step",
+     "at": "car"
+    }
+   ]
+  },
+  {
+   "line": "l11",
+   "bg": "croft_ext",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "morag",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "suspicious",
+     "talk": "quote"
+    },
+    {
+     "who": "dadda",
+     "size": "medium",
+     "x": 770,
+     "pose": "stand",
+     "expr": "stern"
+    }
+   ],
+   "fx": [
+    "rain"
+   ]
+  },
+  {
+   "line": "l12",
+   "bg": "croft_ext",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "dadda",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "stern",
+     "talk": "quote"
+    },
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 770,
+     "pose": "stand",
+     "expr": "worried"
+    }
+   ],
+   "fx": [
+    "rain"
+   ]
+  },
+  {
+   "line": "l13",
+   "bg": "croft_ext",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "dadda",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "stern"
+    }
+   ],
+   "fx": [
+    "rain"
+   ]
+  },
+  {
+   "line": "l14",
+   "bg": "kitchen",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "dadda",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "stern"
+    },
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 770,
+     "pose": "stand",
+     "expr": "worried"
+    }
+   ],
+   "fx": [
+    "flicker"
+   ]
+  },
+  {
+   "line": "l15",
+   "bg": "kitchen",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "dadda",
+     "size": "close",
+     "x": 540,
+     "pose": "point",
+     "expr": "stern",
+     "talk": "quote"
+    }
+   ],
+   "fx": [
+    "flicker"
+   ]
+  },
+  {
+   "line": "l16",
+   "bg": "kitchen",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "dadda",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "stern"
+    },
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 770,
+     "pose": "stand",
+     "expr": "worried"
+    }
+   ],
+   "fx": [
+    "flicker"
+   ]
+  },
+  {
+   "line": "l17",
+   "bg": "kitchen",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "dadda",
+     "size": "close",
+     "x": 540,
+     "pose": "point",
+     "expr": "stern",
+     "talk": "quote"
+    }
+   ],
+   "fx": [
+    "flicker"
+   ]
+  },
+  {
+   "line": "l18",
+   "bg": "kitchen",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "morag",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "suspicious",
+     "talk": "quote"
+    },
+    {
+     "who": "dadda",
+     "size": "medium",
+     "x": 770,
+     "pose": "reach",
+     "expr": "stern"
+    }
+   ],
+   "fx": [
+    "flicker"
+   ],
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "grabs"
+    }
+   ]
+  },
+  {
+   "line": "l19",
+   "bg": "kitchen",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "dadda",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "stern",
+     "talk": "quote"
+    },
+    {
+     "who": "morag",
+     "size": "medium",
+     "x": 770,
+     "pose": "walk",
+     "walk": [
+      770,
+      900
+     ],
+     "expr": "angry"
+    }
+   ],
+   "fx": [
+    "flicker"
+   ]
+  },
+  {
+   "line": "l20",
+   "bg": "kitchen",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "morag",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "angry",
+     "talk": "quote"
+    },
+    {
+     "who": "dadda",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "stern"
+    }
+   ],
+   "fx": [
+    "flicker"
+   ]
+  },
+  {
+   "line": "l21",
+   "bg": "hallway",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "morag",
+     "size": "medium",
+     "x": 540,
+     "pose": "walk",
+     "walk": [
+      540,
+      300
+     ],
+     "expr": "angry"
+    },
+    {
+     "who": "dadda",
+     "size": "medium",
+     "x": 770,
+     "pose": "reach",
+     "expr": "stern"
+    }
+   ],
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    {
+     "type": "creak",
+     "at": "door"
+    },
+    {
+     "type": "thud",
+     "at": "slams"
+    }
+   ]
+  },
+  {
+   "line": "l22",
+   "bg": "kitchen",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "dadda",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "scared",
+     "talk": "quote",
+     "at": "named",
+     "mark": "!"
+    },
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "shocked",
+     "at": "named",
+     "mark": "!"
+    }
+   ],
+   "fx": [
+    "flicker"
+   ],
+   "sfx": [
+    {
+     "type": "sting",
+     "at": "named"
+    }
+   ]
+  },
+  {
+   "line": "l23",
+   "bg": "kitchen",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "scared",
+     "at": "freeze",
+     "mark": "!"
+    }
+   ],
+   "fx": [
+    "flicker"
+   ],
+   "sfx": [
+    {
+     "type": "creak",
+     "at": "gutters"
+    }
+   ]
+  },
+  {
+   "line": "l24",
+   "bg": "kitchen",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "dadda",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "worried"
+    },
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 770,
+     "pose": "stand",
+     "expr": "scared"
+    }
+   ],
+   "fx": [
+    "flicker"
+   ],
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "roars"
+    }
+   ]
+  },
+  {
+   "line": "l25",
+   "bg": "kitchen",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "shocked",
+     "at": "freeze",
+     "mark": "!"
+    }
+   ],
+   "fx": [
+    "flicker"
+   ],
+   "sfx": [
+    {
+     "type": "breath",
+     "at": "coughing"
+    }
+   ]
+  },
+  {
+   "line": "l26",
+   "bg": "kitchen",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "dadda",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "scared",
+     "at": "thuds",
+     "mark": "!"
+    },
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 770,
+     "pose": "stand",
+     "expr": "shocked",
+     "at": "thuds",
+     "mark": "!"
+    }
+   ],
+   "fx": [
+    "flicker"
+   ],
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "thuds"
+    },
+    {
+     "type": "thud",
+     "at": "shouldering"
+    }
+   ]
+  },
+  {
+   "line": "l27",
+   "bg": "kitchen",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "dadda",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "stern",
+     "talk": "quote"
+    }
+   ],
+   "fx": [
+    "flicker"
+   ],
+   "sfx": [
+    {
+     "type": "scrape",
+     "at": "screams"
+    }
+   ]
+  },
+  {
+   "line": "l28",
+   "bg": "kitchen",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "dadda",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "stern"
+    },
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 770,
+     "pose": "stand",
+     "expr": "worried"
+    }
+   ],
+   "fx": [
+    "flicker"
+   ]
+  },
+  {
+   "line": "l29",
+   "bg": "kitchen",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "insert": "nk_door_handle",
+   "fx": [
+    "flicker"
+   ],
+   "sfx": [
+    {
+     "type": "creak",
+     "at": "latch"
+    },
+    {
+     "type": "thud",
+     "at": "shut"
+    }
+   ]
+  },
+  {
+   "line": "l30",
+   "bg": "kitchen",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "insert": "nk_grab",
+   "fx": [
+    "flicker"
+   ],
+   "sfx": [
+    {
+     "type": "scrape",
+     "at": "slides"
+    },
+    {
+     "type": "breath",
+     "at": "water"
+    }
+   ]
+  },
+  {
+   "line": "l31",
+   "bg": "kitchen",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "shocked"
+    },
+    {
+     "who": "dadda",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "stern"
+    }
+   ],
+   "fx": [
+    "flicker"
+   ],
+   "sfx": [
+    {
+     "type": "breath",
+     "at": "Hiss"
+    }
+   ]
+  },
+  {
+   "line": "l32",
+   "bg": "bedroom",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "phone",
+     "expr": "worried"
+    }
+   ],
+   "fx": [
+    "flicker"
+   ]
+  },
+  {
+   "line": "l33",
+   "bg": "bedroom",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "phone",
+     "expr": "shocked",
+     "at": "flowing",
+     "mark": "!"
+    }
+   ],
+   "fx": [
+    "flicker"
+   ],
+   "sfx": [
+    {
+     "type": "rustle",
+     "at": "wind"
+    },
+    {
+     "type": "breath",
+     "at": "breathing"
+    }
+   ]
+  },
+  {
+   "line": "l34",
+   "bg": "bedroom",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "phone",
+     "expr": "shocked"
+    }
+   ],
+   "fx": [
+    "flicker"
+   ]
+  },
+  {
+   "line": "l35",
+   "bg": "bedroom",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "phone",
+     "expr": "shocked"
+    }
+   ],
+   "fx": [
+    "flicker"
+   ],
+   "sfx": [
+    {
+     "type": "sting",
+     "at": "scream"
+    }
+   ]
+  },
+  {
+   "line": "l36",
+   "bg": "bedroom",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "dadda",
+     "size": "medium",
+     "x": 300,
+     "pose": "walk",
+     "walk": [
+      300,
+      540
+     ],
+     "expr": "scared",
+     "talk": "quote"
+    },
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 770,
+     "pose": "stand",
+     "expr": "shocked",
+     "at": "shoves",
+     "mark": "!"
+    }
+   ],
+   "fx": [
+    "flicker"
+   ],
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "crashes"
+    }
+   ]
+  },
+  {
+   "line": "l37",
+   "bg": "hallway",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "dadda",
+     "size": "medium",
+     "x": 300,
+     "pose": "reach",
+     "expr": "stern",
+     "talk": "quote"
+    },
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 770,
+     "pose": "walk",
+     "walk": [
+      770,
+      540
+     ],
+     "expr": "scared"
+    }
+   ],
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    {
+     "type": "creak",
+     "at": "shoves"
+    }
+   ]
+  },
+  {
+   "line": "l38",
+   "bg": "hallway",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "dadda",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "stern",
+     "talk": "quote"
+    }
+   ],
+   "fx": [
+    "rain"
+   ]
+  },
+  {
+   "line": "l39",
+   "bg": "byre_yard",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "you",
+     "size": "wide",
+     "x": 540,
+     "pose": "walk",
+     "walk": [
+      540,
+      300
+     ],
+     "expr": "scared"
+    }
+   ],
+   "chip": {
+    "time": "2:15",
+    "ampm": "AM",
+    "line": "NUCKELAVEE · BYRE YARD"
+   },
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    {
+     "type": "step",
+     "at": "sprint"
+    }
+   ]
+  },
+  {
+   "line": "l40",
+   "bg": "byre_yard",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "nuckelavee",
+     "size": "far",
+     "x": 760,
+     "rise": true,
+     "walk": [
+      760,
+      540
+     ]
+    },
+    {
+     "who": "you",
+     "size": "wide",
+     "x": 300,
+     "pose": "walk",
+     "walk": [
+      300,
+      200
+     ],
+     "expr": "shocked",
+     "at": "unfolds",
+     "mark": "!"
+    }
+   ],
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    {
+     "type": "sting",
+     "at": "unfolds"
+    }
+   ]
+  },
+  {
+   "line": "l41",
+   "bg": "byre_yard",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "nuckelavee",
+     "size": "medium",
+     "x": 540,
+     "reach": "in",
+     "expr": "angry"
+    },
+    {
+     "who": "you",
+     "size": "wide",
+     "x": 300,
+     "pose": "walk",
+     "walk": [
+      300,
+      100
+     ],
+     "expr": "shocked"
+    }
+   ],
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    {
+     "type": "sting",
+     "at": "screams"
+    }
+   ]
+  },
+  {
+   "line": "l42",
+   "bg": "kirbister_bridge",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "walk",
+     "walk": [
+      540,
+      300
+     ],
+     "expr": "scared"
+    }
+   ],
+   "chip": {
+    "time": "2:30",
+    "ampm": "AM",
+    "line": "NUCKELAVEE · KIRBISTER BRIDGE"
+   },
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    {
+     "type": "step",
+     "at": "cobbles"
+    },
+    {
+     "type": "thud",
+     "at": "roars"
+    }
+   ]
+  },
+  {
+   "line": "l43",
+   "bg": "kirbister_bridge",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "nuckelavee",
+     "size": "far",
+     "x": 760,
+     "rise": true
+    },
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "worried"
+    }
+   ],
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "stops"
+    }
+   ]
+  },
+  {
+   "line": "l44",
+   "bg": "kirbister_bridge",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "stand",
+     "expr": "worried"
+    }
+   ],
+   "fx": [
+    "rain"
+   ]
+  },
+  {
+   "line": "l45",
+   "bg": "kirbister_bridge",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "phone",
+     "expr": "worried"
+    }
+   ],
+   "card": {
+    "kind": "phone",
+    "text": "1% BATTERY"
+   },
+   "fx": [
+    "rain"
+   ]
+  },
+  {
+   "line": "l46",
+   "bg": "kirbister_bridge",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "you",
+     "size": "close",
+     "x": 540,
+     "pose": "phone",
+     "expr": "shocked",
+     "at": "glass",
+     "mark": "!"
+    }
+   ],
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    {
+     "type": "sting",
+     "at": "silence"
+    }
+   ]
+  },
+  {
+   "line": "l47",
+   "bg": "kirbister_bridge",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 540,
+     "pose": "stand",
+     "expr": "shocked"
+    }
+   ],
+   "fx": [
+    "rain"
+   ]
+  },
+  {
+   "line": "l48",
+   "bg": "kirbister_bridge",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "nuckelavee",
+     "size": "close",
+     "x": 540,
+     "reach": "in",
+     "expr": "angry"
+    },
+    {
+     "who": "you",
+     "size": "medium",
+     "x": 300,
+     "pose": "stand",
+     "expr": "shocked",
+     "at": "fixes",
+     "mark": "!"
+    }
+   ],
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    {
+     "type": "sting",
+     "at": "fixes"
+    }
+   ]
+  },
+  {
+   "line": "l49",
+   "bg": "kirbister_bridge",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.15,
+    "fx": 540,
+    "fy": 960
+   },
+   "cast": [
+    {
+     "who": "nuckelavee",
+     "size": "medium",
+     "x": 540,
+     "walk": [
+      540,
+      700
+     ],
+     "reach": "in"
+    }
+   ],
+   "reveal": "l49",
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    {
+     "type": "step",
+     "at": "walks"
+    },
+    {
+     "type": "whoosh",
+     "at": "across"
+    }
+   ]
+  }
+ ],
+ "end": {
+  "title": "THE END",
+  "hook": "Which legend should we tell next?",
+  "sub": "Comment below"
+ },
+ "reveal": "l49"
+}
