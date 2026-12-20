@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import plan as PLAN
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODELS = ['nvidia/nemotron-3-ultra-550b-a55b', 'mistralai/mistral-large-4-1t-a52b', 'nvidia/nemotron-3.5-super-vl-120b-a12b']   # last: smaller but answers when the big two are overloaded   # mistral kept timing out at 10 minutes, so it is only the fallback
+MODELS = ['moonshotai/kimi-k3.1-pro', 'z-ai/glm-5.3-flash', 'nvidia/nemotron-3.5-super-vl-120b-a12b']   # Dec 20 2026: nemotron ultra answers 400 and mistral large is gone (410) on NVIDIA's free API
 AHEAD = 2           # briefs written beyond the last rendered part
 WORDS = (300, 480)  # spoken words per part of a serial (about 2 to 3 minutes with the quiet beats)
 LEGEND_WORDS = (400, 560)  # one legend video: about 3 to 4 minutes at the reference narrator's pace (~140 words a minute with a beat after each sentence)
@@ -34,7 +34,9 @@ def chat(messages, max_tokens=16000, models=None):
             try:
                 req = urllib.request.Request('https://integrate.api.nvidia.com/v1/chat/completions', method='POST',
                                              data=json.dumps({'model': model, 'messages': messages, 'max_tokens': max_tokens,
-                                                              'temperature': 0.8, 'top_p': 0.95, 'stream': True}).encode(),
+                                                              'temperature': 0.8, 'top_p': 0.95, 'stream': True,
+                                                              # nemotron spent its whole budget thinking and returned nothing
+                                                              **({'chat_template_kwargs': {'enable_thinking': False}} if 'nemotron' in model else {})}).encode(),
                                              headers={'Content-Type': 'application/json', 'Authorization': f'Bearer {key}',
                                                       'Accept': 'text/event-stream'})
                 parts, thinking = [], [0]
