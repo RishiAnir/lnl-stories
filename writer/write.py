@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELS = ['nvidia/nemotron-3-ultra-550b-a55b', 'mistralai/mistral-large-4-1t-a52b', 'nvidia/nemotron-3.5-super-vl-120b-a12b']   # last: smaller but answers when the big two are overloaded   # mistral kept timing out at 10 minutes, so it is only the fallback
 AHEAD = 2           # briefs written beyond the last rendered part
 WORDS = (300, 480)  # spoken words per part of a serial (about 2 to 3 minutes with the quiet beats)
-LEGEND_WORDS = (450, 650)  # one legend video: 3 to 4 minutes (Rishi, Dec 9 2026)
+LEGEND_WORDS = (400, 560)  # one legend video: about 3 to 4 minutes at the reference narrator's pace (~140 words a minute with a beat after each sentence)
 
 
 def rd(*p):
@@ -123,29 +123,35 @@ RULES = f'''How these stories hold viewers (study this; the checker enforces the
 - "scene": true on a line that starts a new location or time jump.'''
 
 
-LEGEND_RULES = f'''Each video is ONE complete story (three to four minutes) built on a REAL legend from folklore, told in second person. Study how the best channels do it:
-- COLD OPEN ("recap", read first): the scariest moment from near the end, said plainly, then the twist that makes it impossible.
-  "Three in the morning. Your grandpa is outside your door, begging you to let him in. The problem? Your grandpa is downstairs." 12 to 26 words.
-- Line one is exactly: "Let's go back."
-- Line two names the legend and where it comes from, over a "legend" card: "Hachishakusama. The eight-foot woman of rural Japan."
-- Then two to four lines of the REAL lore, plain and specific: what it is, what it looks like, what it wants, the one thing that keeps you safe.
-  "It's born from greed. And the more it eats, the hungrier it gets." Stay true to the actual legend; don't invent its rules.
-- Then drop the viewer into a real, specific place and night ("Northern Minnesota. Your uncle's hunting cabin. Thanksgiving.").
-- Someone who knows (a grandparent, an old man at the bait shop) gives two or three RULES from the legend. The story later tests every rule.
-- A CLOCK drives it. Jump in time with a timestamp line ("One in the morning. The salt in the corner turns black.") and a "chip" on that shot.
-- ESCALATE every two or three lines: a sign, a sound, a closer sign, the thing itself, a voice you trust that isn't who it says.
-- The cold open happens again near the end, now with full context, and "you" makes the choice that a rule demands.
-- END on a twist that lands after you think you're safe ("Ten miles out, you check the mirror. White hat. Keeping pace with the car."),
-  then the last line is exactly: "Comment the legend you want next."
-- SHORT LINES. Most lines are one sentence of 3 to 12 words; never more than two sentences. No narrator commentary, no fancy words, no adverbs.
-  Use everyday words a voice actor can't misread ("film", not "emulsion"; "lamp", not "xenon").
-- People speak in short quoted lines; name the speaker when two people talk in one line.
-- After anything frightening, "you" reacts like a real person (freezes, asks, grabs someone's arm).
-- HARD: the Spoken text has no digits and no abbreviations. Write numbers and times as said ("three in the morning", "eight feet"). Never "AM", "PM", "ft".
-- HARD: total Spoken words between {LEGEND_WORDS[0]} and {LEGEND_WORDS[1]}. 40 to 90 lines.
+LEGEND_EXAMPLE = rd('writer', 'examples', 'el_silbon.txt')
+LEGEND_RULES = f'''Each video is ONE complete story (about three minutes) built on a REAL legend from folklore, told in the FIRST PERSON by someone it happened to.
+Rishi's model is the El Silbón video below: it sounds like a person telling you what happened to them, it flows, and it is simple. Match its tone,
+structure and sentence rhythm. Never copy its words, rules or objects.
+---- MODEL (El Silbón) ----
+{LEGEND_EXAMPLE}
+---- END MODEL ----
+What makes it work, and what every story must do:
+- COLD OPEN ("recap", read first): the legend's one rule, stated so it sounds safe, then turned upside down. 12 to 26 words.
+- Line one names the legend and where it comes from ("In Venezuela, they call him El Silbón. The Whistler."). That line carries the "legend" card.
+- Line two puts "I" somewhere real and ordinary, with one friend or relative ("I'm spending the rainy season on my friend Mateo's ranch.").
+- An elder or local gives THREE simple things or rules early (a whip, chilies, a dog). Every one of them pays off at the climax, in a new way.
+- The lore is a short story told by that person ("Long ago, Abuelo says..."): where the legend came from and what it does, five to eight sentences,
+  true to the real folklore. It is shown as a flashback.
+- ONE rule drives the story, and the twist comes from that rule (loud means far, so softer means closer).
+- Then the night: a small sign (the frogs go quiet), the sound, the rule tested, the thing seen in one plain, specific image ("His knees were higher than his hat.").
+- One concrete number moment if the legend allows it ("A man has two hundred and six bones. I counted past three hundred.").
+- The climax uses the three things. Then a calm aftermath (the morning), then a last twist that means it is not over.
+- The LAST line echoes the cold open ("He sounds so far away."). No call to action in the narration; the end card asks for comments.
+- FLOW: full, natural sentences that connect ("Then", "But", "So", "And"), mostly 6 to 14 words, with an occasional two- or three-word beat for effect.
+  NEVER strings of noun fragments ("No skin. Raw muscle. Yellow veins.") or lists of times and places ("Northern Scotland. Orkney. November fourteenth.").
+- SIMPLE: one place, two or three named people, one night. Plain everyday words; no dialect spellings, no brand names, no tech (no phones, no apps) unless the legend needs it.
+- Past tense for the story, present tense only at the very end ("It's dark now.").
+- Dialogue is short and natural, said by the elder or the friend, with "he said" / "she said".
+- HARD: the Spoken text has no digits and no abbreviations. Write numbers as said ("two hundred and six", "three in the morning").
+- HARD: total Spoken words between {LEGEND_WORDS[0]} and {LEGEND_WORDS[1]}. 35 to 80 lines; one or two sentences per line.
 - HARD: at least three lines contain quoted dialogue (straight double quotes).
-- HARD: the narrator never asks a question (questions make the voice lift like a presenter). Not "The problem? Your grandpa is downstairs."
-  but "But your grandpa... is downstairs." Use "..." for a pause before the scary part. Characters may ask questions inside quotes.
+- HARD: the narrator never asks a question (questions make the voice lift like a presenter). Use "..." for a pause before the scary part
+  ("If nobody hears... someone never wakes up."). Characters may ask questions inside quotes.
 - HARD: every Caption is 1 to 6 words copied from its own Spoken line, with one or two **keywords** in double asterisks. Digits are allowed in captions.
 - HARD: at most two data numbers on screen (numbers_on_screen).
 - "scene": true on a line that starts a new location or time jump.
@@ -174,26 +180,25 @@ Check every line against this list and fix what fails:
 Keep all the HARD rules. Keep the shots matched to the lines (renumber shots and line ids if you add or cut lines)."""
 
 
-LEGEND_EDITOR = """You are the story editor. Make this legend story as gripping as the best horror narration on TikTok, then return the full corrected JSON (same keys).
-1. The cold open (recap) is the scariest moment plus the twist, in plain words. Line one is "Let's go back." Line two names the legend.
-2. Cut every word that doesn't add fear or information. Most lines: one short sentence. No narrator commentary ("A chill runs down your spine").
-3. Every rule given early is tested later. The cold-open moment happens again near the end with full context.
-4. Dialogue sounds like real, scared people. Short and specific.
-5. The ending lands after the viewer thinks you're safe, then the last line is "Comment the legend you want next."
-6. Everyday words only; nothing a voice could misread.
+LEGEND_EDITOR = """You are the story editor. Make this legend story read like the El Silbón model: a person calmly telling you what happened to them. Return the full corrected JSON (same keys).
+1. The cold open states the legend's rule so it sounds safe, then turns it upside down. Line one names the legend (with the legend card). The last line echoes the cold open.
+2. Rewrite any string of fragments into full, natural sentences that connect. Keep a short beat only where it lands a scare.
+3. Keep it simple: one place, two or three people, one night, three things set up early that all pay off at the climax.
+4. The twist comes from the legend's own rule. The ending is a calm morning, then one last sign that it is not over.
+5. Everyday words only; no dialect spellings, nothing a voice could misread. No narrator commentary ("A chill runs down your spine").
 Keep all the HARD rules, the legend card, and the shots matched to the lines (renumber if you add or cut lines)."""
 
 
 # ---------- Script Doctor: a second model scores the script on separate questions, then weak scripts are rewritten ----------
 # (idea from PurffleShorts, MIT: separate concrete questions give steadier scores than one overall rating)
 DOCTOR = {
-    'hook': (0.25, 'the cold open stops the scroll in two seconds: a frightening moment plus a twist that makes it impossible'),
+    'hook': (0.25, 'the cold open stops the scroll in two seconds: the legend\'s rule, then turned upside down'),
     'curiosity': (0.10, 'open loops that make the viewer need the next line'),
-    'pacing': (0.15, 'short plain lines, no filler, no narrator commentary, every line moves the story'),
+    'pacing': (0.15, 'flows like a person telling a story out loud: full connected sentences, no strings of fragments, no filler, every line moves the story'),
     'specificity': (0.10, 'concrete places, times, objects and sounds instead of vague statements'),
-    'payoff': (0.15, 'the ending twist lands after you think you are safe, and it pays off the cold open'),
+    'payoff': (0.15, 'the ending twist lands after a calm moment, and the last line echoes the cold open'),
     'lore': (0.15, 'the legend is told accurately: its name, origin, look and rules match the real folklore'),
-    'rules': (0.10, 'every rule given early is tested later in the story'),
+    'rules': (0.10, 'the three things set up early all pay off at the climax, and the twist comes from the legend\'s own rule'),
 }
 DOCTOR_PASS = 75
 
@@ -261,13 +266,14 @@ def check_brief(b, series, part, total_parts):
     if not lo <= len(lines) <= hi:
         probs.append(f'{len(lines)} lines; must be {lo} to {hi}.')
     if legend and lines:
-        if _n(lines[0].get('spoken', '')) != _n("Let's go back."): probs.append('Line one must be exactly "Let\'s go back."')
-        if 'comment' not in lines[-1].get('spoken', '').lower(): probs.append('The last line must be exactly "Comment the legend you want next."')
+        frag = [L['id'] for L in lines if len(re.findall(r'[.!]', L.get('spoken', ''))) >= 3 and max(len(x.split()) for x in re.split(r'[.!]', L['spoken'])) <= 4]
+        if len(frag) > 2: probs.append(f'lines {", ".join(frag[:6])} are strings of fragments; write full, connected sentences like the model.')
+        if 'comment' in lines[-1].get('spoken', '').lower(): probs.append('No call to action in the narration: the last line echoes the cold open; the end card asks for comments.')
         for L in [{'id': 'recap', 'spoken': b.get('recap', '')}] + lines:
             if '?' in re.sub(r'"[^"]*"', '', L.get('spoken', '')):
                 probs.append(f'{L.get("id")}: the narrator asks a question ("{L["spoken"][:60]}"); say it as a statement, with "..." before the scary part.')
         if not any((x.get('card') or {}).get('kind') == 'legend' for x in (b.get('plan') or {}).get('shots') or []):
-            probs.append('Line two needs a shot with a "legend" card: {"kind": "legend", "name": ..., "origin": ..., "facts": ["ORIGIN: ...", "KNOWN FOR: ...", "SURVIVE BY: ..."]}.')
+            probs.append('Line one (the line naming the legend) needs a shot with a "legend" card: {"kind": "legend", "name": ..., "origin": ..., "facts": ["ORIGIN: ...", "KNOWN FOR: ...", "SURVIVE BY: ..."]}.')
     rc = (b.get('recap') or '').split()
     if not 10 <= len(rc) <= 26:
         probs.append(f'recap is {len(rc)} words; must be one or two sentences, 10 to 24 words.')
@@ -328,7 +334,9 @@ def check_brief(b, series, part, total_parts):
     want = 'THE END' if part == total_parts else ('FINAL PART' if part + 1 == total_parts else f'PART {part + 1}')
     if (b.get('end_card') or {}).get('title', '').upper() != want:
         probs.append(f'end_card title must be "{want}".')
-    if not re.search(r'\byou\b', ' '.join(L.get('spoken', '') for L in lines), re.I):
+    if legend:
+        if not re.search(r'\b(I|my|me)\b', ' '.join(L.get('spoken', '') for L in lines)): probs.append('Legend stories are told in the first person ("I").')
+    elif not re.search(r'\byou\b', ' '.join(L.get('spoken', '') for L in lines), re.I):
         probs.append('Narration must be in second person ("you").')
     return probs
 
@@ -385,7 +393,7 @@ def write_part(series, part, dry):
         if meta.get('format') == 'legend':
             schema = BRIEF_SCHEMA.replace('''  "shots": [{"n": 1, "line": "l01", "set": "<set name>", "lighting": "FULL|GEN|DARK|other", "frame": "<what is in frame>", "action": "<the one movement in the shot>", "card": "<UI card shown, or empty>", "sound": "<effect, or empty>"}],''', '  ' + PLAN.LEGEND_PLAN_SCHEMA + ',')
             sys_msg = ('You write short animated horror stories based on real legends for a TikTok channel ("Stories from the Library"). '
-                       'Each video is one complete story of three to four minutes, narrated in second person over painted backgrounds with simple animated characters.\n\n'
+                       'Each video is one complete story of about three minutes, told in the first person by someone it happened to, over soft animated scenes.\n\n'
                        + LEGEND_RULES + '\n\n' + schema)
         else: sys_msg = ('You write serialized animated horror and mystery stories for a TikTok channel ("Stories from the Library"). '
                    'Each story is three parts of about two and a half minutes, narrated in second person over drawn backgrounds with animated characters.\n\n'
@@ -566,17 +574,19 @@ def used_legends(cfg):
 def new_legend(cfg, dry):
     used = used_legends(cfg)
     sys_msg = ('You plan short animated horror stories for a TikTok channel ("Stories from the Library"). Each video is one complete '
-               'three-to-four-minute story built on a REAL legend from folklore anywhere in the world, told in second person ("you").')
+               'three-minute story built on a REAL legend from folklore anywhere in the world, told in the first person ("I") by someone it happened to.')
     user = ('Pick a real legend with clear, well-documented rules (what it is, how it hunts, what keeps you safe), the kind people search for: '
             'e.g. Wendigo, Hachishakusama, Skinwalker, La Llorona, Kuchisake-onna, Banshee, Rake, Black-eyed children, Teke Teke, Aswang, Krampus, '
             'Mothman, Bloody Mary, Lady in White, Jersey Devil, Pontianak, Kappa, Domovoi, Baba Yaga, Nuckelavee, Ccoa.\n'
             f'Legends already told (pick a different one): {", ".join(used) or "none"}.\n'
             'Write a bible for one story:\n'
             '## Legend: name, where it comes from, what it looks like, what it wants, its real rules and how people survive it (true to the folklore).\n'
-            '## Setting: one real, specific place and night (a grandparents\' farmhouse in rural Japan, a hunting cabin near the Canadian border at Thanksgiving).\n'
-            '## Characters: "you" (never named) plus one to three people with a plain look; the legend itself.\n'
-            '## Outline: the cold open (the scariest moment plus its twist), the lore, arriving, the rules someone gives you, three or four timestamped '
-            'escalations, the cold-open moment again with full context and the choice a rule demands, and an ending twist after you think you are safe.\n'
+            '## Setting: one real, ordinary place where the narrator is staying, and one night (a friend\'s ranch in the Venezuelan plains in the rainy season).\n'
+            '## Characters: the narrator "I" (never named; in the cast as "you") plus one or two people, one of them an elder who knows the legend; the legend itself.\n'
+            '## Outline: the cold open (the legend\'s one rule, then turned upside down); the three things the elder keeps or rules he gives, each taken from the real lore; '
+            'the elder\'s "long ago" origin story; the night: small sign, the sound, the rule tested, the legend seen; the climax where all three things are used; '
+            'a calm morning; a last sign that it is not over; a last line that echoes the cold open.\n'
+            'Model it on the El Silbón story: ' + LEGEND_EXAMPLE[:1200] + '\n'
             'No gore, no real brands.\n\n'
             'Return a ```json block with {"slug": "<one lowercase word>", "legend": "<legend name>", "title": "<the legend\'s name as the video title>", '
             '"hashtags": "<4 hashtags including the legend>", "bible": "<the full markdown bible>"}')

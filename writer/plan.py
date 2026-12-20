@@ -82,9 +82,9 @@ LEGEND_RULEBOOK = '''SHOT PLAN RULES (the animation is drawn straight from your 
 - The look: soft night scenes drawn in code, simple round-faced people, and the legend as a real monster. Use only the story's background and insert keys.
 - HARD: every line, including the cold open l00, has at least one shot. Shots are in line order. A line over about 12 words gets two shots (cut on a word with "at").
 - HARD: the first shot (l00) shows the place with a "chip" ("<LEGEND> · <PLACE>"); later time jumps get a chip with the new time.
-- HARD: line l02 (the legend's name) carries the "legend" card. The line that names the real place carries a "map" card (ISO3 country, the town's lat and lon).
+- HARD: line l01 (the legend's name) carries the "legend" card. The line that names the real place carries a "map" card (ISO3 country, the town's lat and lon).
 - HARD: the old story or the lore (what happened long ago, a past victim) is told in "flashback" shots: two to five shots in a row, each with the same "flashback": {"date": "<PLACE, YEAR>"}.
-  Inside a flashback mix a wide shot, a "pov": "monster" shot (seen through its eyes as it watches; "water" if it hides in water) and an insert of the attack.
+  The elder's "Long ago..." lore is always a flashback. Inside a flashback mix a wide shot, a "pov": "monster" shot (seen through its eyes as it watches; "water" if it hides in water) and an insert of the attack.
 - The legend's monster: "far" or "wide" while it is only a sign (at the treeline, in the water: "rise": true; in a doorway), "medium" when it comes for you,
   "close" only on the big reveal or the twist, with "reach": "in". Never on screen on every line: it is scarier when it appears in three to six shots.
 - Fear: when something frightening happens, "you" gets "expr": "scared" (or "shocked") with "at" the word it hits and "mark": "!" on the first sign; "?" when you hear something odd.
@@ -173,7 +173,7 @@ def check_plan(b, story, part, total_parts):
     if legend:
         mon = {k for k, v in story['cast'].items() if v.get('monster')}
         cards = [s_.get('card') or {} for s_ in shots]
-        if not any(c.get('kind') in ('legend', 'file') for c in cards): probs.append('line l02 needs the "legend" card.')
+        if not any(c.get('kind') in ('legend', 'file') for c in cards): probs.append('line l01 (the legend\'s name) needs the "legend" card.')
         maps = [c for c in cards if c.get('kind') == 'map']
         if not maps: probs.append('the line that names the real place needs a "map" card.')
         for c in maps:
